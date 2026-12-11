@@ -85,8 +85,13 @@ namespace SRK___Pulpit
             if (serialPort.IsOpen)
                 serialPort.Close();
 
-            serialPort.Dispose();
+            serialPort.Disp ose();
             base.OnFormClosing(e);
+        }
+
+        private void textBoxLog_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

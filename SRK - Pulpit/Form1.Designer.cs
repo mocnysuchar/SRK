@@ -94,6 +94,7 @@
             textBoxLog.ScrollBars = ScrollBars.Vertical;
             textBoxLog.Size = new Size(760, 290);
             textBoxLog.TabIndex = 5;
+            textBoxLog.TextChanged += textBoxLog_TextChanged;
             // 
             // Form1
             // 

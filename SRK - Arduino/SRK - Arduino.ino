@@ -1,21 +1,218 @@
-/*
- Name:		SRK___Arduino.ino
- Created:	11.12.2026 19:26:48
- Author:	Jakub
-*/
+#include <Servo.h>
+Servo napedzwrotnicy;
 
-// the setup function runs once when you press reset or power the board
+enum SemaforID {
+    SemA = 0,
+    SemB,
+    SemC,
+    SemD,
+    SemE,
+    SemF,
+    LiczbaSemaforow
+};
+enum swiatlo {
+    Green = 0,
+    Red,
+    Orange,
+    White
+};
+enum RozjazdID {
+    Zw1 = 0,
+    Zw2,
+    LiczbaRozjazdow
+};
+
+int Red1 = 11;                //semafor1 czerwona komora
+int Orange1 = 12;             //semafor1 pomaranczowa komora
+int Green1 = 10;              //semafor1 zielona komora
+int White1 = 13;              //semafor1 biała komora
+int rozjazd1 = 3;             //pin serva rozjazdu1
+//int utwierdzenieprzebieg1 = 9;  przycisk od ustawiania przebiegu1
+//int zmianarozjazd1 = 8;         przycisk od zmiany stanu rozjazdu1
+//int czujnik1 = 7;               pin czujnika przy semaforze, wjazd na rozjazd
+//int czujnik2 = 6;               pin czujnika przy wyjeździe z strefy rozjazdu
+//int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
+//int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
+const int liczbaczujnikow = 6; //liczba przycisków /czujników 
+int pinCzujniki[liczbaczujnikow] = { 9,8,7,6,5,4 }; //piny konkretych czujnikow/przyciskow
+bool aktualnyprzycisk[liczbaczujnikow] = { LOW,LOW,LOW,LOW,LOW,LOW }; //aktualny stan danego czujnika/przycisku
+bool ostatniprzycisk[liczbaczujnikow] = { LOW,LOW,LOW,LOW,LOW,LOW }; //poprzedni stan danego czujnika/przycisku
+unsigned long ostatniczasprzycisk[liczbaczujnikow] = { 0,0,0,0,0,0 };
+bool sem1Sz = 0;
+unsigned long sem1SzPt = 0;   //zmienne wyświetlania sygnału Sz
+bool sem1Szmig;
+bool sem1S4 = 0;
+unsigned long sem1S4Pt = 0;   //zmienne wyświetlania sygnału S4
+bool sem1S4mig;
+bool rozjazd1nabok = 0;       //zmienna stanu rozjazdu
+bool przebiegutwierdzony[1] = { 0 };  //zmienna stanu przebiegu, utwierdzony/brak przebiegu
+bool odcinekzajety[1] = { 0 }; //zmienna stanu zajętości odcinka
+
 void setup() {
-	Serial.begin(9600);
-	pinMode(LED_BUILTIN, OUTPUT);
+    Serial.begin(9600);
+    napedzwrotnicy.attach(rozjazd1);
+    rozjazd(1, 0);
+    pinMode(Red1, OUTPUT);
+    pinMode(Orange1, OUTPUT);
+    pinMode(Green1, OUTPUT);
+    pinMode(White1, OUTPUT);
+    for (int i = 0; i < liczbaczujnikow; i++) {
+        pinMode(pinCzujniki[i], INPUT);
+    }
+    sem(1, "S1");
+}
+void loop() {
+    if (sem1Sz) {
+        if (millis() - sem1SzPt >= 500) {
+            sem1SzPt = millis();
+            if (sem1Szmig) {
+                digitalWrite(White1, HIGH);
+                sem1Szmig = 0;
+            }
+            else {
+                digitalWrite(White1, LOW);
+                sem1Szmig = 1;
+            }
+        }
+    }
+    if (sem1S4) {
+        if (millis() - sem1S4Pt >= 500) {
+            sem1S4Pt = millis();
+            if (sem1S4mig) {
+                digitalWrite(Orange1, HIGH);
+                sem1S4mig = 0;
+            }
+            else {
+                digitalWrite(Orange1, LOW);
+                sem1S4mig = 1;
+            }
+        }
+    }
+    for (int i = 0; i < liczbaczujnikow;i++) { czujnik(i); }
 }
 
-// the loop function runs over and over again until power down or reset
-void loop() {
-	digitalWrite(LED_BUILTIN, HIGH);
-	Serial.println("Dioda LED włączona");
-	delay(10000);
-	digitalWrite(LED_BUILTIN, LOW);
-	Serial.println("Dioda LED wyłączona");
-	delay(10000);
+void sem(int semafor, String sygnal) {
+    if (semafor == 1) {
+        if (sygnal == "off") {
+            sem1Sz = 0;
+            sem1S4 = 0;
+            digitalWrite(Red1, LOW);
+            digitalWrite(Orange1, LOW);
+            digitalWrite(Green1, LOW);
+            digitalWrite(White1, LOW);
+        }
+        if (sygnal == "S1") { sem(1, "off"); digitalWrite(Red1, HIGH); }
+        if (sygnal == "S2") { sem(1, "off"); digitalWrite(Green1, HIGH); }
+        if (sygnal == "Sz") { sem(1, "off"); digitalWrite(Red1, HIGH); sem1Sz = 1; }
+        if (sygnal == "S4") { sem(1, "off"); sem1S4 = 1; }
+        if (sygnal == "S10") { sem(1, "off"); digitalWrite(Green1, HIGH); digitalWrite(Orange1, HIGH); }
+    }
+}
+void rozjazd(int roz, bool pos) {
+    if (roz == 1) {
+        if (pos == 0) {
+            napedzwrotnicy.write(90);
+            rozjazd1nabok = 0;
+        }
+        if (pos == 1) {
+            napedzwrotnicy.write(135);
+            rozjazd1nabok = 1;
+        }
+    }
+}
+void przebieg(int przeb, String typ) {
+    if (przeb == 0) {
+        if (!przebiegutwierdzony[przeb] && typ == "Train") {
+            if (!rozjazd1nabok) {
+                sem(1, "S2");
+                przebiegutwierdzony[przeb] = 1;
+                Serial.println("Przebieg został utwierdzony na tor zasadniczy (pełna prędkość)");
+            }
+            else {
+                sem(1, "S10");
+                przebiegutwierdzony[przeb] = 1;
+                Serial.println("Przebieg został utwierdzony na tor boczny (predkość 40km/h)");
+            }
+        }
+        else if (!przebiegutwierdzony[przeb] && typ == "Sz") {
+            if (!rozjazd1nabok) {
+                sem(1, "Sz");
+                przebiegutwierdzony[przeb] = 1;
+                Serial.println("Podano sygnał zastępczy na semaforze 1 (Sygnał zastępczy, 40km/h)");
+            }
+        }
+        else if (przebiegutwierdzony[przeb] && typ == "Cancel") {
+            if (odcinekzajety[przeb]) {
+                Serial.println("Nie można anulować przebiegu, pociąg już za semaforem");
+            }
+            else {
+                przebiegutwierdzony[przeb] = 0;
+                sem(1, "S1");
+                Serial.println("Przebieg rozwiązany");
+            }
+        }
+        else if (!przebiegutwierdzony[przeb] && typ == "Cancel") {
+            Serial.println("Brak przebiegu do rozwiązania");
+        }
+        else if (przebiegutwierdzony[przeb] && typ != "Cancel") {
+            Serial.println("Przebieg jest już utwierdzony");
+        }
+    }
+}
+void czujnik(int czuj) {
+    aktualnyprzycisk[czuj] = digitalRead(pinCzujniki[czuj]);
+    if (aktualnyprzycisk[czuj] == HIGH && ostatniprzycisk[czuj] == LOW && millis() - ostatniczasprzycisk[czuj] > 300) {
+        ostatniczasprzycisk[czuj] = millis();
+        if (czuj == 0) {              //utwardzenie przebiegu
+            przebieg(0, "Train");
+        }
+        if (czuj == 1) {              //zmiana stanu rozjazdu
+            if (!przebiegutwierdzony[0]) {
+                if (!rozjazd1nabok) {
+                    rozjazd(1, 1);
+                    Serial.println("Rozjazd 1 w pozycji bocznej");
+                }
+                else {
+                    rozjazd(1, 0);
+                    Serial.println("Rozjazd 1 w pozycji zasadniczej");
+                }
+            }
+            else {
+                Serial.println("Nie można zmienić rozjazdu z powodu przebiegu");
+            }
+        }
+        if (czuj == 2) {              //czujnik wjazdu za semafor1
+            if (!przebiegutwierdzony[0]) {
+                Serial.println("Pociąg przejechał sygnał S1 Stój!");
+            }
+            else {
+                if (!odcinekzajety[0]) {
+                    sem(1, "S1");
+                    odcinekzajety[0] = 1;
+                    Serial.println("Pociąg wjechał za semafor1");
+                }
+                else {
+                    Serial.println("Inny pociąg wjechał na zajęty odcinek!!!");
+                }
+            }
+
+        }
+        if (czuj == 3) {              //czujnik wyjazdu z strefy rozjazdu
+            if (odcinekzajety[0]) {
+                odcinekzajety[0] = 0;
+                przebiegutwierdzony[0] = 0;
+                Serial.println("Pociąg opuścił strefę rozjazdu, przebieg został rozwiązany");
+            }
+            else {
+                Serial.println("Błąd czujnika, nie ma pociagu w strefie rozjazdowej");
+            }
+        }
+        if (czuj == 4) {              //zwolnienie przebiegu
+            przebieg(0, "Cancel");
+        }
+        if (czuj == 5) {              //sygnal zastepczy
+            przebieg(0, "Sz");
+        }
+    }
+    ostatniprzycisk[czuj] = aktualnyprzycisk[czuj];
 }
