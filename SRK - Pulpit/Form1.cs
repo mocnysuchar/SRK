@@ -1,18 +1,45 @@
 using System.IO.Ports;
+using System.Text;
+
 namespace SRK___Pulpit
 {
     public partial class Form1 : Form
     {
+        private readonly SerialPort serialPort = new SerialPort();
+
         public Form1()
         {
             InitializeComponent();
             serialPort.NewLine = "\n";
+            serialPort.Encoding = Encoding.UTF8;
             serialPort.DataReceived += SerialPort_DataReceived;
+
+            comboBoxPorts.Items.AddRange(SerialPort.GetPortNames());
+            if (comboBoxPorts.Items.Count > 0)
+                comboBoxPorts.SelectedIndex = 0;
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (serialPort.IsOpen || comboBoxPorts.SelectedItem == null)
+            {
+                return;
+            }
 
+            try
+            {
+                serialPort.PortName = comboBoxPorts.SelectedItem.ToString();
+                serialPort.BaudRate = 9600; // Taka sama prędkość jak w Arduino
+                serialPort.Open();
+
+                button1.Enabled = false;
+                button2.Enabled = true;
+                comboBoxPorts.Enabled = false;
+            }
+            catch
+            {
+                MessageBox.Show("Nie można otworzyć portu COM.");
+            }
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -22,7 +49,15 @@ namespace SRK___Pulpit
 
         private void button2_Click(object sender, EventArgs e)
         {
+            serialPort.Close();
+            button1.Enabled = true;
+            button2.Enabled = false;
+            comboBoxPorts.Enabled = true;
+        }
 
+        private void button3_Click(object sender, EventArgs e)
+        {
+            textBoxLog.Clear();
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -33,20 +68,25 @@ namespace SRK___Pulpit
         {
             try
             {
-                // Odczyt pełnej linii i usunięcie znaku '\r'
-                string linia = serialPort.ReadLine().Trim();
+                string tekst = serialPort.ReadLine().Trim();
 
-                // Bezpieczne przekazanie danych do wątku głównego UI
-                this.BeginInvoke(new Action(() =>
-                {
-                    // Tutaj bezpiecznie aktualizujesz kontrolki i parsujesz komendę
-                    textBoxLog.AppendText(linia + Environment.NewLine);
-                }));
+                if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
+                    return;
+
+                Invoke(() => textBoxLog.AppendText(tekst + Environment.NewLine));
             }
-            catch (Exception)
+            catch
             {
-                // Zabezpieczenie na wypadek nagłego odłączenia kabla USB w trakcie odczytu
             }
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (serialPort.IsOpen)
+                serialPort.Close();
+
+            serialPort.Dispose();
+            base.OnFormClosing(e);
         }
     }
 }

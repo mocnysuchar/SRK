@@ -32,51 +32,76 @@
             button2 = new Button();
             button3 = new Button();
             panel1 = new Panel();
+            comboBoxPorts = new ComboBox();
+            textBoxLog = new TextBox();
             SuspendLayout();
             // 
             // button1
             // 
-            button1.Location = new Point(122, 80);
+            button1.Location = new Point(12, 12);
             button1.Name = "button1";
-            button1.Size = new Size(53, 23);
+            button1.Size = new Size(100, 23);
             button1.TabIndex = 0;
-            button1.Text = "button1";
+            button1.Text = "Połącz";
             button1.UseVisualStyleBackColor = true;
             button1.Click += button1_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(413, 133);
+            button2.Enabled = false;
+            button2.Location = new Point(222, 12);
             button2.Name = "button2";
-            button2.Size = new Size(53, 23);
+            button2.Size = new Size(100, 23);
             button2.TabIndex = 1;
-            button2.Text = "button2";
+            button2.Text = "Rozłącz";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
             // button3
             // 
-            button3.Location = new Point(198, 133);
+            button3.Location = new Point(117, 12);
             button3.Name = "button3";
-            button3.Size = new Size(53, 23);
+            button3.Size = new Size(90, 23);
             button3.TabIndex = 2;
-            button3.Text = "button3";
+            button3.Text = "Wyczyść";
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // panel1
             // 
             panel1.BackColor = Color.Gray;
-            panel1.Location = new Point(257, 140);
+            panel1.Location = new Point(12, 42);
             panel1.Name = "panel1";
             panel1.Size = new Size(150, 8);
             panel1.TabIndex = 3;
             panel1.Paint += panel1_Paint;
             // 
+            // comboBoxPorts
+            // 
+            comboBoxPorts.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxPorts.FormattingEnabled = true;
+            comboBoxPorts.Location = new Point(12, 72);
+            comboBoxPorts.Name = "comboBoxPorts";
+            comboBoxPorts.Size = new Size(100, 23);
+            comboBoxPorts.TabIndex = 4;
+            // 
+            // textBoxLog
+            // 
+            textBoxLog.Location = new Point(12, 110);
+            textBoxLog.Multiline = true;
+            textBoxLog.Name = "textBoxLog";
+            textBoxLog.ReadOnly = true;
+            textBoxLog.ScrollBars = ScrollBars.Vertical;
+            textBoxLog.Size = new Size(760, 290);
+            textBoxLog.TabIndex = 5;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(811, 444);
+            Controls.Add(textBoxLog);
+            Controls.Add(comboBoxPorts);
             Controls.Add(panel1);
             Controls.Add(button3);
             Controls.Add(button2);
@@ -85,6 +110,7 @@
             Text = "Form1";
             Load += Form1_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -93,5 +119,7 @@
         private Button button2;
         private Button button3;
         private Panel panel1;
+        private ComboBox comboBoxPorts;
+        private TextBox textBoxLog;
     }
 }
