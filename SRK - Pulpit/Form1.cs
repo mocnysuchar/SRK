@@ -102,7 +102,50 @@ namespace SRK___Pulpit
 
         }
 
+        private void buttonSend_Click(object sender, EventArgs e)
+        {
+            SendCommand();
+        }
+
+        private void textBoxCommand_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                SendCommand();
+            }
+        }
+
+        private void SendCommand()
+        {
+            if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
+                return;
+            }
+
+            string command = textBoxCommand.Text.Trim();
+            if (string.IsNullOrEmpty(command))
+                return;
+
+            try
+            {
+                serialPort.WriteLine(command);
+                textBoxLog.AppendText(">> " + command + Environment.NewLine);
+                textBoxCommand.Clear();
+            }
+            catch
+            {
+                MessageBox.Show("Nie udało się wysłać komendy.");
+            }
+        }
+
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBoxCommand_TextChanged(object sender, EventArgs e)
         {
 
         }

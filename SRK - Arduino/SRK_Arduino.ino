@@ -47,6 +47,7 @@ bool sem1S4mig;
 bool rozjazd1nabok = 0;       //zmienna stanu rozjazdu
 bool przebiegutwierdzony[1] = { 0 };  //zmienna stanu przebiegu, utwierdzony/brak przebiegu
 bool odcinekzajety[1] = { 0 }; //zmienna stanu zajętości odcinka
+String komenda = "";
 
 void setup() {
     Serial.begin(9600);
@@ -62,19 +63,18 @@ void setup() {
     sem(1, "S1");
 }
 void loop() {
-    String komenda = "";
     if (Serial.available() > 0) {
         komenda = Serial.readStringUntil('\n');
         komenda.trim();
         komenda.toLowerCase();
-        Serial.println(komenda + "PC");
-        if (komenda == "T1Z") {
+        Serial.println(komenda + " + PC");
+        if (komenda == "t1z") {
             odcinekzajety[0] = 1;
-			Serial.println("TOR1Z");
+			Serial.println("TOR1/Z");
         }
-        if (komenda == "T1W") {
+        if (komenda == "t1w") {
             odcinekzajety[0] = 0;
-            Serial.println("TOR1W");
+            Serial.println("TOR1/W");
         }
     }
     if (sem1Sz) {

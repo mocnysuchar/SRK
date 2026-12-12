@@ -34,6 +34,8 @@
             panel1 = new Panel();
             comboBoxPorts = new ComboBox();
             textBoxLog = new TextBox();
+            textBoxCommand = new TextBox();
+            buttonSend = new Button();
             SuspendLayout();
             // 
             // button1
@@ -69,8 +71,8 @@
             // 
             // panel1
             // 
-            panel1.BackColor = Color.Gray;
-            panel1.Location = new Point(12, 42);
+            panel1.BackColor = SystemColors.GrayText;
+            panel1.Location = new Point(296, 179);
             panel1.Name = "panel1";
             panel1.Size = new Size(150, 8);
             panel1.TabIndex = 3;
@@ -87,7 +89,7 @@
             // 
             // textBoxLog
             // 
-            textBoxLog.Location = new Point(12, 110);
+            textBoxLog.Location = new Point(12, 274);
             textBoxLog.Multiline = true;
             textBoxLog.Name = "textBoxLog";
             textBoxLog.ReadOnly = true;
@@ -96,11 +98,32 @@
             textBoxLog.TabIndex = 5;
             textBoxLog.TextChanged += textBoxLog_TextChanged;
             // 
+            // textBoxCommand
+            // 
+            textBoxCommand.Location = new Point(12, 570);
+            textBoxCommand.Name = "textBoxCommand";
+            textBoxCommand.Size = new Size(680, 23);
+            textBoxCommand.TabIndex = 6;
+            textBoxCommand.TextChanged += textBoxCommand_TextChanged;
+            textBoxCommand.KeyDown += textBoxCommand_KeyDown;
+            // 
+            // buttonSend
+            // 
+            buttonSend.Location = new Point(698, 570);
+            buttonSend.Name = "buttonSend";
+            buttonSend.Size = new Size(74, 25);
+            buttonSend.TabIndex = 7;
+            buttonSend.Text = "Wyślij";
+            buttonSend.UseVisualStyleBackColor = true;
+            buttonSend.Click += buttonSend_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(811, 444);
+            ClientSize = new Size(811, 607);
+            Controls.Add(buttonSend);
+            Controls.Add(textBoxCommand);
             Controls.Add(textBoxLog);
             Controls.Add(comboBoxPorts);
             Controls.Add(panel1);
@@ -122,5 +145,7 @@
         private Panel panel1;
         private ComboBox comboBoxPorts;
         private TextBox textBoxLog;
+        private TextBox textBoxCommand;
+        private Button buttonSend;
     }
 }
