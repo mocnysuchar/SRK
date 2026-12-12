@@ -17,6 +17,6 @@
 // User Defined Errors to Ignore below... [vm.intellisense.ignore-error-codes]
 #include <arduino.h>
 #include <pins_arduino.h> 
-#include "..\SRK - Arduino.ino"
+#include "..\SRK_Arduino.ino"
 #endif
 #endif

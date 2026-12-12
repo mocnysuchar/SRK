@@ -70,6 +70,14 @@ namespace SRK___Pulpit
             {
                 string tekst = serialPort.ReadLine().Trim();
 
+                if (tekst == "TOR1/Z")
+                {
+                    panel1.BackColor = Color.Red;
+                }
+                if (tekst == "TOR1/W")
+                {
+                    panel1.BackColor = Color.Green;
+                }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
                     return;
 
@@ -85,11 +93,16 @@ namespace SRK___Pulpit
             if (serialPort.IsOpen)
                 serialPort.Close();
 
-            serialPort.Disp ose();
+            serialPort.Dispose();
             base.OnFormClosing(e);
         }
 
         private void textBoxLog_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }

@@ -62,6 +62,21 @@ void setup() {
     sem(1, "S1");
 }
 void loop() {
+    String komenda = "";
+    if (Serial.available() > 0) {
+        komenda = Serial.readStringUntil('\n');
+        komenda.trim();
+        komenda.toLowerCase();
+        Serial.println(komenda + "PC");
+        if (komenda == "T1Z") {
+            odcinekzajety[0] = 1;
+			Serial.println("TOR1Z");
+        }
+        if (komenda == "T1W") {
+            odcinekzajety[0] = 0;
+            Serial.println("TOR1W");
+        }
+    }
     if (sem1Sz) {
         if (millis() - sem1SzPt >= 500) {
             sem1SzPt = millis();
