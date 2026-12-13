@@ -70,18 +70,21 @@ namespace SRK___Pulpit
             {
                 string tekst = serialPort.ReadLine().Trim();
 
-                if (tekst == "/t1z")
+                if (tekst == "// t1z")
                 {
                     panel1.BackColor = Color.Red;
                 }
-                if (tekst == "/t1w")
+                if (tekst == "// t1w")
                 {
                     panel1.BackColor = Color.Green;
                 }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
                     return;
+                if (tekst.StartsWith("// ") || tekst.StartsWith("<< "))
+                    Invoke(() => textBoxLog.AppendText(tekst + Environment.NewLine));
+                else
+                    Invoke(() => textBox1.AppendText(tekst + Environment.NewLine));
 
-                Invoke(() => textBoxLog.AppendText(tekst + Environment.NewLine));
             }
             catch
             {
@@ -166,6 +169,48 @@ namespace SRK___Pulpit
             serialPort.WriteLine("t1w");
         }
 
-        
+        private void button11_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+
+            serialPort.WriteLine("przebieg_sz");
+        }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+
+            serialPort.WriteLine("zwolnij_przebieg");
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+            serialPort.WriteLine("przebieg_train");
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+            serialPort.WriteLine("zmien_rozjazd");
+        }
+
+        private void button8_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+            serialPort.WriteLine("czujnik_sem1");
+        }
+
+        private void button9_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+            serialPort.WriteLine("czujnik_rozjkps");
+        }
     }
 }

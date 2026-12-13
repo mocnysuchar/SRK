@@ -44,6 +44,7 @@
             button9 = new Button();
             button10 = new Button();
             button11 = new Button();
+            textBox1 = new TextBox();
             SuspendLayout();
             // 
             // button1
@@ -80,9 +81,9 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.GrayText;
-            panel1.Location = new Point(296, 179);
+            panel1.Location = new Point(297, 174);
             panel1.Name = "panel1";
-            panel1.Size = new Size(150, 8);
+            panel1.Size = new Size(150, 6);
             panel1.TabIndex = 3;
             panel1.Paint += panel1_Paint;
             // 
@@ -102,7 +103,7 @@
             textBoxLog.Name = "textBoxLog";
             textBoxLog.ReadOnly = true;
             textBoxLog.ScrollBars = ScrollBars.Vertical;
-            textBoxLog.Size = new Size(760, 290);
+            textBoxLog.Size = new Size(195, 290);
             textBoxLog.TabIndex = 5;
             textBoxLog.TextChanged += textBoxLog_TextChanged;
             // 
@@ -153,6 +154,7 @@
             button6.TabIndex = 10;
             button6.Text = "Przebieg";
             button6.UseVisualStyleBackColor = true;
+            button6.Click += button6_Click;
             // 
             // button7
             // 
@@ -162,6 +164,7 @@
             button7.TabIndex = 11;
             button7.Text = "Rozjazd";
             button7.UseVisualStyleBackColor = true;
+            button7.Click += button7_Click;
             // 
             // button8
             // 
@@ -171,6 +174,7 @@
             button8.TabIndex = 12;
             button8.Text = "Czujnik1";
             button8.UseVisualStyleBackColor = true;
+            button8.Click += button8_Click;
             // 
             // button9
             // 
@@ -180,6 +184,7 @@
             button9.TabIndex = 13;
             button9.Text = "Czujnik2";
             button9.UseVisualStyleBackColor = true;
+            button9.Click += button9_Click;
             // 
             // button10
             // 
@@ -189,6 +194,7 @@
             button10.TabIndex = 14;
             button10.Text = "ZwolnijP";
             button10.UseVisualStyleBackColor = true;
+            button10.Click += button10_Click;
             // 
             // button11
             // 
@@ -198,12 +204,24 @@
             button11.TabIndex = 15;
             button11.Text = "Sz";
             button11.UseVisualStyleBackColor = true;
+            button11.Click += button11_Click;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(213, 274);
+            textBox1.Multiline = true;
+            textBox1.Name = "textBox1";
+            textBox1.ReadOnly = true;
+            textBox1.ScrollBars = ScrollBars.Vertical;
+            textBox1.Size = new Size(559, 290);
+            textBox1.TabIndex = 16;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1003, 607);
+            ClientSize = new Size(1002, 607);
+            Controls.Add(textBox1);
             Controls.Add(button11);
             Controls.Add(button10);
             Controls.Add(button9);
@@ -245,5 +263,6 @@
         private Button button9;
         private Button button10;
         private Button button11;
+        private TextBox textBox1;
     }
 }

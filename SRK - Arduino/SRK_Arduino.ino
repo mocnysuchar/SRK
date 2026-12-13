@@ -67,14 +67,67 @@ void loop() {
         komenda = Serial.readStringUntil('\n');
         komenda.trim();
         komenda.toLowerCase();
-        Serial.println(komenda + " + PC");
+        Serial.println("<< " + komenda + " + PC");
         if (komenda == "t1z") {
             odcinekzajety[0] = 1;
-			Serial.println("/t1z");
+			Serial.println("// t1z");
         }
-        if (komenda == "t1w") {
+        else if (komenda == "t1w") {
             odcinekzajety[0] = 0;
-            Serial.println("/t1w");
+            Serial.println("// t1w");
+        }
+		else if (komenda == "przebieg_train") {
+			przebieg(0, "Train");
+			Serial.println("// przebieg_train");
+		}
+        else if (komenda == "zmien_rozjazd") {
+            if (!przebiegutwierdzony[0]) {
+                if (!rozjazd1nabok) {
+                    rozjazd(1, 1);
+                    Serial.println("Rozjazd 1 w pozycji bocznej");
+                }
+                else {
+                    rozjazd(1, 0);
+                    Serial.println("Rozjazd 1 w pozycji zasadniczej");
+                }
+            }
+            else {
+                Serial.println("Nie można zmienić rozjazdu z powodu przebiegu");
+            }
+        }
+        else if(komenda == "czujnik_sem1") {              //czujnik wjazdu za semafor1
+            if (!przebiegutwierdzony[0]) {
+                Serial.println("Pociąg przejechał sygnał S1 Stój!");
+            }
+            else {
+                if (!odcinekzajety[0]) {
+                    sem(1, "S1");
+                    odcinekzajety[0] = 1;
+                    Serial.println("Pociąg wjechał za semafor1");
+                }
+                else {
+                    Serial.println("Inny pociąg wjechał na zajęty odcinek!!!");
+                }
+            }
+
+        }
+        else if(komenda == "czujnik_rozjkps") {              //czujnik wyjazdu z strefy rozjazdu
+            if (odcinekzajety[0]) {
+                odcinekzajety[0] = 0;
+                przebiegutwierdzony[0] = 0;
+                Serial.println("Pociąg opuścił strefę rozjazdu, przebieg został rozwiązany");
+            }
+            else {
+                Serial.println("Błąd czujnika, nie ma pociagu w strefie rozjazdowej");
+            }
+        }
+		else if (komenda == "przebieg_sz") {
+            przebieg(0, "Sz");
+            Serial.println("// przebieg_sz");
+		}
+        else if (komenda == "zwolnij_przebieg") {
+            przebieg(0, "Cancel");
+            Serial.println("// zwolnij_przebieg");
         }
     }
     if (sem1Sz) {
