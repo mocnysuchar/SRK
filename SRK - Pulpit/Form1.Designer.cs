@@ -45,6 +45,13 @@
             button10 = new Button();
             button11 = new Button();
             textBox1 = new TextBox();
+            panel2 = new Panel();
+            panel3 = new Panel();
+            panel5 = new Panel();
+            panel6 = new Panel();
+            panel7 = new Panel();
+            panel4 = new Panel();
+            panel8 = new Panel();
             SuspendLayout();
             // 
             // button1
@@ -81,9 +88,9 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.GrayText;
-            panel1.Location = new Point(297, 174);
+            panel1.Location = new Point(278, 174);
             panel1.Name = "panel1";
-            panel1.Size = new Size(150, 6);
+            panel1.Size = new Size(150, 10);
             panel1.TabIndex = 3;
             panel1.Paint += panel1_Paint;
             // 
@@ -216,11 +223,77 @@
             textBox1.Size = new Size(559, 290);
             textBox1.TabIndex = 16;
             // 
+            // panel2
+            // 
+            panel2.BackColor = SystemColors.GrayText;
+            panel2.Location = new Point(252, 174);
+            panel2.Name = "panel2";
+            panel2.Size = new Size(20, 10);
+            panel2.TabIndex = 4;
+            // 
+            // panel3
+            // 
+            panel3.BackColor = SystemColors.GrayText;
+            panel3.Location = new Point(232, 193);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(10, 27);
+            panel3.TabIndex = 5;
+            panel3.Paint += panel3_Paint;
+            // 
+            // panel5
+            // 
+            panel5.BackColor = SystemColors.GrayText;
+            panel5.Location = new Point(232, 210);
+            panel5.Name = "panel5";
+            panel5.Size = new Size(40, 10);
+            panel5.TabIndex = 6;
+            panel5.Paint += panel5_Paint;
+            // 
+            // panel6
+            // 
+            panel6.BackColor = SystemColors.GrayText;
+            panel6.Location = new Point(278, 210);
+            panel6.Name = "panel6";
+            panel6.Size = new Size(150, 10);
+            panel6.TabIndex = 4;
+            // 
+            // panel7
+            // 
+            panel7.BackColor = SystemColors.GrayText;
+            panel7.Location = new Point(185, 174);
+            panel7.Name = "panel7";
+            panel7.Size = new Size(57, 10);
+            panel7.TabIndex = 5;
+            // 
+            // panel4
+            // 
+            panel4.BackColor = SystemColors.GrayText;
+            panel4.Location = new Point(242, 174);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(10, 10);
+            panel4.TabIndex = 6;
+            // 
+            // panel8
+            // 
+            panel8.BackColor = SystemColors.GrayText;
+            panel8.Location = new Point(232, 183);
+            panel8.Name = "panel8";
+            panel8.Size = new Size(10, 10);
+            panel8.TabIndex = 7;
+            panel8.Paint += panel8_Paint;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1002, 607);
+            Controls.Add(panel8);
+            Controls.Add(panel4);
+            Controls.Add(panel3);
+            Controls.Add(panel7);
+            Controls.Add(panel6);
+            Controls.Add(panel5);
+            Controls.Add(panel2);
             Controls.Add(textBox1);
             Controls.Add(button11);
             Controls.Add(button10);
@@ -264,5 +337,12 @@
         private Button button10;
         private Button button11;
         private TextBox textBox1;
+        private Panel panel2;
+        private Panel panel3;
+        private Panel panel5;
+        private Panel panel6;
+        private Panel panel7;
+        private Panel panel4;
+        private Panel panel8;
     }
 }
