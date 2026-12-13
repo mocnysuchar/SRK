@@ -36,6 +36,14 @@
             textBoxLog = new TextBox();
             textBoxCommand = new TextBox();
             buttonSend = new Button();
+            button4 = new Button();
+            button5 = new Button();
+            button6 = new Button();
+            button7 = new Button();
+            button8 = new Button();
+            button9 = new Button();
+            button10 = new Button();
+            button11 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -51,7 +59,7 @@
             // button2
             // 
             button2.Enabled = false;
-            button2.Location = new Point(222, 12);
+            button2.Location = new Point(213, 12);
             button2.Name = "button2";
             button2.Size = new Size(100, 23);
             button2.TabIndex = 1;
@@ -117,11 +125,93 @@
             buttonSend.UseVisualStyleBackColor = true;
             buttonSend.Click += buttonSend_Click;
             // 
+            // button4
+            // 
+            button4.Location = new Point(906, 12);
+            button4.Name = "button4";
+            button4.Size = new Size(85, 23);
+            button4.TabIndex = 8;
+            button4.Text = "Tor 1 Zajęty";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
+            // 
+            // button5
+            // 
+            button5.Location = new Point(906, 41);
+            button5.Name = "button5";
+            button5.Size = new Size(85, 23);
+            button5.TabIndex = 9;
+            button5.Text = "Tor 1 Wolny";
+            button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
+            // 
+            // button6
+            // 
+            button6.Location = new Point(825, 12);
+            button6.Name = "button6";
+            button6.Size = new Size(75, 23);
+            button6.TabIndex = 10;
+            button6.Text = "Przebieg";
+            button6.UseVisualStyleBackColor = true;
+            // 
+            // button7
+            // 
+            button7.Location = new Point(825, 41);
+            button7.Name = "button7";
+            button7.Size = new Size(75, 23);
+            button7.TabIndex = 11;
+            button7.Text = "Rozjazd";
+            button7.UseVisualStyleBackColor = true;
+            // 
+            // button8
+            // 
+            button8.Location = new Point(825, 72);
+            button8.Name = "button8";
+            button8.Size = new Size(75, 23);
+            button8.TabIndex = 12;
+            button8.Text = "Czujnik1";
+            button8.UseVisualStyleBackColor = true;
+            // 
+            // button9
+            // 
+            button9.Location = new Point(825, 101);
+            button9.Name = "button9";
+            button9.Size = new Size(75, 23);
+            button9.TabIndex = 13;
+            button9.Text = "Czujnik2";
+            button9.UseVisualStyleBackColor = true;
+            // 
+            // button10
+            // 
+            button10.Location = new Point(825, 130);
+            button10.Name = "button10";
+            button10.Size = new Size(75, 23);
+            button10.TabIndex = 14;
+            button10.Text = "ZwolnijP";
+            button10.UseVisualStyleBackColor = true;
+            // 
+            // button11
+            // 
+            button11.Location = new Point(825, 159);
+            button11.Name = "button11";
+            button11.Size = new Size(75, 23);
+            button11.TabIndex = 15;
+            button11.Text = "Sz";
+            button11.UseVisualStyleBackColor = true;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(811, 607);
+            ClientSize = new Size(1003, 607);
+            Controls.Add(button11);
+            Controls.Add(button10);
+            Controls.Add(button9);
+            Controls.Add(button8);
+            Controls.Add(button7);
+            Controls.Add(button6);
+            Controls.Add(button5);
+            Controls.Add(button4);
             Controls.Add(buttonSend);
             Controls.Add(textBoxCommand);
             Controls.Add(textBoxLog);
@@ -147,5 +237,13 @@
         private TextBox textBoxLog;
         private TextBox textBoxCommand;
         private Button buttonSend;
+        private Button button4;
+        private Button button5;
+        private Button button6;
+        private Button button7;
+        private Button button8;
+        private Button button9;
+        private Button button10;
+        private Button button11;
     }
 }

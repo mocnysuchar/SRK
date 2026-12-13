@@ -10,5 +10,7 @@
     <Platform Solution="*|x86" Project="x86" />
     <Deploy />
   </Project>
-  <Project Path="SRK - Pulpit/SRK - Pulpit.csproj" />
+  <Project Path="SRK - Pulpit/SRK - Pulpit.csproj">
+    <BuildType Solution="Release|Any CPU" Project="Debug" />
+  </Project>
 </Solution>

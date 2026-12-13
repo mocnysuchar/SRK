@@ -58,7 +58,7 @@ void setup() {
     pinMode(Green1, OUTPUT);
     pinMode(White1, OUTPUT);
     for (int i = 0; i < liczbaczujnikow; i++) {
-        pinMode(pinCzujniki[i], INPUT);
+        pinMode(pinCzujniki[i], INPUT_PULLUP);
     }
     sem(1, "S1");
 }
@@ -70,11 +70,11 @@ void loop() {
         Serial.println(komenda + " + PC");
         if (komenda == "t1z") {
             odcinekzajety[0] = 1;
-			Serial.println("TOR1/Z");
+			Serial.println("/t1z");
         }
         if (komenda == "t1w") {
             odcinekzajety[0] = 0;
-            Serial.println("TOR1/W");
+            Serial.println("/t1w");
         }
     }
     if (sem1Sz) {

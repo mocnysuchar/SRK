@@ -70,11 +70,11 @@ namespace SRK___Pulpit
             {
                 string tekst = serialPort.ReadLine().Trim();
 
-                if (tekst == "TOR1/Z")
+                if (tekst == "/t1z")
                 {
                     panel1.BackColor = Color.Red;
                 }
-                if (tekst == "TOR1/W")
+                if (tekst == "/t1w")
                 {
                     panel1.BackColor = Color.Green;
                 }
@@ -149,5 +149,23 @@ namespace SRK___Pulpit
         {
 
         }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+
+            serialPort.WriteLine("t1z");
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+
+            serialPort.WriteLine("t1w");
+        }
+
+        
     }
 }
