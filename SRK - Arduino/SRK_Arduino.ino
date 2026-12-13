@@ -1,5 +1,4 @@
 #include <Servo.h>
-Servo napedzwrotnicy;
 
 enum SemaforID {
     SemA = 0,
@@ -22,11 +21,19 @@ enum RozjazdID {
     LiczbaRozjazdow
 };
 
+Servo napedzwrotnicy[LiczbaRozjazdow];
+const int pinySerw[LiczbaRozjazdow] = { 2,3 }; //piny serw do sterowania rozjazdami
+const int katyRozjazdow[LiczbaRozjazdow][2] = {
+    //na wprost, na bok
+       { 90   ,   135 },
+       { 90   ,   135 } }; //kąty serw do sterowania rozjazdami
+
 int Red1 = 11;                //semafor1 czerwona komora
 int Orange1 = 12;             //semafor1 pomaranczowa komora
 int Green1 = 10;              //semafor1 zielona komora
 int White1 = 13;              //semafor1 biała komora
 int rozjazd1 = 3;             //pin serva rozjazdu1
+int rozjazd2 = 2;             //pin serva rozjazdu1
 //int utwierdzenieprzebieg1 = 9;  przycisk od ustawiania przebiegu1
 //int zmianarozjazd1 = 8;         przycisk od zmiany stanu rozjazdu1
 //int czujnik1 = 7;               pin czujnika przy semaforze, wjazd na rozjazd
@@ -44,15 +51,13 @@ bool sem1Szmig;
 bool sem1S4 = 0;
 unsigned long sem1S4Pt = 0;   //zmienne wyświetlania sygnału S4
 bool sem1S4mig;
-bool rozjazdnabok[LiczbaRozjazdow] = {0,0};       //zmienna stanu rozjazdu
+bool rozjazdnabok[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
 bool przebiegutwierdzony[1] = { 0 };  //zmienna stanu przebiegu, utwierdzony/brak przebiegu
 bool odcinekzajety[1] = { 0 }; //zmienna stanu zajętości odcinka
 String komenda = "";
 
 void setup() {
     Serial.begin(9600);
-    napedzwrotnicy.attach(rozjazd1);
-    rozjazd(1, 0);
     pinMode(Red1, OUTPUT);
     pinMode(Orange1, OUTPUT);
     pinMode(Green1, OUTPUT);
@@ -61,77 +66,82 @@ void setup() {
         pinMode(pinCzujniki[i], INPUT_PULLUP);
     }
     sem(1, "S1");
+    for (int n = 0; n < LiczbaRozjazdow; n++) {
+		napedzwrotnicy[n].attach(pinySerw[n]);
+        napedzwrotnicy[n].write(katyRozjazdow[n][0]); //ustawienie rozjazdów w pozycji zasadniczej]
+        Serial.println("//rozjazd:" + String(n + 1) + ":0");
+    }
 }
 void loop() {
-	checkdataReceived();
-/*   if (Serial.available() > 0) {
-        komenda = Serial.readStringUntil('\n');
-        komenda.trim();
-        komenda.toLowerCase();
-        Serial.println("<< " + komenda + " + PC");
-        if (komenda == "t1z") {
-            odcinekzajety[0] = 1;
-			Serial.println("// t1z");
-        }
-        else if (komenda == "t1w") {
-            odcinekzajety[0] = 0;
-            Serial.println("// t1w");
-        }
-		else if (komenda == "przebieg_train") {
-			przebieg(0, "Train");
-			Serial.println("// przebieg_train");
-		}
-        else if (komenda == "zmien_rozjazd") {
-            if (!przebiegutwierdzony[0]) {
-                if (!rozjazdnabok[0]) {
-                    rozjazd(1, 1);
-                    Serial.println("Rozjazd 1 w pozycji bocznej");
-                }
-                else {
-                    rozjazd(1, 0);
-                    Serial.println("Rozjazd 1 w pozycji zasadniczej");
-                }
+    checkdataReceived();
+    /*   if (Serial.available() > 0) {
+            komenda = Serial.readStringUntil('\n');
+            komenda.trim();
+            komenda.toLowerCase();
+            Serial.println("<< " + komenda + " + PC");
+            if (komenda == "t1z") {
+                odcinekzajety[0] = 1;
+                Serial.println("// t1z");
             }
-            else {
-                Serial.println("Nie można zmienić rozjazdu z powodu przebiegu");
-            }
-        }
-        else if(komenda == "czujnik_sem1") {              //czujnik wjazdu za semafor1
-            if (!przebiegutwierdzony[0]) {
-                Serial.println("Pociąg przejechał sygnał S1 Stój!");
-            }
-            else {
-                if (!odcinekzajety[0]) {
-                    sem(1, "S1");
-                    odcinekzajety[0] = 1;
-                    Serial.println("Pociąg wjechał za semafor1");
-                }
-                else {
-                    Serial.println("Inny pociąg wjechał na zajęty odcinek!!!");
-                }
-            }
-
-        }
-        else if(komenda == "czujnik_rozjkps") {              //czujnik wyjazdu z strefy rozjazdu
-            if (odcinekzajety[0]) {
+            else if (komenda == "t1w") {
                 odcinekzajety[0] = 0;
-                przebiegutwierdzony[0] = 0;
-                Serial.println("Pociąg opuścił strefę rozjazdu, przebieg został rozwiązany");
+                Serial.println("// t1w");
             }
-            else {
-                Serial.println("Błąd czujnika, nie ma pociagu w strefie rozjazdowej");
+            else if (komenda == "przebieg_train") {
+                przebieg(0, "Train");
+                Serial.println("// przebieg_train");
+            }
+            else if (komenda == "zmien_rozjazd") {
+                if (!przebiegutwierdzony[0]) {
+                    if (!rozjazdnabok[0]) {
+                        rozjazd(1, 1);
+                        Serial.println("Rozjazd 1 w pozycji bocznej");
+                    }
+                    else {
+                        rozjazd(1, 0);
+                        Serial.println("Rozjazd 1 w pozycji zasadniczej");
+                    }
+                }
+                else {
+                    Serial.println("Nie można zmienić rozjazdu z powodu przebiegu");
+                }
+            }
+            else if(komenda == "czujnik_sem1") {              //czujnik wjazdu za semafor1
+                if (!przebiegutwierdzony[0]) {
+                    Serial.println("Pociąg przejechał sygnał S1 Stój!");
+                }
+                else {
+                    if (!odcinekzajety[0]) {
+                        sem(1, "S1");
+                        odcinekzajety[0] = 1;
+                        Serial.println("Pociąg wjechał za semafor1");
+                    }
+                    else {
+                        Serial.println("Inny pociąg wjechał na zajęty odcinek!!!");
+                    }
+                }
+
+            }
+            else if(komenda == "czujnik_rozjkps") {              //czujnik wyjazdu z strefy rozjazdu
+                if (odcinekzajety[0]) {
+                    odcinekzajety[0] = 0;
+                    przebiegutwierdzony[0] = 0;
+                    Serial.println("Pociąg opuścił strefę rozjazdu, przebieg został rozwiązany");
+                }
+                else {
+                    Serial.println("Błąd czujnika, nie ma pociagu w strefie rozjazdowej");
+                }
+            }
+            else if (komenda == "przebieg_sz") {
+                przebieg(0, "Sz");
+                Serial.println("// przebieg_sz");
+            }
+            else if (komenda == "zwolnij_przebieg") {
+                przebieg(0, "Cancel");
+                Serial.println("// zwolnij_przebieg");
             }
         }
-		else if (komenda == "przebieg_sz") {
-            przebieg(0, "Sz");
-            Serial.println("// przebieg_sz");
-		}
-        else if (komenda == "zwolnij_przebieg") {
-            przebieg(0, "Cancel");
-            Serial.println("// zwolnij_przebieg");
-        }
-    }
-    */
+        */
     if (sem1Sz) {
         if (millis() - sem1SzPt >= 500) {
             sem1SzPt = millis();
@@ -179,32 +189,31 @@ void sem(int semafor, String sygnal) {
     }
 }
 void rozjazd(int roz, bool pos) {
-    if (roz == 1) {
-        /*
-        if (pos == 0) {
-            napedzwrotnicy.write(90);
+    /*
+    if (pos == 0) {
+        napedzwrotnicy.write(90);
+        rozjazdnabok[roz] = 0;
+        Serial.println("Rozjazd 1 w pozycji zasadniczej");
+    }
+    if (pos == 1) {
+        napedzwrotnicy.write(135);
+        rozjazdnabok[roz] = 1;
+        Serial.println("Rozjazd 1 w pozycji bocznej");
+    }
+    */
+    roz = roz - 1; // Indeksowanie od 0 dla tablicy napedzwrotnicy i rozjazdnabok
+    if (pos == 0) {
+        if (!rozjazdnabok[roz]) {
+            napedzwrotnicy[roz].write(135);
+            rozjazdnabok[roz] = 1;
+            Serial.println("Rozjazd 1 w pozycji bocznej");
+            Serial.println("//rozjazd:1:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+        }
+        else {
+            napedzwrotnicy[roz].write(90);
             rozjazdnabok[roz] = 0;
             Serial.println("Rozjazd 1 w pozycji zasadniczej");
-        }
-        if (pos == 1) {
-            napedzwrotnicy.write(135);
-            rozjazdnabok[roz] = 1;
-			Serial.println("Rozjazd 1 w pozycji bocznej");
-        }
-        */
-        if (pos == 0) {
-            if (!rozjazdnabok[roz]) {
-                napedzwrotnicy.write(135);
-                rozjazdnabok[roz] = 1;
-                Serial.println("Rozjazd 1 w pozycji bocznej");
-				Serial.println("//rozjazd:1:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
-            }
-            else {
-				napedzwrotnicy.write(90);
-				rozjazdnabok[roz] = 0;
-				Serial.println("Rozjazd 1 w pozycji zasadniczej");
-				Serial.println("//rozjazd:1:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
-            }
+            Serial.println("//rozjazd:1:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
         }
     }
 }
@@ -332,4 +341,4 @@ void checkdataReceived() {
             }
         }
     }
-}   
+}
