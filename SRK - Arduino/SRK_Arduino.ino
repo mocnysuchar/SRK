@@ -44,7 +44,7 @@ bool sem1Szmig;
 bool sem1S4 = 0;
 unsigned long sem1S4Pt = 0;   //zmienne wyświetlania sygnału S4
 bool sem1S4mig;
-bool rozjazd1nabok = 0;       //zmienna stanu rozjazdu
+bool rozjazdnabok[LiczbaRozjazdow] = {0,0};       //zmienna stanu rozjazdu
 bool przebiegutwierdzony[1] = { 0 };  //zmienna stanu przebiegu, utwierdzony/brak przebiegu
 bool odcinekzajety[1] = { 0 }; //zmienna stanu zajętości odcinka
 String komenda = "";
@@ -63,7 +63,8 @@ void setup() {
     sem(1, "S1");
 }
 void loop() {
-    if (Serial.available() > 0) {
+	checkdataReceived();
+/*   if (Serial.available() > 0) {
         komenda = Serial.readStringUntil('\n');
         komenda.trim();
         komenda.toLowerCase();
@@ -82,7 +83,7 @@ void loop() {
 		}
         else if (komenda == "zmien_rozjazd") {
             if (!przebiegutwierdzony[0]) {
-                if (!rozjazd1nabok) {
+                if (!rozjazdnabok[0]) {
                     rozjazd(1, 1);
                     Serial.println("Rozjazd 1 w pozycji bocznej");
                 }
@@ -130,6 +131,7 @@ void loop() {
             Serial.println("// zwolnij_przebieg");
         }
     }
+    */
     if (sem1Sz) {
         if (millis() - sem1SzPt >= 500) {
             sem1SzPt = millis();
@@ -178,20 +180,38 @@ void sem(int semafor, String sygnal) {
 }
 void rozjazd(int roz, bool pos) {
     if (roz == 1) {
+        /*
         if (pos == 0) {
             napedzwrotnicy.write(90);
-            rozjazd1nabok = 0;
+            rozjazdnabok[roz] = 0;
+            Serial.println("Rozjazd 1 w pozycji zasadniczej");
         }
         if (pos == 1) {
             napedzwrotnicy.write(135);
-            rozjazd1nabok = 1;
+            rozjazdnabok[roz] = 1;
+			Serial.println("Rozjazd 1 w pozycji bocznej");
+        }
+        */
+        if (pos == 0) {
+            if (!rozjazdnabok[roz]) {
+                napedzwrotnicy.write(135);
+                rozjazdnabok[roz] = 1;
+                Serial.println("Rozjazd 1 w pozycji bocznej");
+				Serial.println("//rozjazd:1:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+            }
+            else {
+				napedzwrotnicy.write(90);
+				rozjazdnabok[roz] = 0;
+				Serial.println("Rozjazd 1 w pozycji zasadniczej");
+				Serial.println("//rozjazd:1:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+            }
         }
     }
 }
 void przebieg(int przeb, String typ) {
     if (przeb == 0) {
         if (!przebiegutwierdzony[przeb] && typ == "Train") {
-            if (!rozjazd1nabok) {
+            if (!rozjazdnabok[0]) {
                 sem(1, "S2");
                 przebiegutwierdzony[przeb] = 1;
                 Serial.println("Przebieg został utwierdzony na tor zasadniczy (pełna prędkość)");
@@ -203,7 +223,7 @@ void przebieg(int przeb, String typ) {
             }
         }
         else if (!przebiegutwierdzony[przeb] && typ == "Sz") {
-            if (!rozjazd1nabok) {
+            if (!rozjazdnabok[0]) {
                 sem(1, "Sz");
                 przebiegutwierdzony[przeb] = 1;
                 Serial.println("Podano sygnał zastępczy na semaforze 1 (Sygnał zastępczy, 40km/h)");
@@ -236,7 +256,7 @@ void czujnik(int czuj) {
         }
         if (czuj == 1) {              //zmiana stanu rozjazdu
             if (!przebiegutwierdzony[0]) {
-                if (!rozjazd1nabok) {
+                if (!rozjazdnabok[0]) {
                     rozjazd(1, 1);
                     Serial.println("Rozjazd 1 w pozycji bocznej");
                 }
@@ -284,3 +304,32 @@ void czujnik(int czuj) {
     }
     ostatniprzycisk[czuj] = aktualnyprzycisk[czuj];
 }
+void checkdataReceived() {
+    if (Serial.available() > 0) {
+        String komenda = Serial.readStringUntil('\n');
+        komenda.trim();
+        Serial.println("<< " + komenda + " + PC");
+        int dwukropekIndex = komenda.indexOf(':');
+        int dwukropekIndex2 = komenda.indexOf(':', dwukropekIndex + 1);
+        if (dwukropekIndex != -1 && dwukropekIndex2 != -1) {
+            String komenda1 = komenda.substring(0, dwukropekIndex);
+            String komenda2 = komenda.substring(dwukropekIndex + 1, dwukropekIndex2);
+            String komenda3 = komenda.substring(dwukropekIndex2 + 1);
+            if (komenda1 == "sem") {
+                int semafor = komenda2.toInt();
+                String sygnal = komenda3;
+                sem(semafor, sygnal);
+            }
+            else if (komenda1 == "rozjazd") {
+                int rozjazdID = komenda2.toInt();
+                bool pos = komenda3.toInt();
+                rozjazd(rozjazdID, pos);
+            }
+            else if (komenda1 == "przebieg") {
+                int przebiegID = komenda2.toInt();
+                String typ = komenda3;
+                przebieg(przebiegID, typ);
+            }
+        }
+    }
+}   

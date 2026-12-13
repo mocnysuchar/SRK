@@ -39,7 +39,7 @@
             button4 = new Button();
             button5 = new Button();
             button6 = new Button();
-            button7 = new Button();
+            rozjazd1 = new Button();
             button8 = new Button();
             button9 = new Button();
             button10 = new Button();
@@ -88,7 +88,7 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.GrayText;
-            panel1.Location = new Point(278, 174);
+            panel1.Location = new Point(276, 174);
             panel1.Name = "panel1";
             panel1.Size = new Size(150, 10);
             panel1.TabIndex = 3;
@@ -163,15 +163,15 @@
             button6.UseVisualStyleBackColor = true;
             button6.Click += button6_Click;
             // 
-            // button7
+            // rozjazd1
             // 
-            button7.Location = new Point(825, 41);
-            button7.Name = "button7";
-            button7.Size = new Size(75, 23);
-            button7.TabIndex = 11;
-            button7.Text = "Rozjazd";
-            button7.UseVisualStyleBackColor = true;
-            button7.Click += button7_Click;
+            rozjazd1.Location = new Point(825, 41);
+            rozjazd1.Name = "rozjazd1";
+            rozjazd1.Size = new Size(75, 23);
+            rozjazd1.TabIndex = 11;
+            rozjazd1.Text = "Rozjazd";
+            rozjazd1.UseVisualStyleBackColor = true;
+            rozjazd1.Click += rozjazd1_Click;
             // 
             // button8
             // 
@@ -252,7 +252,7 @@
             // panel6
             // 
             panel6.BackColor = SystemColors.GrayText;
-            panel6.Location = new Point(278, 210);
+            panel6.Location = new Point(276, 210);
             panel6.Name = "panel6";
             panel6.Size = new Size(150, 10);
             panel6.TabIndex = 4;
@@ -276,7 +276,7 @@
             // panel8
             // 
             panel8.BackColor = SystemColors.GrayText;
-            panel8.Location = new Point(232, 183);
+            panel8.Location = new Point(232, 184);
             panel8.Name = "panel8";
             panel8.Size = new Size(10, 10);
             panel8.TabIndex = 7;
@@ -287,6 +287,7 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1002, 607);
+            Controls.Add(panel1);
             Controls.Add(panel8);
             Controls.Add(panel4);
             Controls.Add(panel3);
@@ -299,7 +300,7 @@
             Controls.Add(button10);
             Controls.Add(button9);
             Controls.Add(button8);
-            Controls.Add(button7);
+            Controls.Add(rozjazd1);
             Controls.Add(button6);
             Controls.Add(button5);
             Controls.Add(button4);
@@ -307,7 +308,6 @@
             Controls.Add(textBoxCommand);
             Controls.Add(textBoxLog);
             Controls.Add(comboBoxPorts);
-            Controls.Add(panel1);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
@@ -331,7 +331,7 @@
         private Button button4;
         private Button button5;
         private Button button6;
-        private Button button7;
+        private Button rozjazd1;
         private Button button8;
         private Button button9;
         private Button button10;

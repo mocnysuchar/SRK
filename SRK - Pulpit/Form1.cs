@@ -7,6 +7,8 @@ namespace SRK___Pulpit
     {
         private readonly SerialPort serialPort = new SerialPort();
 
+        int[] rozjazdnabok = new int[2]; // Tablica przechowująca pozycje rozjazdów (0 - zasadnicza, 1 - boczna)
+        int[] odcinek = new int[6]; // Tablica przechowująca stany odcinków (0 - wolny, 1 - przebieg, 2 - zajęty)
         public Form1()
         {
             InitializeComponent();
@@ -78,9 +80,34 @@ namespace SRK___Pulpit
                 {
                     panel1.BackColor = Color.Green;
                 }
+                if (tekst.StartsWith("//"))
+                {
+                    string komenda = tekst.Substring(2).Trim();
+                    string[] komendaParts = komenda.Split(':');
+                    if (komendaParts[0] == "rozjazd")
+                    {
+                        int rozjazdId = int.Parse(komendaParts[1]);
+                        int rozjazdPos = int.Parse(komendaParts[2]);
+                        if (rozjazdId == 1)
+                        {
+                            if (rozjazdPos == 0)
+                            {
+                                rozjazdnabok[rozjazdId - 1] = 0;
+                                panel4.BackColor = SystemColors.GrayText;
+                                panel8.BackColor = SystemColors.Control;
+                            }
+                            else if (rozjazdPos == 1)
+                            {
+                                rozjazdnabok[rozjazdId - 1] = 1;
+                                panel4.BackColor = SystemColors.Control;
+                                panel8.BackColor = SystemColors.GrayText;
+                            }
+                        }
+                    }
+                }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
                     return;
-                if (tekst.StartsWith("// ") || tekst.StartsWith("<< "))
+                if (tekst.StartsWith("//") || tekst.StartsWith("<< "))
                     Invoke(() => textBoxLog.AppendText(tekst + Environment.NewLine));
                 else
                     Invoke(() => textBox1.AppendText(tekst + Environment.NewLine));
@@ -192,11 +219,11 @@ namespace SRK___Pulpit
             serialPort.WriteLine("przebieg_train");
         }
 
-        private void button7_Click(object sender, EventArgs e)
+        private void rozjazd1_Click(object sender, EventArgs e)
         {
             if (!serialPort.IsOpen)
                 return;
-            serialPort.WriteLine("zmien_rozjazd");
+            serialPort.WriteLine("rozjazd:1:0");
         }
 
         private void button8_Click(object sender, EventArgs e)

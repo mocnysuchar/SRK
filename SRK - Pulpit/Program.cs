@@ -1,3 +1,5 @@
+using System;
+using System.Windows.Forms;
 namespace SRK___Pulpit
 {
     internal static class Program
