@@ -132,7 +132,7 @@
       <CLanguageStandard>gnu11</CLanguageStandard>
       <CAdditionalWarning />
       <CppAdditionalWarning />
-      <ForcedIncludeFiles>$(ProjectDir)..\..\..\..\..\..\program files\microsoft visual studio\18\community\common7\ide\extensions\ghx23nm5.ciq\Micro Platforms\default\vm-intelli-pre.h;$(ProjectDir)..\..\..\..\AppData\Local\Temp\VMBuilds\SRK_Arduino\uno\Release\.vmintelli\0a9b3b59ce3f2b86141b71f5ce476c47\vm-intelli-gcc-defines.h;$(ProjectDir)..\..\..\..\..\..\program files\microsoft visual studio\18\community\common7\ide\extensions\ghx23nm5.ciq\Micro Platforms\default\vm-intelli-post.h;$(ProjectDir)__vm\.SRK - Arduino.vsarduino.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <ForcedIncludeFiles>$(ProjectDir)..\..\..\..\..\..\program files\microsoft visual studio\18\community\common7\ide\extensions\ghx23nm5.ciq\Micro Platforms\default\vm-intelli-pre.h;$(ProjectDir)..\..\..\..\AppData\Local\Temp\VMBuilds\SRK_Arduino\uno\Release\.vmintelli\10ce46bf5dd2539c282a1aa41f6009aa\vm-intelli-gcc-defines.h;$(ProjectDir)..\..\..\..\..\..\program files\microsoft visual studio\18\community\common7\ide\extensions\ghx23nm5.ciq\Micro Platforms\default\vm-intelli-post.h;$(ProjectDir)__vm\.SRK - Arduino.vsarduino.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
       <UndefineAllPreprocessorDefinitions>true</UndefineAllPreprocessorDefinitions>
       <IgnoreStandardIncludePath>true</IgnoreStandardIncludePath>
       <PreprocessorDefinitions>_VMICRO_INTELLISENSE;__AVR_atmega328p__;__AVR_ATmega328P__;__AVR_ATmega328p__;F_CPU=16000000L;ARDUINO=108010;ARDUINO_AVR_UNO;ARDUINO_ARCH_AVR;%(PreprocessorDefinitions)</PreprocessorDefinitions>

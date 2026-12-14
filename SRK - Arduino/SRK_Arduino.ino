@@ -10,10 +10,8 @@ enum SemaforID {
     LiczbaSemaforow
 };
 enum swiatlo {
-    Green = 0,
-    Red,
-    Orange,
-    White
+	Red = 0,
+	Green
 };
 enum RozjazdID {
     Zw1 = 0,
@@ -22,59 +20,77 @@ enum RozjazdID {
 };
 
 Servo napedzwrotnicy[LiczbaRozjazdow];
-const int pinySerw[LiczbaRozjazdow] = { 2,3 }; //piny serw do sterowania rozjazdami
+const int pinySerw[LiczbaRozjazdow] = { A0,A1 }; //piny serw do sterowania rozjazdami
 const int katyRozjazdow[LiczbaRozjazdow][2] = {
     //na wprost, na bok
        { 90   ,   135 },
-       { 90   ,   135 } }; //kąty serw do sterowania rozjazdami
+       { 90   ,   135 } };                      //kąty serw do sterowania rozjazdami
+const int sygnalyPiny[LiczbaSemaforow][2] = {
+	//pin czerwony, pin zielony
+	   { 13, 12 }, //semafor1
+	   { 11 , 10 }, //semafor2
+	   { 9 , 8 }, //semafor3
+	   { 7 , 6 }, //semafor4
+	   { 5, 4 }, //semafor5
+	   { 3, 2 }  //semafor6
+};
 
+/*
 int Red1 = 11;                //semafor1 czerwona komora
 int Orange1 = 12;             //semafor1 pomaranczowa komora
 int Green1 = 10;              //semafor1 zielona komora
 int White1 = 13;              //semafor1 biała komora
 int rozjazd1 = 3;             //pin serva rozjazdu1
-int rozjazd2 = 2;             //pin serva rozjazdu1
-//int utwierdzenieprzebieg1 = 9;  przycisk od ustawiania przebiegu1
-//int zmianarozjazd1 = 8;         przycisk od zmiany stanu rozjazdu1
-//int czujnik1 = 7;               pin czujnika przy semaforze, wjazd na rozjazd
-//int czujnik2 = 6;               pin czujnika przy wyjeździe z strefy rozjazdu
-//int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
-//int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
+int rozjazd2 = 2;  
+int utwierdzenieprzebieg1 = 9;  przycisk od ustawiania przebiegu1
+int zmianarozjazd1 = 8;         przycisk od zmiany stanu rozjazdu1
+int czujnik1 = 7;               pin czujnika przy semaforze, wjazd na rozjazd
+int czujnik2 = 6;               pin czujnika przy wyjeździe z strefy rozjazdu
+int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
+int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
+*/
 const int liczbaczujnikow = 6; //liczba przycisków /czujników 
 int pinCzujniki[liczbaczujnikow] = { 9,8,7,6,5,4 }; //piny konkretych czujnikow/przyciskow
 bool aktualnyprzycisk[liczbaczujnikow] = { LOW,LOW,LOW,LOW,LOW,LOW }; //aktualny stan danego czujnika/przycisku
 bool ostatniprzycisk[liczbaczujnikow] = { LOW,LOW,LOW,LOW,LOW,LOW }; //poprzedni stan danego czujnika/przycisku
 unsigned long ostatniczasprzycisk[liczbaczujnikow] = { 0,0,0,0,0,0 };
-bool sem1Sz = 0;
-unsigned long sem1SzPt = 0;   //zmienne wyświetlania sygnału Sz
-bool sem1Szmig;
-bool sem1S4 = 0;
-unsigned long sem1S4Pt = 0;   //zmienne wyświetlania sygnału S4
-bool sem1S4mig;
+
+bool semSz[LiczbaSemaforow] = { 0 };                //zmienne wyświetlania sygnału Sz dla każdego semafora
+unsigned long semSzCzas[LiczbaSemaforow] = { 0 };   //zmienne wyświetlania sygnału Sz, odczytywanie czasu migania
+bool semSzmig[LiczbaSemaforow] = { 0 };             //zmienne wyświetlania migania sygnału Sz
+
+bool semS4[LiczbaSemaforow] = { 0 };                //zmienne wyświetlania sygnału S4 dla każdego semafora
+unsigned long semS4Czas[LiczbaSemaforow] = { 0 };   //zmienne wyświetlania sygnału S4, odczytywanie czasu migania
+bool semS4mig[LiczbaSemaforow] = { 0 };             //zmienne wyświetlania migania sygnału S4
+
 bool rozjazdnabok[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
-bool przebiegutwierdzony[1] = { 0 };  //zmienna stanu przebiegu, utwierdzony/brak przebiegu
-bool odcinekzajety[1] = { 0 }; //zmienna stanu zajętości odcinka
+bool przebiegutwierdzony[1] = { 0 };                //zmienna stanu przebiegu, utwierdzony/brak przebiegu
+bool odcinekzajety[1] = { 0 };                      //zmienna stanu zajętości odcinka
 String komenda = "";
 
 void setup() {
     Serial.begin(9600);
-    pinMode(Red1, OUTPUT);
-    pinMode(Orange1, OUTPUT);
-    pinMode(Green1, OUTPUT);
-    pinMode(White1, OUTPUT);
+	for (int k = 0; k < LiczbaSemaforow; k++) {
+		pinMode(sygnalyPiny[k][Red], OUTPUT);
+		pinMode(sygnalyPiny[k][Green], OUTPUT);
+	}
+
     for (int i = 0; i < liczbaczujnikow; i++) {
         pinMode(pinCzujniki[i], INPUT_PULLUP);
     }
-    sem(1, "S1");
+
     for (int n = 0; n < LiczbaRozjazdow; n++) {
 		napedzwrotnicy[n].attach(pinySerw[n]);
         napedzwrotnicy[n].write(katyRozjazdow[n][0]); //ustawienie rozjazdów w pozycji zasadniczej]
         Serial.println("//rozjazd:" + String(n + 1) + ":0");
     }
+    sem(1, "S1");
 }
+
 void loop() {
     checkdataReceived();
-    /*   if (Serial.available() > 0) {
+        /*   
+        if (Serial.available() > 0) {
             komenda = Serial.readStringUntil('\n');
             komenda.trim();
             komenda.toLowerCase();
@@ -142,52 +158,65 @@ void loop() {
             }
         }
         */
-    if (sem1Sz) {
-        if (millis() - sem1SzPt >= 500) {
-            sem1SzPt = millis();
-            if (sem1Szmig) {
-                digitalWrite(White1, HIGH);
-                sem1Szmig = 0;
-            }
-            else {
-                digitalWrite(White1, LOW);
-                sem1Szmig = 1;
+    for (int p = 0; p < LiczbaSemaforow; p++) {
+        if (semSz[p]) {
+            if (millis() - semSzCzas[p] >= 500) {
+                semSzCzas[p] = millis();
+                if (semSzmig[p]) {
+                    digitalWrite(sygnalyPiny[p][Red], HIGH);
+                    semSzmig[p] = 0;
+                }
+                else {
+                    digitalWrite(sygnalyPiny[p][Red], LOW);
+                    semSzmig[p] = 1;
+                }
             }
         }
-    }
-    if (sem1S4) {
-        if (millis() - sem1S4Pt >= 500) {
-            sem1S4Pt = millis();
-            if (sem1S4mig) {
-                digitalWrite(Orange1, HIGH);
-                sem1S4mig = 0;
-            }
-            else {
-                digitalWrite(Orange1, LOW);
-                sem1S4mig = 1;
+        if (semS4[p]) {
+            if (millis() - semS4Czas[p] >= 500) {
+                semS4Czas[p] = millis();
+                if (semS4mig[p]) {
+                    digitalWrite(sygnalyPiny[p][Green], HIGH);
+                    semS4mig[p] = 0;
+                }
+                else {
+                    digitalWrite(sygnalyPiny[p][Green], LOW);
+                    semS4mig[p] = 1;
+                }
             }
         }
     }
     for (int i = 0; i < liczbaczujnikow;i++) { czujnik(i); }
 }
 
+
 void sem(int semafor, String sygnal) {
-    if (semafor == 1) {
-        if (sygnal == "off") {
-            sem1Sz = 0;
-            sem1S4 = 0;
-            digitalWrite(Red1, LOW);
-            digitalWrite(Orange1, LOW);
-            digitalWrite(Green1, LOW);
-            digitalWrite(White1, LOW);
-        }
-        if (sygnal == "S1") { sem(1, "off"); digitalWrite(Red1, HIGH); }
-        if (sygnal == "S2") { sem(1, "off"); digitalWrite(Green1, HIGH); }
-        if (sygnal == "Sz") { sem(1, "off"); digitalWrite(Red1, HIGH); sem1Sz = 1; }
-        if (sygnal == "S4") { sem(1, "off"); sem1S4 = 1; }
-        if (sygnal == "S10") { sem(1, "off"); digitalWrite(Green1, HIGH); digitalWrite(Orange1, HIGH); }
+    if (sygnal == "off") {
+        semSz[semafor] = 0;
+        semS4[semafor] = 0;
+    }
+    else if (sygnal == "S1") 
+    { 
+        sem(semafor, "off"); 
+        digitalWrite(sygnalyPiny[semafor][Red], HIGH); 
+    }
+    else if (sygnal == "S2") 
+    { 
+        sem(semafor, "off"); 
+        digitalWrite(sygnalyPiny[semafor][Green], HIGH); 
+    }
+    else if (sygnal == "Sz") 
+    { 
+        sem(semafor, "off"); 
+        digitalWrite(sygnalyPiny[semafor][Red], HIGH); 
+        semSz[semafor] = 1; }
+    else if (sygnal == "S4") 
+    { 
+        sem(semafor, "off"); 
+        semS4[semafor] = 1; 
     }
 }
+
 void rozjazd(int roz, bool pos) {
     /*
     if (pos == 0) {
@@ -217,6 +246,7 @@ void rozjazd(int roz, bool pos) {
         }
     }
 }
+
 void przebieg(int przeb, String typ) {
     if (przeb == 0) {
         if (!przebiegutwierdzony[przeb] && typ == "Train") {
