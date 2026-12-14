@@ -18,9 +18,7 @@
     <None Include="src\arduino folders read me.txt">
       <Filter>Misc Files</Filter>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ClCompile Include="SRK_Arduino.ino" />
+    <None Include="SRK_Arduino\SRK_Arduino.ino" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="__vm\.SRK - Arduino.vsarduino.h">

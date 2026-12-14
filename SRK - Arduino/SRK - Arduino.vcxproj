@@ -80,14 +80,9 @@
     <TargetOSAndVersion>Arduino</TargetOSAndVersion>
   </PropertyGroup>
   <ItemGroup>
-    <ClCompile Include="SRK_Arduino.ino">
-      <FileType>CppCode</FileType>
-      <DeploymentContent>true</DeploymentContent>
-    </ClCompile>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="src\arduino folders read me.txt">
     </None>
+    <None Include="SRK_Arduino\SRK_Arduino.ino" />
   </ItemGroup>
   <ItemGroup>
     <ProjectCapability Include="VisualMicro" />

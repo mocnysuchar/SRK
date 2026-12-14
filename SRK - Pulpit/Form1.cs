@@ -88,19 +88,32 @@ namespace SRK___Pulpit
                     {
                         int rozjazdId = int.Parse(komendaParts[1]);
                         int rozjazdPos = int.Parse(komendaParts[2]);
-                        if (rozjazdId == 1)
+                        if (rozjazdId == 0)
                         {
                             if (rozjazdPos == 0)
                             {
-                                rozjazdnabok[rozjazdId - 1] = 0;
+                                rozjazdnabok[rozjazdId] = 0;
                                 panel4.BackColor = SystemColors.GrayText;
                                 panel8.BackColor = SystemColors.Control;
                             }
                             else if (rozjazdPos == 1)
                             {
-                                rozjazdnabok[rozjazdId - 1] = 1;
+                                rozjazdnabok[rozjazdId] = 1;
                                 panel4.BackColor = SystemColors.Control;
                                 panel8.BackColor = SystemColors.GrayText;
+                            }
+                        }
+                    }
+                    else if (komendaParts[0] == "semafor")
+                    {
+                        int semaforId = int.Parse(komendaParts[1]);
+                        string sygnal = komendaParts[2];
+                        // Obsługa sygnałów semafora
+                        if(semaforId == 0)
+                        {
+                            if (sygnal == "off")
+                            {
+                                panel5.BackColor = Color.Green;
                             }
                         }
                     }

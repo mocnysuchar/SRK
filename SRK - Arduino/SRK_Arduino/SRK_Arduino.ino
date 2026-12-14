@@ -192,8 +192,11 @@ void loop() {
 
 void sem(int semafor, String sygnal) {
     if (sygnal == "off") {
+        digitalWrite(sygnalyPiny[semafor][Red], LOW);
+		digitalWrite(sygnalyPiny[semafor][Green], LOW);
         semSz[semafor] = 0;
         semS4[semafor] = 0;
+
     }
     else if (sygnal == "S1") 
     { 
@@ -236,13 +239,13 @@ void rozjazd(int roz, bool pos) {
             napedzwrotnicy[roz].write(135);
             rozjazdnabok[roz] = 1;
             Serial.println("Rozjazd 1 w pozycji bocznej");
-            Serial.println("//rozjazd:1:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+            Serial.println("//rozjazd:0:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
         }
         else {
             napedzwrotnicy[roz].write(90);
             rozjazdnabok[roz] = 0;
             Serial.println("Rozjazd 1 w pozycji zasadniczej");
-            Serial.println("//rozjazd:1:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+            Serial.println("//rozjazd:0:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
         }
     }
 }

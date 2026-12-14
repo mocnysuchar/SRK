@@ -6,8 +6,10 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="SRK - Arduino/SRK - Arduino.vcxproj" Id="11c2c4b1-e9a9-42f9-bd6a-ae60f32e615d">
-    <Platform Solution="*|x86" Project="x86" />
+  <Project Path="SRK - Arduino/SRK_Arduino/SRK_Arduino.vcxproj">
+    <Platform Solution="*|Any CPU" Project="ARM" />
+    <Platform Solution="*|x64" Project="ARM" />
+    <Platform Solution="*|x86" Project="ARM" />
     <Deploy />
   </Project>
   <Project Path="SRK - Pulpit/SRK - Pulpit.csproj">
