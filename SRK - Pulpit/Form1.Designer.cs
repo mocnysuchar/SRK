@@ -47,11 +47,18 @@
             textBox1 = new TextBox();
             panel2 = new Panel();
             panel3 = new Panel();
+            panel10 = new Panel();
             panel5 = new Panel();
             panel6 = new Panel();
             panel7 = new Panel();
             panel4 = new Panel();
             panel8 = new Panel();
+            panel9 = new Panel();
+            panel11 = new Panel();
+            panel12 = new Panel();
+            panel13 = new Panel();
+            panel14 = new Panel();
+            rozjazd2 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -165,11 +172,11 @@
             // 
             // rozjazd1
             // 
-            rozjazd1.Location = new Point(825, 41);
+            rozjazd1.Location = new Point(744, 41);
             rozjazd1.Name = "rozjazd1";
             rozjazd1.Size = new Size(75, 23);
             rozjazd1.TabIndex = 11;
-            rozjazd1.Text = "Rozjazd";
+            rozjazd1.Text = "Rozjazd 1";
             rozjazd1.UseVisualStyleBackColor = true;
             rozjazd1.Click += rozjazd1_Click;
             // 
@@ -240,6 +247,14 @@
             panel3.TabIndex = 5;
             panel3.Paint += panel3_Paint;
             // 
+            // panel10
+            // 
+            panel10.BackColor = SystemColors.GrayText;
+            panel10.Location = new Point(459, 174);
+            panel10.Name = "panel10";
+            panel10.Size = new Size(10, 27);
+            panel10.TabIndex = 6;
+            // 
             // panel5
             // 
             panel5.BackColor = SystemColors.GrayText;
@@ -256,6 +271,7 @@
             panel6.Name = "panel6";
             panel6.Size = new Size(150, 10);
             panel6.TabIndex = 4;
+            panel6.Paint += panel6_Paint;
             // 
             // panel7
             // 
@@ -282,11 +298,68 @@
             panel8.TabIndex = 7;
             panel8.Paint += panel8_Paint;
             // 
+            // panel9
+            // 
+            panel9.BackColor = SystemColors.GrayText;
+            panel9.Location = new Point(429, 174);
+            panel9.Name = "panel9";
+            panel9.Size = new Size(40, 10);
+            panel9.TabIndex = 7;
+            // 
+            // panel11
+            // 
+            panel11.BackColor = SystemColors.GrayText;
+            panel11.Location = new Point(459, 201);
+            panel11.Name = "panel11";
+            panel11.Size = new Size(10, 10);
+            panel11.TabIndex = 8;
+            // 
+            // panel12
+            // 
+            panel12.BackColor = SystemColors.GrayText;
+            panel12.Location = new Point(429, 210);
+            panel12.Name = "panel12";
+            panel12.Size = new Size(20, 10);
+            panel12.TabIndex = 5;
+            // 
+            // panel13
+            // 
+            panel13.BackColor = SystemColors.GrayText;
+            panel13.Location = new Point(449, 210);
+            panel13.Name = "panel13";
+            panel13.Size = new Size(10, 10);
+            panel13.TabIndex = 7;
+            // 
+            // panel14
+            // 
+            panel14.BackColor = SystemColors.GrayText;
+            panel14.Location = new Point(459, 210);
+            panel14.Name = "panel14";
+            panel14.Size = new Size(57, 10);
+            panel14.TabIndex = 6;
+            // 
+            // rozjazd2
+            // 
+            rozjazd2.Location = new Point(825, 41);
+            rozjazd2.Name = "rozjazd2";
+            rozjazd2.Size = new Size(75, 23);
+            rozjazd2.TabIndex = 17;
+            rozjazd2.Text = "Rozjazd 2";
+            rozjazd2.UseVisualStyleBackColor = true;
+            rozjazd2.Click += rozjazd2_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1002, 607);
+            Controls.Add(rozjazd2);
+            Controls.Add(panel14);
+            Controls.Add(panel13);
+            Controls.Add(panel12);
+            Controls.Add(panel11);
+            Controls.Add(panel10);
+            Controls.Add(panel9);
             Controls.Add(panel1);
             Controls.Add(panel8);
             Controls.Add(panel4);
@@ -344,5 +417,12 @@
         private Panel panel7;
         private Panel panel4;
         private Panel panel8;
+        private Panel panel9;
+        private Panel panel10;
+        private Panel panel11;
+        private Panel panel12;
+        private Panel panel13;
+        private Panel panel14;
+        private Button rozjazd2;
     }
 }

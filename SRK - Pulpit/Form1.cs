@@ -103,13 +103,28 @@ namespace SRK___Pulpit
                                 panel8.BackColor = SystemColors.GrayText;
                             }
                         }
+                        if (rozjazdId == 1)
+                        {
+                            if (rozjazdPos == 0)
+                            {
+                                rozjazdnabok[rozjazdId] = 0;
+                                panel13.BackColor = SystemColors.GrayText;
+                                panel11.BackColor = SystemColors.Control;
+                            }
+                            else if (rozjazdPos == 1)
+                            {
+                                rozjazdnabok[rozjazdId] = 1;
+                                panel13.BackColor = SystemColors.Control;
+                                panel11.BackColor = SystemColors.GrayText;
+                            }
+                        }
                     }
                     else if (komendaParts[0] == "semafor")
                     {
                         int semaforId = int.Parse(komendaParts[1]);
                         string sygnal = komendaParts[2];
                         // Obsługa sygnałów semafora
-                        if(semaforId == 0)
+                        if (semaforId == 0)
                         {
                             if (sygnal == "off")
                             {
@@ -236,7 +251,7 @@ namespace SRK___Pulpit
         {
             if (!serialPort.IsOpen)
                 return;
-            serialPort.WriteLine("rozjazd:1:0");
+            serialPort.WriteLine("rozjazd:0:0");
         }
 
         private void button8_Click(object sender, EventArgs e)
@@ -265,6 +280,18 @@ namespace SRK___Pulpit
         private void panel8_Paint(object sender, PaintEventArgs e)
         {
 
+        }
+
+        private void panel6_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void rozjazd2_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+            serialPort.WriteLine("rozjazd:1:0");
         }
     }
 }
