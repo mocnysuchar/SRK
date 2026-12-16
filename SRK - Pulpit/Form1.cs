@@ -9,6 +9,8 @@ namespace SRK___Pulpit
 
         int[] rozjazdnabok = new int[2]; // Tablica przechowująca pozycje rozjazdów (0 - zasadnicza, 1 - boczna)
         int[] odcinek = new int[6]; // Tablica przechowująca stany odcinków (0 - wolny, 1 - przebieg, 2 - zajęty)
+        private Panel[] semRed = Array.Empty<Panel>();
+        private Panel[] semGreen = Array.Empty<Panel>();
         public Form1()
         {
             InitializeComponent();
@@ -19,6 +21,8 @@ namespace SRK___Pulpit
             comboBoxPorts.Items.AddRange(SerialPort.GetPortNames());
             if (comboBoxPorts.Items.Count > 0)
                 comboBoxPorts.SelectedIndex = 0;
+            semRed = new[] { semARed, semBRed, semCRed, semDRed, semERed, semFRed };
+            semGreen = new[] { semAGreen, semBGreen, semCGreen, semDGreen, semEGreen, semFGreen };
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -124,13 +128,17 @@ namespace SRK___Pulpit
                         int semaforId = int.Parse(komendaParts[1]);
                         string sygnal = komendaParts[2];
                         // Obsługa sygnałów semafora
-                        if (semaforId == 0)
+                        if (sygnal == "S1")
                         {
-                            if (sygnal == "off")
-                            {
-                                panel5.BackColor = Color.Green;
-                            }
+                            semRed[semaforId].BackColor = Color.Red;
+                            semGreen[semaforId].BackColor = Color.DarkGreen;
                         }
+                        if (sygnal == "S2")
+                        {
+                            semRed[semaforId].BackColor = Color.DarkRed;
+                            semGreen[semaforId].BackColor = Color.Lime;
+                        }
+
                     }
                 }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
@@ -292,6 +300,24 @@ namespace SRK___Pulpit
             if (!serialPort.IsOpen)
                 return;
             serialPort.WriteLine("rozjazd:1:0");
+        }
+
+        private void comboBox2_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+        private void Sygnal1_Click(object sender, EventArgs e)
+        {
+            if(!serialPort.IsOpen)
+                return;
+            if(comboBox2.SelectedItem == null)
+                return;
+            if(comboBox1.SelectedItem == null)
+                return;
+            if (comboBox2.SelectedIndex != -1 && comboBox1.SelectedItem != null)
+            {
+                serialPort.WriteLine($"sem:{comboBox2.SelectedIndex}:{comboBox1.SelectedItem}");
+            }
         }
     }
 }

@@ -59,6 +59,28 @@
             panel13 = new Panel();
             panel14 = new Panel();
             rozjazd2 = new Button();
+            semBGreen = new Panel();
+            semBRed = new Panel();
+            semBbase = new Panel();
+            semCbase = new Panel();
+            semCRed = new Panel();
+            semCGreen = new Panel();
+            semFbase = new Panel();
+            semFRed = new Panel();
+            semFGreen = new Panel();
+            semAbase = new Panel();
+            semARed = new Panel();
+            semAGreen = new Panel();
+            semDbase = new Panel();
+            semDRed = new Panel();
+            semDGreen = new Panel();
+            semEbase = new Panel();
+            semERed = new Panel();
+            semEGreen = new Panel();
+            openFileDialog1 = new OpenFileDialog();
+            comboBox1 = new ComboBox();
+            comboBox2 = new ComboBox();
+            Sygnal1 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -233,17 +255,17 @@
             // panel2
             // 
             panel2.BackColor = SystemColors.GrayText;
-            panel2.Location = new Point(252, 174);
+            panel2.Location = new Point(258, 174);
             panel2.Name = "panel2";
-            panel2.Size = new Size(20, 10);
+            panel2.Size = new Size(15, 10);
             panel2.TabIndex = 4;
             // 
             // panel3
             // 
             panel3.BackColor = SystemColors.GrayText;
-            panel3.Location = new Point(232, 193);
+            panel3.Location = new Point(233, 198);
             panel3.Name = "panel3";
-            panel3.Size = new Size(10, 27);
+            panel3.Size = new Size(10, 22);
             panel3.TabIndex = 5;
             panel3.Paint += panel3_Paint;
             // 
@@ -252,13 +274,13 @@
             panel10.BackColor = SystemColors.GrayText;
             panel10.Location = new Point(459, 174);
             panel10.Name = "panel10";
-            panel10.Size = new Size(10, 27);
+            panel10.Size = new Size(10, 22);
             panel10.TabIndex = 6;
             // 
             // panel5
             // 
             panel5.BackColor = SystemColors.GrayText;
-            panel5.Location = new Point(232, 210);
+            panel5.Location = new Point(233, 210);
             panel5.Name = "panel5";
             panel5.Size = new Size(40, 10);
             panel5.TabIndex = 6;
@@ -276,25 +298,25 @@
             // panel7
             // 
             panel7.BackColor = SystemColors.GrayText;
-            panel7.Location = new Point(185, 174);
+            panel7.Location = new Point(88, 174);
             panel7.Name = "panel7";
-            panel7.Size = new Size(57, 10);
+            panel7.Size = new Size(155, 10);
             panel7.TabIndex = 5;
             // 
             // panel4
             // 
             panel4.BackColor = SystemColors.GrayText;
-            panel4.Location = new Point(242, 174);
+            panel4.Location = new Point(243, 174);
             panel4.Name = "panel4";
-            panel4.Size = new Size(10, 10);
+            panel4.Size = new Size(13, 10);
             panel4.TabIndex = 6;
             // 
             // panel8
             // 
             panel8.BackColor = SystemColors.GrayText;
-            panel8.Location = new Point(232, 184);
+            panel8.Location = new Point(233, 184);
             panel8.Name = "panel8";
-            panel8.Size = new Size(10, 10);
+            panel8.Size = new Size(10, 13);
             panel8.TabIndex = 7;
             panel8.Paint += panel8_Paint;
             // 
@@ -309,9 +331,9 @@
             // panel11
             // 
             panel11.BackColor = SystemColors.GrayText;
-            panel11.Location = new Point(459, 201);
+            panel11.Location = new Point(459, 198);
             panel11.Name = "panel11";
-            panel11.Size = new Size(10, 10);
+            panel11.Size = new Size(10, 13);
             panel11.TabIndex = 8;
             // 
             // panel12
@@ -319,15 +341,15 @@
             panel12.BackColor = SystemColors.GrayText;
             panel12.Location = new Point(429, 210);
             panel12.Name = "panel12";
-            panel12.Size = new Size(20, 10);
+            panel12.Size = new Size(15, 10);
             panel12.TabIndex = 5;
             // 
             // panel13
             // 
             panel13.BackColor = SystemColors.GrayText;
-            panel13.Location = new Point(449, 210);
+            panel13.Location = new Point(446, 210);
             panel13.Name = "panel13";
-            panel13.Size = new Size(10, 10);
+            panel13.Size = new Size(13, 10);
             panel13.TabIndex = 7;
             // 
             // panel14
@@ -335,7 +357,7 @@
             panel14.BackColor = SystemColors.GrayText;
             panel14.Location = new Point(459, 210);
             panel14.Name = "panel14";
-            panel14.Size = new Size(57, 10);
+            panel14.Size = new Size(155, 10);
             panel14.TabIndex = 6;
             // 
             // rozjazd2
@@ -348,11 +370,210 @@
             rozjazd2.UseVisualStyleBackColor = true;
             rozjazd2.Click += rozjazd2_Click;
             // 
+            // semBGreen
+            // 
+            semBGreen.BackColor = Color.DarkGreen;
+            semBGreen.Location = new Point(276, 160);
+            semBGreen.Name = "semBGreen";
+            semBGreen.Size = new Size(8, 8);
+            semBGreen.TabIndex = 7;
+            // 
+            // semBRed
+            // 
+            semBRed.BackColor = Color.DarkRed;
+            semBRed.Location = new Point(286, 160);
+            semBRed.Name = "semBRed";
+            semBRed.Size = new Size(8, 8);
+            semBRed.TabIndex = 8;
+            // 
+            // semBbase
+            // 
+            semBbase.BackColor = Color.Black;
+            semBbase.Location = new Point(296, 162);
+            semBbase.Name = "semBbase";
+            semBbase.Size = new Size(10, 4);
+            semBbase.TabIndex = 18;
+            // 
+            // semCbase
+            // 
+            semCbase.BackColor = Color.Black;
+            semCbase.Location = new Point(296, 201);
+            semCbase.Name = "semCbase";
+            semCbase.Size = new Size(10, 4);
+            semCbase.TabIndex = 21;
+            // 
+            // semCRed
+            // 
+            semCRed.BackColor = Color.DarkRed;
+            semCRed.Location = new Point(286, 199);
+            semCRed.Name = "semCRed";
+            semCRed.Size = new Size(8, 8);
+            semCRed.TabIndex = 20;
+            // 
+            // semCGreen
+            // 
+            semCGreen.BackColor = Color.DarkGreen;
+            semCGreen.Location = new Point(276, 199);
+            semCGreen.Name = "semCGreen";
+            semCGreen.Size = new Size(8, 8);
+            semCGreen.TabIndex = 19;
+            // 
+            // semFbase
+            // 
+            semFbase.BackColor = Color.Black;
+            semFbase.Location = new Point(540, 201);
+            semFbase.Name = "semFbase";
+            semFbase.Size = new Size(10, 4);
+            semFbase.TabIndex = 21;
+            // 
+            // semFRed
+            // 
+            semFRed.BackColor = Color.DarkRed;
+            semFRed.Location = new Point(530, 199);
+            semFRed.Name = "semFRed";
+            semFRed.Size = new Size(8, 8);
+            semFRed.TabIndex = 20;
+            // 
+            // semFGreen
+            // 
+            semFGreen.BackColor = Color.DarkGreen;
+            semFGreen.Location = new Point(520, 199);
+            semFGreen.Name = "semFGreen";
+            semFGreen.Size = new Size(8, 8);
+            semFGreen.TabIndex = 19;
+            // 
+            // semAbase
+            // 
+            semAbase.BackColor = Color.Black;
+            semAbase.Location = new Point(152, 190);
+            semAbase.Name = "semAbase";
+            semAbase.Size = new Size(10, 4);
+            semAbase.TabIndex = 21;
+            // 
+            // semARed
+            // 
+            semARed.BackColor = Color.DarkRed;
+            semARed.Location = new Point(164, 188);
+            semARed.Name = "semARed";
+            semARed.Size = new Size(8, 8);
+            semARed.TabIndex = 20;
+            // 
+            // semAGreen
+            // 
+            semAGreen.BackColor = Color.DarkGreen;
+            semAGreen.Location = new Point(174, 188);
+            semAGreen.Name = "semAGreen";
+            semAGreen.Size = new Size(8, 8);
+            semAGreen.TabIndex = 19;
+            // 
+            // semDbase
+            // 
+            semDbase.BackColor = Color.Black;
+            semDbase.Location = new Point(396, 190);
+            semDbase.Name = "semDbase";
+            semDbase.Size = new Size(10, 4);
+            semDbase.TabIndex = 24;
+            // 
+            // semDRed
+            // 
+            semDRed.BackColor = Color.DarkRed;
+            semDRed.Location = new Point(408, 188);
+            semDRed.Name = "semDRed";
+            semDRed.Size = new Size(8, 8);
+            semDRed.TabIndex = 23;
+            // 
+            // semDGreen
+            // 
+            semDGreen.BackColor = Color.DarkGreen;
+            semDGreen.Location = new Point(418, 188);
+            semDGreen.Name = "semDGreen";
+            semDGreen.Size = new Size(8, 8);
+            semDGreen.TabIndex = 22;
+            // 
+            // semEbase
+            // 
+            semEbase.BackColor = Color.Black;
+            semEbase.Location = new Point(396, 226);
+            semEbase.Name = "semEbase";
+            semEbase.Size = new Size(10, 4);
+            semEbase.TabIndex = 24;
+            // 
+            // semERed
+            // 
+            semERed.BackColor = Color.DarkRed;
+            semERed.Location = new Point(408, 224);
+            semERed.Name = "semERed";
+            semERed.Size = new Size(8, 8);
+            semERed.TabIndex = 23;
+            // 
+            // semEGreen
+            // 
+            semEGreen.BackColor = Color.DarkGreen;
+            semEGreen.Location = new Point(418, 224);
+            semEGreen.Name = "semEGreen";
+            semEGreen.Size = new Size(8, 8);
+            semEGreen.TabIndex = 22;
+            // 
+            // openFileDialog1
+            // 
+            openFileDialog1.FileName = "openFileDialog1";
+            // 
+            // comboBox1
+            // 
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "S1", "S2" });
+            comboBox1.Location = new Point(887, 226);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(103, 23);
+            comboBox1.TabIndex = 25;
+            // 
+            // comboBox2
+            // 
+            comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox2.FormattingEnabled = true;
+            comboBox2.Items.AddRange(new object[] { "SemA", "SemB", "SemC", "SemD", "SemE", "SemF" });
+            comboBox2.Location = new Point(778, 226);
+            comboBox2.Name = "comboBox2";
+            comboBox2.Size = new Size(103, 23);
+            comboBox2.TabIndex = 26;
+            // 
+            // Sygnal1
+            // 
+            Sygnal1.Location = new Point(778, 255);
+            Sygnal1.Name = "Sygnal1";
+            Sygnal1.Size = new Size(213, 23);
+            Sygnal1.TabIndex = 27;
+            Sygnal1.Text = "Sygnał";
+            Sygnal1.UseVisualStyleBackColor = true;
+            Sygnal1.Click += Sygnal1_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1002, 607);
+            Controls.Add(Sygnal1);
+            Controls.Add(comboBox2);
+            Controls.Add(comboBox1);
+            Controls.Add(semEbase);
+            Controls.Add(semERed);
+            Controls.Add(semDbase);
+            Controls.Add(semEGreen);
+            Controls.Add(semDRed);
+            Controls.Add(semAbase);
+            Controls.Add(semDGreen);
+            Controls.Add(semARed);
+            Controls.Add(semFbase);
+            Controls.Add(semAGreen);
+            Controls.Add(semFRed);
+            Controls.Add(semCbase);
+            Controls.Add(semFGreen);
+            Controls.Add(semCRed);
+            Controls.Add(semBbase);
+            Controls.Add(semCGreen);
+            Controls.Add(semBRed);
+            Controls.Add(semBGreen);
             Controls.Add(rozjazd2);
             Controls.Add(panel14);
             Controls.Add(panel13);
@@ -385,7 +606,7 @@
             Controls.Add(button2);
             Controls.Add(button1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "SRK Pulpit";
             Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
@@ -424,5 +645,27 @@
         private Panel panel13;
         private Panel panel14;
         private Button rozjazd2;
+        private Panel semBGreen;
+        private Panel semBRed;
+        private Panel semBbase;
+        private Panel semCbase;
+        private Panel semCRed;
+        private Panel semCGreen;
+        private Panel semFbase;
+        private Panel semFRed;
+        private Panel semFGreen;
+        private Panel semAGreen;
+        private Panel semAbase;
+        private Panel semARed;
+        private Panel semDbase;
+        private Panel semDRed;
+        private Panel semDGreen;
+        private Panel semEbase;
+        private Panel semERed;
+        private Panel semEGreen;
+        private OpenFileDialog openFileDialog1;
+        private ComboBox comboBox1;
+        private ComboBox comboBox2;
+        private Button Sygnal1;
     }
 }

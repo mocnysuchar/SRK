@@ -75,6 +75,7 @@ void setup() {
 	for (int k = 0; k < LiczbaSemaforow; k++) {
 		pinMode(sygnalyPiny[k][Red], OUTPUT);
 		pinMode(sygnalyPiny[k][Green], OUTPUT);
+		sem(k, "S1");
 	}
 
     for (int i = 0; i < liczbaczujnikow; i++) {
@@ -88,7 +89,6 @@ void setup() {
 		rozjazd(n, 0); //ustawienie rozjazdów w pozycji zasadniczej)
 
     }
-    sem(1, "S1");
 }
 
 void loop() {
@@ -207,22 +207,27 @@ void sem(int semafor, String sygnal) {
     else if (sygnal == "S1") 
     { 
         sem(semafor, "off"); 
-        digitalWrite(sygnalyPiny[semafor][Red], HIGH); 
+        digitalWrite(sygnalyPiny[semafor][Red], HIGH);
+		Serial.println("//semafor:" + String(semafor) + ":S1");
     }
     else if (sygnal == "S2") 
     { 
         sem(semafor, "off"); 
         digitalWrite(sygnalyPiny[semafor][Green], HIGH); 
+		Serial.println("//semafor:" + String(semafor) + ":S2");
     }
     else if (sygnal == "Sz") 
     { 
         sem(semafor, "off"); 
         digitalWrite(sygnalyPiny[semafor][Red], HIGH); 
-        semSz[semafor] = 1; }
+        semSz[semafor] = 1;
+		Serial.println("//semafor:" + String(semafor) + ":Sz");
+    }
     else if (sygnal == "S4") 
     { 
         sem(semafor, "off"); 
         semS4[semafor] = 1; 
+		Serial.println("//semafor:" + String(semafor) + ":S4");
     }
 }
 
