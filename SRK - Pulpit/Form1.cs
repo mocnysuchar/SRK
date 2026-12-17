@@ -308,16 +308,21 @@ namespace SRK___Pulpit
         }
         private void Sygnal1_Click(object sender, EventArgs e)
         {
-            if(!serialPort.IsOpen)
+            if (!serialPort.IsOpen)
                 return;
-            if(comboBox2.SelectedItem == null)
+            if (comboBox2.SelectedItem == null)
                 return;
-            if(comboBox1.SelectedItem == null)
+            if (comboBox1.SelectedItem == null)
                 return;
             if (comboBox2.SelectedIndex != -1 && comboBox1.SelectedItem != null)
             {
                 serialPort.WriteLine($"sem:{comboBox2.SelectedIndex}:{comboBox1.SelectedItem}");
             }
+        }
+
+        private void openFileDialog1_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+
         }
     }
 }

@@ -29,13 +29,24 @@ const int katyRozjazdow[LiczbaRozjazdow][2] = {
 
 const int sygnalyPiny[LiczbaSemaforow][2] = {
 	//pin czerwony, pin zielony
-	   { 13, 12 }, //semafor1
-	   { 11 , 10 }, //semafor2
+	   { 13, 11 }, //semafor1
+	   { 12 , 10 }, //semafor2
 	   { 9 , 8 }, //semafor3
 	   { 7 , 6 }, //semafor4
 	   { 5, 4 }, //semafor5
 	   { 3, 2 }  //semafor6
 };
+//macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
+					   //semafor początkowy, semafor końcowy
+const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
+//SemA, SemB, SemC, SemD, SemE, SemF
+	{ 0 , 1 , 1 , 0 , 0 , 0 }, //SemA
+	{ 0 , 0 , 0 , 0 , 0 , 1 }, //SemB
+	{ 0 , 0 , 0 , 0 , 0 , 1 }, //SemC
+	{ 1 , 0 , 0 , 0 , 0 , 0 }, //SemD
+	{ 1 , 0 , 0 , 0 , 0 , 0 }, //SemE
+	{ 0 , 0 , 0 , 1 , 1 , 0 }  //SemF
+}; 
 
 /*
 int Red1 = 11;                //semafor1 czerwona komora
@@ -283,46 +294,10 @@ void rozjazd(int roz, bool pos) {
         }
     }
 }
+void przebieg(int SemaforPocz, String typ) {
 
-void przebieg(int przeb, String typ) {
-    if (przeb == 0) {
-        if (!przebiegutwierdzony[przeb] && typ == "Train") {
-            if (!rozjazdnabok[0]) {
-                sem(1, "S2");
-                przebiegutwierdzony[przeb] = 1;
-                Serial.println("Przebieg został utwierdzony na tor zasadniczy (pełna prędkość)");
-            }
-            else {
-                sem(1, "S10");
-                przebiegutwierdzony[przeb] = 1;
-                Serial.println("Przebieg został utwierdzony na tor boczny (predkość 40km/h)");
-            }
-        }
-        else if (!przebiegutwierdzony[przeb] && typ == "Sz") {
-            if (!rozjazdnabok[0]) {
-                sem(1, "Sz");
-                przebiegutwierdzony[przeb] = 1;
-                Serial.println("Podano sygnał zastępczy na semaforze 1 (Sygnał zastępczy, 40km/h)");
-            }
-        }
-        else if (przebiegutwierdzony[przeb] && typ == "Cancel") {
-            if (stanOdcinka[przeb]) {
-                Serial.println("Nie można anulować przebiegu, pociąg już za semaforem");
-            }
-            else {
-                przebiegutwierdzony[przeb] = 0;
-                sem(1, "S1");
-                Serial.println("Przebieg rozwiązany");
-            }
-        }
-        else if (!przebiegutwierdzony[przeb] && typ == "Cancel") {
-            Serial.println("Brak przebiegu do rozwiązania");
-        }
-        else if (przebiegutwierdzony[przeb] && typ != "Cancel") {
-            Serial.println("Przebieg jest już utwierdzony");
-        }
     }
-}
+
 
 void czujnik(int czuj) {
     aktualnyprzycisk[czuj] = digitalRead(pinCzujniki[czuj]);
