@@ -88,6 +88,9 @@
   <ItemGroup>
     <ClInclude Include="__vm\.SRK_Arduino.vsarduino.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="ściąga.txt" />
+  </ItemGroup>
   <PropertyGroup>
     <DebuggerFlavor>VisualMicroDebugger</DebuggerFlavor>
   </PropertyGroup>
@@ -110,7 +113,7 @@
   </ImportGroup>
   <ProjectExtensions>
     <VisualStudio>
-      <UserProperties arduino.upload.port="COM5" />
+      <UserProperties arduino.upload.port="COM9" />
     </VisualStudio>
   </ProjectExtensions>
 </Project>

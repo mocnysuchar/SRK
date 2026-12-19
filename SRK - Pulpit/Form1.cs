@@ -138,7 +138,6 @@ namespace SRK___Pulpit
                             semRed[semaforId].BackColor = Color.DarkRed;
                             semGreen[semaforId].BackColor = Color.Lime;
                         }
-
                     }
                 }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
@@ -147,7 +146,6 @@ namespace SRK___Pulpit
                     Invoke(() => textBoxLog.AppendText(tekst + Environment.NewLine));
                 else
                     Invoke(() => textBox1.AppendText(tekst + Environment.NewLine));
-
             }
             catch
             {

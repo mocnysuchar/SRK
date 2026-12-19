@@ -1,0 +1,13 @@
+
+
+___ ___
+              |   U   |
+   QB (Q1)  1 |       | 16  VCC (+5V)
+   QC (Q2)  2 |       | 15  QA (Q0)
+   QD (Q3)  3 |       | 14  SER / DS      (DATA  <- Arduino)
+   QE (Q4)  4 |  595  | 13  OE            (-> GND)
+   QF (Q5)  5 |       | 12  RCLK / ST_CP  (LATCH <- Arduino)
+   QG (Q6)  6 |       | 11  SRCLK / SH_CP (CLOCK <- Arduino)
+   QH (Q7)  7 |       | 10  SRCLR / MR    (-> +5V)
+      GND   8 |       | 9   QH' (Q7')     (wyjście do kolejnego 595)
+              |_______|

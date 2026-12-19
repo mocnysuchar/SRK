@@ -19,6 +19,11 @@ enum RozjazdID {
     LiczbaRozjazdow
 };
 
+const int dataPin = 2; //pin do expandera pinów
+const int latchPin = 3; //pin do expandera pinów
+const int clockPin = 4; //pin do expandera pinów
+byte stanRejestru = 0b00000000; //stan rejestru, 8 bitów, każdy bit odpowiada za jeden pin expandera
+
 Servo napedzwrotnicy[LiczbaRozjazdow];
 const int pinySerw[LiczbaRozjazdow] = { A0,A1 }; //piny serw do sterowania rozjazdami
 
@@ -29,8 +34,8 @@ const int katyRozjazdow[LiczbaRozjazdow][2] = {
 
 const int sygnalyPiny[LiczbaSemaforow][2] = {
 	//pin czerwony, pin zielony
-	   { 13, 11 }, //semafor1
-	   { 12 , 10 }, //semafor2
+	   { 13, 12 }, //semafor1
+	   { 11 , 10 }, //semafor2
 	   { 9 , 8 }, //semafor3
 	   { 7 , 6 }, //semafor4
 	   { 5, 4 }, //semafor5
@@ -294,10 +299,10 @@ void rozjazd(int roz, bool pos) {
         }
     }
 }
+
 void przebieg(int SemaforPocz, String typ) {
 
     }
-
 
 void czujnik(int czuj) {
     aktualnyprzycisk[czuj] = digitalRead(pinCzujniki[czuj]);
@@ -385,4 +390,20 @@ void checkdataReceived() {
             }
         }
     }
+}
+
+void digWrite(int pin, uint8_t value) {
+    if (pin < 100) 
+    {
+        digitalWrite(pin, value);
+    }
+	else if (pin >= 100 && pin < 108)
+	{
+        int bit = pin - 100;
+        bitWrite(stanRejestru, bit, value);
+
+        digitalWrite(latchPin, LOW);
+        shiftOut(dataPin, clockPin, MSBFIRST, stanRejestru);
+        digitalWrite(latchPin, HIGH);
+	}
 }
