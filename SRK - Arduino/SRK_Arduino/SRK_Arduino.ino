@@ -34,12 +34,12 @@ const int katyRozjazdow[LiczbaRozjazdow][2] = {
 
 const int sygnalyPiny[LiczbaSemaforow][2] = {
 	//pin czerwony, pin zielony
-	   { 13, 12 }, //semafor1
-	   { 11 , 10 }, //semafor2
-	   { 9 , 8 }, //semafor3
-	   { 7 , 6 }, //semafor4
-	   { 5, 4 }, //semafor5
-	   { 3, 2 }  //semafor6
+	   { 100, 101 }, //semafor1
+	   { 102 , 103 }, //semafor2
+       { 104 , 105 }, //semafor3    
+	   { 106 , 107 }, //semafor4
+	   { A2, A3 }, //semafor5
+	   { A4, A5 }  //semafor6
 };
 //macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
 					   //semafor początkowy, semafor końcowy
@@ -68,9 +68,9 @@ int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
 int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
 */
 const int liczbaczujnikow = 6; //liczba przycisków /czujników 
-int pinCzujniki[liczbaczujnikow] = { 9,8,7,6,5,4 }; //piny konkretych czujnikow/przyciskow
-bool aktualnyprzycisk[liczbaczujnikow] = { LOW,LOW,LOW,LOW,LOW,LOW }; //aktualny stan danego czujnika/przycisku
-bool ostatniprzycisk[liczbaczujnikow] = { LOW,LOW,LOW,LOW,LOW,LOW }; //poprzedni stan danego czujnika/przycisku
+const int czujnikiPiny[liczbaczujnikow] = { 7 ,8 ,9 ,10 ,11 ,12 }; //piny konkretych czujnikow/przyciskow
+bool aktualnyprzycisk[liczbaczujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //aktualny stan danego czujnika/przycisku
+bool ostatniprzycisk[liczbaczujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //poprzedni stan danego czujnika/przycisku
 unsigned long ostatniczasprzycisk[liczbaczujnikow] = { 0,0,0,0,0,0 };
 
 bool semSz[LiczbaSemaforow] = { 0 };                //zmienne wyświetlania sygnału Sz dla każdego semafora
@@ -88,14 +88,21 @@ String komenda = "";
 
 void setup() {
     Serial.begin(9600);
+    pinMode(dataPin, OUTPUT);
+    pinMode(latchPin, OUTPUT);
+    pinMode(clockPin, OUTPUT);
 	for (int k = 0; k < LiczbaSemaforow; k++) {
-		pinMode(sygnalyPiny[k][Red], OUTPUT);
-		pinMode(sygnalyPiny[k][Green], OUTPUT);
+        if (sygnalyPiny[k][Red] < 100) {
+            pinMode(sygnalyPiny[k][Red], OUTPUT);
+        }
+        if (sygnalyPiny[k][Green] < 100) {
+            pinMode(sygnalyPiny[k][Green], OUTPUT);
+        }
 		sem(k, "S1");
 	}
 
     for (int i = 0; i < liczbaczujnikow; i++) {
-        pinMode(pinCzujniki[i], INPUT_PULLUP);
+        pinMode(czujnikiPiny[i], INPUT_PULLUP);
     }
 
     for (int n = 0; n < LiczbaRozjazdow; n++) {
@@ -109,6 +116,7 @@ void setup() {
 
 void loop() {
     checkdataReceived();
+    checkSensor();
         /*   
         if (Serial.available() > 0) {
             komenda = Serial.readStringUntil('\n');
@@ -183,11 +191,11 @@ void loop() {
             if (millis() - semSzCzas[p] >= 500) {
                 semSzCzas[p] = millis();
                 if (semSzmig[p]) {
-                    digitalWrite(sygnalyPiny[p][Red], HIGH);
+                    digWrite(sygnalyPiny[p][Red], HIGH);
                     semSzmig[p] = 0;
                 }
                 else {
-                    digitalWrite(sygnalyPiny[p][Red], LOW);
+                    digWrite(sygnalyPiny[p][Red], LOW);
                     semSzmig[p] = 1;
                 }
             }
@@ -196,26 +204,28 @@ void loop() {
             if (millis() - semS4Czas[p] >= 500) {
                 semS4Czas[p] = millis();
                 if (semS4mig[p]) {
-                    digitalWrite(sygnalyPiny[p][Green], HIGH);
+                    digWrite(sygnalyPiny[p][Green], HIGH);
                     semS4mig[p] = 0;
                 }
                 else {
-                    digitalWrite(sygnalyPiny[p][Green], LOW);
+                    digWrite(sygnalyPiny[p][Green], LOW);
                     semS4mig[p] = 1;
                 }
             }
         }
     }
+/*
     for (int i = 0; i < liczbaczujnikow;i++) 
     { 
         czujnik(i); 
     }
+*/
 }
 
 void sem(int semafor, String sygnal) {
     if (sygnal == "off") {
-        digitalWrite(sygnalyPiny[semafor][Red], LOW);
-		digitalWrite(sygnalyPiny[semafor][Green], LOW);
+        digWrite(sygnalyPiny[semafor][Red], LOW);
+		digWrite(sygnalyPiny[semafor][Green], LOW);
         semSz[semafor] = 0;
         semS4[semafor] = 0;
 
@@ -223,19 +233,19 @@ void sem(int semafor, String sygnal) {
     else if (sygnal == "S1") 
     { 
         sem(semafor, "off"); 
-        digitalWrite(sygnalyPiny[semafor][Red], HIGH);
+        digWrite(sygnalyPiny[semafor][Red], HIGH);
 		Serial.println("//semafor:" + String(semafor) + ":S1");
     }
     else if (sygnal == "S2") 
     { 
         sem(semafor, "off"); 
-        digitalWrite(sygnalyPiny[semafor][Green], HIGH); 
+        digWrite(sygnalyPiny[semafor][Green], HIGH); 
 		Serial.println("//semafor:" + String(semafor) + ":S2");
     }
     else if (sygnal == "Sz") 
     { 
         sem(semafor, "off"); 
-        digitalWrite(sygnalyPiny[semafor][Red], HIGH); 
+        digWrite(sygnalyPiny[semafor][Red], HIGH); 
         semSz[semafor] = 1;
 		Serial.println("//semafor:" + String(semafor) + ":Sz");
     }
@@ -304,7 +314,9 @@ void przebieg(int SemaforPocz, String typ) {
 
     }
 
-void czujnik(int czuj) {
+void czujnik() {
+
+    /*
     aktualnyprzycisk[czuj] = digitalRead(pinCzujniki[czuj]);
     if (aktualnyprzycisk[czuj] == HIGH && ostatniprzycisk[czuj] == LOW && millis() - ostatniczasprzycisk[czuj] > 300) {
         ostatniczasprzycisk[czuj] = millis();
@@ -360,6 +372,7 @@ void czujnik(int czuj) {
         }
     }
     ostatniprzycisk[czuj] = aktualnyprzycisk[czuj];
+    */
 }
 
 void checkdataReceived() {
@@ -392,7 +405,8 @@ void checkdataReceived() {
     }
 }
 
-void digWrite(int pin, uint8_t value) {
+void digWrite(uint8_t pin, uint8_t value) {
+
     if (pin < 100) 
     {
         digitalWrite(pin, value);
@@ -406,4 +420,22 @@ void digWrite(int pin, uint8_t value) {
         shiftOut(dataPin, clockPin, MSBFIRST, stanRejestru);
         digitalWrite(latchPin, HIGH);
 	}
+}
+void checkSensor() {
+    for (int i = 0; i < liczbaczujnikow; i++) {
+        aktualnyprzycisk[i] = digitalRead(czujnikiPiny[i]);
+        if (aktualnyprzycisk[i] != ostatniprzycisk[i] && millis() - ostatniczasprzycisk[i] > 300) {
+            ostatniczasprzycisk[i] = millis();
+            if (ostatniprzycisk[i] == HIGH) {       //moment aktywacji czujnika
+				Serial.println("Czujnik " + String(i) + " aktywowany");
+            }
+            else {                                   //moment dezaktywacji czujnika
+                Serial.println("Czujnik " + String(i) + " dezaktywowany");
+            }
+        }
+        ostatniprzycisk[i] = aktualnyprzycisk[i];
+    }
+}
+void Sensor(int i) {
+
 }

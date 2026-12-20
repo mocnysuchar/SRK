@@ -530,7 +530,7 @@
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
             comboBox1.Items.AddRange(new object[] { "S1", "S2" });
-            comboBox1.Location = new Point(887, 226);
+            comboBox1.Location = new Point(888, 187);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(103, 23);
             comboBox1.TabIndex = 25;
@@ -540,14 +540,14 @@
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox2.FormattingEnabled = true;
             comboBox2.Items.AddRange(new object[] { "SemA", "SemB", "SemC", "SemD", "SemE", "SemF" });
-            comboBox2.Location = new Point(778, 226);
+            comboBox2.Location = new Point(779, 187);
             comboBox2.Name = "comboBox2";
             comboBox2.Size = new Size(103, 23);
             comboBox2.TabIndex = 26;
             // 
             // Sygnal1
             // 
-            Sygnal1.Location = new Point(778, 255);
+            Sygnal1.Location = new Point(779, 216);
             Sygnal1.Name = "Sygnal1";
             Sygnal1.Size = new Size(213, 23);
             Sygnal1.TabIndex = 27;
