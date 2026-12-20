@@ -1,16 +1,16 @@
 ﻿# Plan rozwoju projektu SRK i makiety kolejowej
 
 ## Etap 1: Zaprogramowanie logiki mijanki (Arduino + Pulpit C#)
-- [ ] **Odcinki torowe:** Pełna obsługa 4 podstawowych odcinków (Rozjazd 1, Tor 1, Tor 2, Rozjazd 2).
-- [ ] **Czujniki i przyciski:** Działający odczyt w trybie `INPUT_PULLUP` z filtrowaniem drgania styków (`millis()`), wykrywaniem wjazdu (oba odcinki zajęte) i zjazdu (zwolnienie poprzedniego).
-- [ ] **Semafory i wyjścia:** Sterowanie diodami bezpośrednio przez Arduino oraz przez rejestr przesuwny 74HC595 (`digWrite`).
-- [ ] **Rozjazdy:** Sterowanie napędami (serwomechanizmami) z blokadą zmiany położenia przy utwierdzonym przebiegu lub zajętym odcinku.
+- [x] **Odcinki torowe:** Pełna obsługa 4 podstawowych odcinków (Rozjazd 1, Tor 1, Tor 2, Rozjazd 2).
+- [x] **Czujniki i przyciski:** Działający odczyt w trybie `INPUT_PULLUP` z filtrowaniem drgania styków (`millis()`), wykrywaniem wjazdu (oba odcinki zajęte) i zjazdu (zwolnienie poprzedniego).
+- [x] **Semafory i wyjścia:** Sterowanie diodami bezpośrednio przez Arduino oraz przez rejestr przesuwny 74HC595 (`digWrite`).
+- [x] **Rozjazdy:** Sterowanie napędami (serwomechanizmami) z blokadą zmiany położenia przy utwierdzonym przebiegu lub zajętym odcinku.
 - [ ] **Logika przebiegów:**
   - [ ] Sprawdzanie wolności drogi przebiegu i ustawienia rozjazdów.
   - [ ] Utwierdzanie przebiegu, wyświetlanie sygnałów na semaforach (`S1`, `S2`, `S4`, `Sz`).
   - [ ] Samoczynne wygaszenie semafora po wjeździe pociągu i sekwencyjne zwalnianie odcinków.
   - [ ] Możliwość ręcznego rozwiązania/zwolnienia przebiegu.
-- [ ] **Komunikacja z pulpitem C#:** Pełna synchronizacja stanów semaforów, rozjazdów i zajętości torów.
+- [x] **Komunikacja z pulpitem C#:** Pełna synchronizacja stanów semaforów, rozjazdów i zajętości torów.
 
 ---
 
