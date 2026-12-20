@@ -18,6 +18,22 @@ enum RozjazdID {
     Zw2 = 1,
     LiczbaRozjazdow
 };
+enum CzujnikID {
+	Cz1 = 0,
+	Cz2 = 1,
+	Cz3 = 2,
+	Cz4 = 3,
+	Cz5 = 4,
+	Cz6 = 5,
+	LiczbaCzujnikow
+};
+enum odcinekID {
+	Rozjazd1 = 0,
+	Tor1 = 1,
+	Tor2 = 2,
+	Rozjazd2 = 3,
+    LiczbaOdcinkow
+};
 
 const int dataPin = 2; //pin do expandera pinów
 const int latchPin = 3; //pin do expandera pinów
@@ -41,6 +57,8 @@ const int sygnalyPiny[LiczbaSemaforow][2] = {
 	   { A2, A3 }, //semafor5
 	   { A4, A5 }  //semafor6
 };
+
+const int czujnikiOdcinki
 //macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
 					   //semafor początkowy, semafor końcowy
 const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
@@ -67,11 +85,11 @@ int czujnik2 = 6;               pin czujnika przy wyjeździe z strefy rozjazdu
 int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
 int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
 */
-const int liczbaczujnikow = 6; //liczba przycisków /czujników 
-const int czujnikiPiny[liczbaczujnikow] = { 7 ,8 ,9 ,10 ,11 ,12 }; //piny konkretych czujnikow/przyciskow
-bool aktualnyprzycisk[liczbaczujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //aktualny stan danego czujnika/przycisku
-bool ostatniprzycisk[liczbaczujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //poprzedni stan danego czujnika/przycisku
-unsigned long ostatniczasprzycisk[liczbaczujnikow] = { 0,0,0,0,0,0 };
+const int LiczbaCzujnikow = 6; //liczba przycisków /czujników 
+const int czujnikiPiny[LiczbaCzujnikow] = { 7 ,8 ,9 ,10 ,11 ,12 }; //piny konkretych czujnikow/przyciskow
+bool aktualnyprzycisk[LiczbaCzujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //aktualny stan danego czujnika/przycisku
+bool ostatniprzycisk[LiczbaCzujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //poprzedni stan danego czujnika/przycisku
+unsigned long ostatniczasprzycisk[LiczbaCzujnikow] = { 0,0,0,0,0,0 };
 
 bool semSz[LiczbaSemaforow] = { 0 };                //zmienne wyświetlania sygnału Sz dla każdego semafora
 unsigned long semSzCzas[LiczbaSemaforow] = { 0 };   //zmienne wyświetlania sygnału Sz, odczytywanie czasu migania
@@ -101,7 +119,7 @@ void setup() {
 		sem(k, "S1");
 	}
 
-    for (int i = 0; i < liczbaczujnikow; i++) {
+    for (int i = 0; i < LiczbaCzujnikow; i++) {
         pinMode(czujnikiPiny[i], INPUT_PULLUP);
     }
 
@@ -215,7 +233,7 @@ void loop() {
         }
     }
 /*
-    for (int i = 0; i < liczbaczujnikow;i++) 
+    for (int i = 0; i < LiczbaCzujnikow;i++) 
     { 
         czujnik(i); 
     }
@@ -422,20 +440,22 @@ void digWrite(uint8_t pin, uint8_t value) {
 	}
 }
 void checkSensor() {
-    for (int i = 0; i < liczbaczujnikow; i++) {
+    for (int i = 0; i < LiczbaCzujnikow; i++) {
         aktualnyprzycisk[i] = digitalRead(czujnikiPiny[i]);
         if (aktualnyprzycisk[i] != ostatniprzycisk[i] && millis() - ostatniczasprzycisk[i] > 300) {
             ostatniczasprzycisk[i] = millis();
             if (ostatniprzycisk[i] == HIGH) {       //moment aktywacji czujnika
 				Serial.println("Czujnik " + String(i) + " aktywowany");
+                Sensor(i, true);
             }
             else {                                   //moment dezaktywacji czujnika
                 Serial.println("Czujnik " + String(i) + " dezaktywowany");
+                Sensor(i, false);
             }
+            ostatniprzycisk[i] = aktualnyprzycisk[i];
         }
-        ostatniprzycisk[i] = aktualnyprzycisk[i];
     }
 }
-void Sensor(int i) {
+void Sensor(int i, bool akt) {
 
 }

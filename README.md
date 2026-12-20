@@ -1,4 +1,5 @@
-﻿# Plan rozwoju projektu SRK i makiety kolejowej
+﻿- Schemat kabli https://wokwi.com/projects/483948472351806465
+# Plan rozwoju projektu SRK i makiety kolejowej
 
 ## Etap 1: Zaprogramowanie logiki mijanki (Arduino + Pulpit C#)
 - [x] **Odcinki torowe:** Pełna obsługa 4 podstawowych odcinków (Rozjazd 1, Tor 1, Tor 2, Rozjazd 2).
