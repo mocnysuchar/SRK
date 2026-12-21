@@ -34,6 +34,15 @@ enum odcinekID {
 	Rozjazd2 = 3,
     LiczbaOdcinkow
 };
+enum stanOdc {
+	Wolny = 0,
+	Przebieg = 1,
+	Zajety = 2
+};
+enum stronyCzujnika {
+	Lewo = 0,
+	Prawo = 1
+};
 
 const int dataPin = 2; //pin do expandera pinów
 const int latchPin = 3; //pin do expandera pinów
@@ -50,15 +59,14 @@ const int katyRozjazdow[LiczbaRozjazdow][2] = {
 
 const int sygnalyPiny[LiczbaSemaforow][2] = {
 	//pin czerwony, pin zielony
-	   { 100, 101 }, //semafor1
-	   { 102 , 103 }, //semafor2
-       { 104 , 105 }, //semafor3    
-	   { 106 , 107 }, //semafor4
+	   { 101, 102 }, //semafor1
+	   { 104 , 103 }, //semafor2
+       { 106 , 105 }, //semafor3    
+	   { 107 , 100 }, //semafor4
 	   { A2, A3 }, //semafor5
 	   { A4, A5 }  //semafor6
 };
 
-const int czujnikiOdcinki
 //macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
 					   //semafor początkowy, semafor końcowy
 const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
@@ -71,6 +79,18 @@ const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
 	{ 0 , 0 , 0 , 1 , 1 , 0 }  //SemF
 }; 
 
+const int czujnikiOdcinki[LiczbaCzujnikow][2] = {
+    { -1 , Rozjazd1 },
+    { Rozjazd1 , Tor1 },
+    { Rozjazd2 , Tor2 },
+    { Tor1 , Rozjazd2 },
+    { Tor2 , Rozjazd2 },
+    { Rozjazd2 , -1 }
+};
+
+bool czujnikStronaPoc[LiczbaCzujnikow] = { 0 }; //zmienna przechowująca stronę skąd przyjeżdza pociąg na czujnik, 0 = lewa strona, 1 = prawa strona
+
+int stanOdcinka[4] = { 0 };                     //zmienna stanu zajętości odcinka, 0 = wolny, 1 = przebieg, 2 = zajęty
 /*
 int Red1 = 11;                //semafor1 czerwona komora
 int Orange1 = 12;             //semafor1 pomaranczowa komora
@@ -85,7 +105,6 @@ int czujnik2 = 6;               pin czujnika przy wyjeździe z strefy rozjazdu
 int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
 int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
 */
-const int LiczbaCzujnikow = 6; //liczba przycisków /czujników 
 const int czujnikiPiny[LiczbaCzujnikow] = { 7 ,8 ,9 ,10 ,11 ,12 }; //piny konkretych czujnikow/przyciskow
 bool aktualnyprzycisk[LiczbaCzujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //aktualny stan danego czujnika/przycisku
 bool ostatniprzycisk[LiczbaCzujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //poprzedni stan danego czujnika/przycisku
@@ -101,7 +120,6 @@ bool semS4mig[LiczbaSemaforow] = { 0 };             //zmienne wyświetlania miga
 
 bool rozjazdnabok[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
 bool przebiegutwierdzony[1] = { 0 };                //zmienna stanu przebiegu, utwierdzony/brak przebiegu
-int stanOdcinka[4] = {0};                           //zmienna stanu zajętości odcinka, 0 = wolny, 1 = przebieg, 2 = zajęty
 String komenda = "";
 
 void setup() {
@@ -116,7 +134,7 @@ void setup() {
         if (sygnalyPiny[k][Green] < 100) {
             pinMode(sygnalyPiny[k][Green], OUTPUT);
         }
-		sem(k, "S1");
+		semafor(k, "S1");
 	}
 
     for (int i = 0; i < LiczbaCzujnikow; i++) {
@@ -135,75 +153,7 @@ void setup() {
 void loop() {
     checkdataReceived();
     checkSensor();
-        /*   
-        if (Serial.available() > 0) {
-            komenda = Serial.readStringUntil('\n');
-            komenda.trim();
-            komenda.toLowerCase();
-            Serial.println("<< " + komenda + " + PC");
-            if (komenda == "t1z") {
-                stanOdcinka[0] = 1;
-                Serial.println("// t1z");
-            }
-            else if (komenda == "t1w") {
-                stanOdcinka[0] = 0;
-                Serial.println("// t1w");
-            }
-            else if (komenda == "przebieg_train") {
-                przebieg(0, "Train");
-                Serial.println("// przebieg_train");
-            }
-            else if (komenda == "zmien_rozjazd") {
-                if (!przebiegutwierdzony[0]) {
-                    if (!rozjazdnabok[0]) {
-                        rozjazd(1, 1);
-                        Serial.println("Rozjazd 1 w pozycji bocznej");
-                    }
-                    else {
-                        rozjazd(1, 0);
-                        Serial.println("Rozjazd 1 w pozycji zasadniczej");
-                    }
-                }
-                else {
-                    Serial.println("Nie można zmienić rozjazdu z powodu przebiegu");
-                }
-            }
-            else if(komenda == "czujnik_sem1") {              //czujnik wjazdu za semafor1
-                if (!przebiegutwierdzony[0]) {
-                    Serial.println("Pociąg przejechał sygnał S1 Stój!");
-                }
-                else {
-                    if (!stanOdcinka[0]) {
-                        sem(1, "S1");
-                        stanOdcinka[0] = 1;
-                        Serial.println("Pociąg wjechał za semafor1");
-                    }
-                    else {
-                        Serial.println("Inny pociąg wjechał na zajęty odcinek!!!");
-                    }
-                }
 
-            }
-            else if(komenda == "czujnik_rozjkps") {              //czujnik wyjazdu z strefy rozjazdu
-                if (stanOdcinka[0]) {
-                    stanOdcinka[0] = 0;
-                    przebiegutwierdzony[0] = 0;
-                    Serial.println("Pociąg opuścił strefę rozjazdu, przebieg został rozwiązany");
-                }
-                else {
-                    Serial.println("Błąd czujnika, nie ma pociagu w strefie rozjazdowej");
-                }
-            }
-            else if (komenda == "przebieg_sz") {
-                przebieg(0, "Sz");
-                Serial.println("// przebieg_sz");
-            }
-            else if (komenda == "zwolnij_przebieg") {
-                przebieg(0, "Cancel");
-                Serial.println("// zwolnij_przebieg");
-            }
-        }
-        */
     for (int p = 0; p < LiczbaSemaforow; p++) {
         if (semSz[p]) {
             if (millis() - semSzCzas[p] >= 500) {
@@ -232,46 +182,40 @@ void loop() {
             }
         }
     }
-/*
-    for (int i = 0; i < LiczbaCzujnikow;i++) 
-    { 
-        czujnik(i); 
-    }
-*/
 }
 
-void sem(int semafor, String sygnal) {
+void semafor(int sem, String sygnal) {
     if (sygnal == "off") {
-        digWrite(sygnalyPiny[semafor][Red], LOW);
-		digWrite(sygnalyPiny[semafor][Green], LOW);
-        semSz[semafor] = 0;
-        semS4[semafor] = 0;
+        digWrite(sygnalyPiny[sem][Red], LOW);
+		digWrite(sygnalyPiny[sem][Green], LOW);
+        semSz[sem] = 0;
+        semS4[sem] = 0;
 
     }
     else if (sygnal == "S1") 
     { 
-        sem(semafor, "off"); 
-        digWrite(sygnalyPiny[semafor][Red], HIGH);
-		Serial.println("//semafor:" + String(semafor) + ":S1");
+        semafor(sem, "off"); 
+        digWrite(sygnalyPiny[sem][Red], HIGH);
+		Serial.println("//semafor:" + String(sem) + ":S1");
     }
     else if (sygnal == "S2") 
     { 
-        sem(semafor, "off"); 
-        digWrite(sygnalyPiny[semafor][Green], HIGH); 
-		Serial.println("//semafor:" + String(semafor) + ":S2");
+        semafor(sem, "off"); 
+        digWrite(sygnalyPiny[sem][Green], HIGH); 
+		Serial.println("//semafor:" + String(sem) + ":S2");
     }
     else if (sygnal == "Sz") 
     { 
-        sem(semafor, "off"); 
-        digWrite(sygnalyPiny[semafor][Red], HIGH); 
-        semSz[semafor] = 1;
-		Serial.println("//semafor:" + String(semafor) + ":Sz");
+        semafor(sem, "off"); 
+        digWrite(sygnalyPiny[sem][Red], HIGH); 
+        semSz[sem] = 1;
+		Serial.println("//semafor:" + String(sem) + ":Sz");
     }
     else if (sygnal == "S4") 
     { 
-        sem(semafor, "off"); 
-        semS4[semafor] = 1; 
-		Serial.println("//semafor:" + String(semafor) + ":S4");
+        semafor(sem, "off"); 
+        semS4[sem] = 1; 
+		Serial.println("//semafor:" + String(sem) + ":S4");
     }
 }
 
@@ -334,63 +278,6 @@ void przebieg(int SemaforPocz, String typ) {
 
 void czujnik() {
 
-    /*
-    aktualnyprzycisk[czuj] = digitalRead(pinCzujniki[czuj]);
-    if (aktualnyprzycisk[czuj] == HIGH && ostatniprzycisk[czuj] == LOW && millis() - ostatniczasprzycisk[czuj] > 300) {
-        ostatniczasprzycisk[czuj] = millis();
-        if (czuj == 0) {              //utwardzenie przebiegu
-            przebieg(0, "Train");
-        }
-        if (czuj == 1) {              //zmiana stanu rozjazdu
-            if (!przebiegutwierdzony[0]) {
-                if (!rozjazdnabok[0]) {
-                    rozjazd(1, 1);
-                    Serial.println("Rozjazd 1 w pozycji bocznej");
-                }
-                else {
-                    rozjazd(1, 0);
-                    Serial.println("Rozjazd 1 w pozycji zasadniczej");
-                }
-            }
-            else {
-                Serial.println("Nie można zmienić rozjazdu z powodu przebiegu");
-            }
-        }
-        if (czuj == 2) {              //czujnik wjazdu za semafor1
-            if (!przebiegutwierdzony[0]) {
-                Serial.println("Pociąg przejechał sygnał S1 Stój!");
-            }
-            else {
-                if (!stanOdcinka[0]) {
-                    sem(1, "S1");
-                    stanOdcinka[0] = 1;
-                    Serial.println("Pociąg wjechał za semafor1");
-                }
-                else {
-                    Serial.println("Inny pociąg wjechał na zajęty odcinek!!!");
-                }
-            }
-
-        }
-        if (czuj == 3) {              //czujnik wyjazdu z strefy rozjazdu
-            if (stanOdcinka[0]) {
-                stanOdcinka[0] = 0;
-                przebiegutwierdzony[0] = 0;
-                Serial.println("Pociąg opuścił strefę rozjazdu, przebieg został rozwiązany");
-            }
-            else {
-                Serial.println("Błąd czujnika, nie ma pociagu w strefie rozjazdowej");
-            }
-        }
-        if (czuj == 4) {              //zwolnienie przebiegu
-            przebieg(0, "Cancel");
-        }
-        if (czuj == 5) {              //sygnal zastepczy
-            przebieg(0, "Sz");
-        }
-    }
-    ostatniprzycisk[czuj] = aktualnyprzycisk[czuj];
-    */
 }
 
 void checkdataReceived() {
@@ -404,10 +291,10 @@ void checkdataReceived() {
             String komenda1 = komenda.substring(0, dwukropekIndex);
             String komenda2 = komenda.substring(dwukropekIndex + 1, dwukropekIndex2);
             String komenda3 = komenda.substring(dwukropekIndex2 + 1);
-            if (komenda1 == "sem") {
-                int semafor = komenda2.toInt();
+            if (komenda1 == "semafor") {
+                int sem = komenda2.toInt();
                 String sygnal = komenda3;
-                sem(semafor, sygnal);
+                semafor(sem, sygnal);
             }
             else if (komenda1 == "rozjazd") {
                 int rozjazdID = komenda2.toInt();
@@ -457,5 +344,63 @@ void checkSensor() {
     }
 }
 void Sensor(int i, bool akt) {
-
+    if (czujnikiOdcinki[i][Lewo] == -1) {
+        if (akt) {
+            if (stanOdcinka[czujnikiOdcinki[i][Prawo]] == 0 || stanOdcinka[czujnikiOdcinki[i][Prawo]] == 1) {
+                czujnikStronaPoc[i] = Prawo;
+                Serial.println("Pociąg wjeżdza na odcinek " + String(czujnikiOdcinki[i][Prawo]));
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Prawo]) + ":2");
+                stanOdcinka[czujnikiOdcinki[i][Prawo]] = 2;
+            }
+            else {
+                czujnikStronaPoc[i] = Lewo;
+                Serial.println("Pociąg wyjeżdza na szlak");
+            }
+		}
+        else if (!akt) {
+            if (czujnikStronaPoc[i] == Prawo) {
+                Serial.println("Pociąg wjechał na odcinek " + String(czujnikiOdcinki[i][Prawo]));
+            }
+        }
+    }
+    else if (czujnikiOdcinki[i][Prawo] == -1) {
+        if (akt) {
+            if (stanOdcinka[czujnikiOdcinki[i][Lewo]] == 0 || stanOdcinka[czujnikiOdcinki[i][Lewo]] == 1) {
+                czujnikStronaPoc[i] = Lewo;
+                Serial.println("Pociąg wjeżdza na odcinek " + String(czujnikiOdcinki[i][Lewo]));
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Lewo]) + ":2");
+                stanOdcinka[czujnikiOdcinki[i][Lewo]] = 2;
+            }
+            else {
+                czujnikStronaPoc[i] = Prawo;
+                Serial.println("Pociąg wyjeżdza na szlak");
+            }
+        }
+        else if (!akt) {
+            if (czujnikStronaPoc[i] == Lewo) {
+                Serial.println("Pociąg wjechał na odcinek " + String(czujnikiOdcinki[i][Lewo]));
+            }
+            else if (czujnikStronaPoc[i] == Prawo) {
+                Serial.println("Pociąg wyjechał na szlak");
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Lewo]) + ":0");
+            }
+        }
+    }
+    else if (czujnikiOdcinki[i][Lewo] != -1 && czujnikiOdcinki[i][Prawo] != -1) {
+        if (akt) {
+            if (stanOdcinka[czujnikiOdcinki[i][Lewo]] == 2 && stanOdcinka[czujnikiOdcinki[i][Prawo]] != 2) {
+                czujnikStronaPoc[i] = Prawo;
+                Serial.println("Pociąg wjeżdza na odcinek " + String(czujnikiOdcinki[i][Prawo]));
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Prawo]) + ":2");
+                stanOdcinka[czujnikiOdcinki[i][Prawo]] = 2;
+            }
+        }
+        else if (!akt) {
+            if (czujnikStronaPoc[i] == Prawo) {
+                Serial.println("Pociąg wjechał na odcinek " + String(czujnikiOdcinki[i][Prawo]));
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Lewo]) + ":0");
+                stanOdcinka[czujnikiOdcinki[i][Lewo]] = 0;
+            }
+        }
+    }
 }

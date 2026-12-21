@@ -304,9 +304,9 @@
             // panel7
             // 
             panel7.BackColor = SystemColors.GrayText;
-            panel7.Location = new Point(88, 174);
+            panel7.Location = new Point(144, 174);
             panel7.Name = "panel7";
-            panel7.Size = new Size(155, 10);
+            panel7.Size = new Size(99, 10);
             panel7.TabIndex = 5;
             // 
             // panel4
@@ -363,7 +363,7 @@
             panel14.BackColor = SystemColors.GrayText;
             panel14.Location = new Point(459, 210);
             panel14.Name = "panel14";
-            panel14.Size = new Size(155, 10);
+            panel14.Size = new Size(99, 10);
             panel14.TabIndex = 6;
             // 
             // rozjazd2

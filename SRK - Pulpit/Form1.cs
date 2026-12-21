@@ -8,7 +8,8 @@ namespace SRK___Pulpit
         private readonly SerialPort serialPort = new SerialPort();
 
         int[] rozjazdnabok = new int[2]; // Tablica przechowująca pozycje rozjazdów (0 - zasadnicza, 1 - boczna)
-        int[] odcinek = new int[6]; // Tablica przechowująca stany odcinków (0 - wolny, 1 - przebieg, 2 - zajęty)
+        int[] odcinekrozjazd = new int[4] {1,0,0,1};
+        int[] odcinek = new int[4]; // Tablica przechowująca stany odcinków (0 - wolny, 1 - przebieg, 2 - zajęty)
         private Panel[] semRed = Array.Empty<Panel>();
         private Panel[] semGreen = Array.Empty<Panel>();
         public Form1()
@@ -138,6 +139,72 @@ namespace SRK___Pulpit
                             semRed[semaforId].BackColor = Color.DarkRed;
                             semGreen[semaforId].BackColor = Color.Lime;
                         }
+                    }
+                    else if (komendaParts[0] == "odcinek")
+                    {
+                        int odcinekID = int.Parse(komendaParts[1]);
+                        int stanOdcinka = int.Parse(komendaParts[2]);
+                        odcinek[odcinekID] = stanOdcinka;
+
+                        Color kolor = stanOdcinka switch
+                        {
+                            1 => Color.Lime,       // przebieg
+                            2 => Color.Red,        // zajęty
+                            _ => SystemColors.GrayText // wolny
+                        };
+                        Invoke(() =>
+                        {
+                            if (odcinekID == 0)
+                            {
+                                if (rozjazdnabok[0] == 0)
+                                {
+                                    panel7.BackColor = kolor;
+                                    panel4.BackColor = kolor;
+                                    panel2.BackColor = kolor;
+                                    panel3.BackColor = SystemColors.GrayText;
+                                    panel5.BackColor = SystemColors.GrayText;
+                                    panel8.BackColor = SystemColors.Control;
+                                }
+                                else if (rozjazdnabok[0] == 1)
+                                {
+                                    panel7.BackColor = kolor;
+                                    panel4.BackColor = SystemColors.GrayText;
+                                    panel2.BackColor = SystemColors.GrayText;
+                                    panel3.BackColor = kolor;
+                                    panel5.BackColor = kolor;
+                                    panel8.BackColor = kolor;
+                                }
+                            }
+                            else if (odcinekID == 1)
+                            {
+                                panel1.BackColor = kolor;
+                            }
+                            else if (odcinekID == 2)
+                            {
+                                panel6.BackColor = kolor;
+                            }
+                            else if (odcinekID == 3)
+                            {
+                                if (rozjazdnabok[1] == 0)
+                                {
+                                    panel14.BackColor = kolor;
+                                    panel13.BackColor = kolor;
+                                    panel12.BackColor = kolor;
+                                    //panel11.BackColor = SystemColors.GrayText;
+                                    panel10.BackColor = SystemColors.GrayText;
+                                    panel9.BackColor = SystemColors.GrayText;
+                                }
+                                else if (rozjazdnabok[1] == 1)
+                                {
+                                    panel14.BackColor = kolor;
+                                    panel13.BackColor = SystemColors.GrayText;
+                                    panel12.BackColor = SystemColors.GrayText;
+                                    //panel11.BackColor = kolor;
+                                    panel10.BackColor = kolor;
+                                    panel9.BackColor = kolor;
+                                }
+                            }
+                         });
                     }
                 }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
@@ -314,7 +381,7 @@ namespace SRK___Pulpit
                 return;
             if (comboBox2.SelectedIndex != -1 && comboBox1.SelectedItem != null)
             {
-                serialPort.WriteLine($"sem:{comboBox2.SelectedIndex}:{comboBox1.SelectedItem}");
+                serialPort.WriteLine($"semafor:{comboBox2.SelectedIndex}:{comboBox1.SelectedItem}");
             }
         }
 
