@@ -82,7 +82,7 @@ const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
 const int czujnikiOdcinki[LiczbaCzujnikow][2] = {
     { -1 , Rozjazd1 },
     { Rozjazd1 , Tor1 },
-    { Rozjazd2 , Tor2 },
+    { Rozjazd1 , Tor2 },
     { Tor1 , Rozjazd2 },
     { Tor2 , Rozjazd2 },
     { Rozjazd2 , -1 }
@@ -361,6 +361,11 @@ void Sensor(int i, bool akt) {
             if (czujnikStronaPoc[i] == Prawo) {
                 Serial.println("Pociąg wjechał na odcinek " + String(czujnikiOdcinki[i][Prawo]));
             }
+            else if (czujnikStronaPoc[i] == Lewo) {
+                Serial.println("Pociąg wyjechał na szlak");
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Prawo]) + ":0");
+                stanOdcinka[czujnikiOdcinki[i][Prawo]] = 0;
+            }
         }
     }
     else if (czujnikiOdcinki[i][Prawo] == -1) {
@@ -383,6 +388,7 @@ void Sensor(int i, bool akt) {
             else if (czujnikStronaPoc[i] == Prawo) {
                 Serial.println("Pociąg wyjechał na szlak");
                 Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Lewo]) + ":0");
+                stanOdcinka[czujnikiOdcinki[i][Lewo]] = 0;
             }
         }
     }
@@ -394,12 +400,23 @@ void Sensor(int i, bool akt) {
                 Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Prawo]) + ":2");
                 stanOdcinka[czujnikiOdcinki[i][Prawo]] = 2;
             }
+            else if (stanOdcinka[czujnikiOdcinki[i][Lewo]] != 2 && stanOdcinka[czujnikiOdcinki[i][Prawo]] == 2) {
+                czujnikStronaPoc[i] = Lewo;
+                Serial.println("Pociąg wjeżdza na odcinek " + String(czujnikiOdcinki[i][Lewo]));
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Lewo]) + ":2");
+                stanOdcinka[czujnikiOdcinki[i][Lewo]] = 2;
+            }
         }
         else if (!akt) {
             if (czujnikStronaPoc[i] == Prawo) {
                 Serial.println("Pociąg wjechał na odcinek " + String(czujnikiOdcinki[i][Prawo]));
                 Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Lewo]) + ":0");
                 stanOdcinka[czujnikiOdcinki[i][Lewo]] = 0;
+            }
+            else if (czujnikStronaPoc[i] == Lewo) {
+                Serial.println("Pociąg wjechał na odcinek " + String(czujnikiOdcinki[i][Lewo]));
+                Serial.println("//odcinek:" + String(czujnikiOdcinki[i][Prawo]) + ":0");
+                stanOdcinka[czujnikiOdcinki[i][Prawo]] = 0;
             }
         }
     }

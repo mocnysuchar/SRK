@@ -65,6 +65,33 @@ namespace SRK___Pulpit
         private void button3_Click(object sender, EventArgs e)
         {
             textBoxLog.Clear();
+            textBox1.Clear();
+            panel1.BackColor = SystemColors.GrayText;
+            panel2.BackColor = SystemColors.GrayText;
+            panel3.BackColor = SystemColors.GrayText;
+            panel10.BackColor = SystemColors.GrayText;
+            panel5.BackColor = SystemColors.GrayText;
+            panel6.BackColor = SystemColors.GrayText;
+            panel7.BackColor = SystemColors.GrayText;
+            panel4.BackColor = SystemColors.GrayText;
+            panel8.BackColor = SystemColors.GrayText; 
+            panel9.BackColor = SystemColors.GrayText;
+            panel11.BackColor = SystemColors.GrayText;
+            panel12.BackColor = SystemColors.GrayText;
+            panel13.BackColor = SystemColors.GrayText;
+            panel14.BackColor = SystemColors.GrayText;
+            semBRed.BackColor = Color.DarkRed;
+            semBGreen.BackColor = Color.DarkGreen;
+            semCRed.BackColor = Color.DarkRed;
+            semCGreen.BackColor = Color.DarkGreen;
+            semFRed.BackColor = Color.DarkRed;
+            semFGreen.BackColor = Color.DarkGreen;
+            semARed.BackColor = Color.DarkRed;
+            semAGreen.BackColor = Color.DarkGreen;
+            semDRed.BackColor = Color.DarkRed;
+            semDGreen.BackColor = Color.DarkGreen;
+            semERed.BackColor = Color.DarkRed;
+            semEGreen.BackColor = Color.DarkGreen;
         }
 
         private void panel1_Paint(object sender, PaintEventArgs e)
@@ -168,7 +195,7 @@ namespace SRK___Pulpit
                                 else if (rozjazdnabok[0] == 1)
                                 {
                                     panel7.BackColor = kolor;
-                                    panel4.BackColor = SystemColors.GrayText;
+                                    panel4.BackColor = SystemColors.Control;
                                     panel2.BackColor = SystemColors.GrayText;
                                     panel3.BackColor = kolor;
                                     panel5.BackColor = kolor;
@@ -190,16 +217,16 @@ namespace SRK___Pulpit
                                     panel14.BackColor = kolor;
                                     panel13.BackColor = kolor;
                                     panel12.BackColor = kolor;
-                                    //panel11.BackColor = SystemColors.GrayText;
+                                    panel11.BackColor = SystemColors.Control;
                                     panel10.BackColor = SystemColors.GrayText;
                                     panel9.BackColor = SystemColors.GrayText;
                                 }
                                 else if (rozjazdnabok[1] == 1)
                                 {
                                     panel14.BackColor = kolor;
-                                    panel13.BackColor = SystemColors.GrayText;
+                                    panel13.BackColor = SystemColors.Control;
                                     panel12.BackColor = SystemColors.GrayText;
-                                    //panel11.BackColor = kolor;
+                                    panel11.BackColor = kolor;
                                     panel10.BackColor = kolor;
                                     panel9.BackColor = kolor;
                                 }
