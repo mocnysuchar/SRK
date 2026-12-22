@@ -91,6 +91,7 @@
             comboBox3 = new ComboBox();
             comboBox4 = new ComboBox();
             button12 = new Button();
+            button13 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -535,11 +536,12 @@
             // 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "S1", "S2" });
+            comboBox1.Items.AddRange(new object[] { "S1", "S2", "S4" });
             comboBox1.Location = new Point(888, 187);
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(103, 23);
             comboBox1.TabIndex = 25;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged_1;
             // 
             // comboBox2
             // 
@@ -656,11 +658,22 @@
             button12.UseVisualStyleBackColor = true;
             button12.Click += button12_Click;
             // 
+            // button13
+            // 
+            button13.Location = new Point(779, 331);
+            button13.Name = "button13";
+            button13.Size = new Size(213, 23);
+            button13.TabIndex = 38;
+            button13.Text = "Rozwiązywanie przebiegu";
+            button13.UseVisualStyleBackColor = true;
+            button13.Click += button13_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1002, 607);
+            Controls.Add(button13);
             Controls.Add(button12);
             Controls.Add(comboBox4);
             Controls.Add(comboBox3);
@@ -795,5 +808,6 @@
         private ComboBox comboBox3;
         private ComboBox comboBox4;
         private Button button12;
+        private Button button13;
     }
 }

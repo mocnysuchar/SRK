@@ -128,7 +128,7 @@ const int czujnikiOdcinki[LiczbaCzujnikow][2] = {
 	{ Rozjazd2 , -1 }
 };
 
-int8_t czujnikStronaPoc[LiczbaCzujnikow] = { 0 }; //zmienna przechowująca stronę skąd przyjeżdza pociąg na czujnik, 0 = lewa strona, 1 = prawa strona
+int8_t czujnikStronaPoc[LiczbaCzujnikow] = { -1, -1, -1, -1, -1, -1 }; //zmienna przechowująca stronę skąd przyjeżdza pociąg na czujnik, 0 = lewa strona, 1 = prawa strona
 
 int stanOdcinka[4] = { 0 };                     //zmienna stanu zajętości odcinka, 0 = wolny, 1 = przebieg, 2 = zajęty
 
@@ -151,7 +151,7 @@ bool stanRozjazdu[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
 String komenda = "";
 
 void setup() {
-	Serial.begin(9600);
+	Serial.begin(115200);
 	pinMode(dataPin, OUTPUT);
 	pinMode(latchPin, OUTPUT);
 	pinMode(clockPin, OUTPUT);
@@ -218,35 +218,38 @@ void semafor(int sem, String sygnal) {
 		digWrite(sygnalyPiny[sem][Green], LOW);
 		semSz[sem] = 0;
 		semS4[sem] = 0;
-
 	}
-	else if (sygnal == "S1")
-	{
+	else if (sygnal == "S1") {
 		semafor(sem, "off");
 		digWrite(sygnalyPiny[sem][Red], HIGH);
-		Serial.println("//semafor:" + String(sem) + ":S1");
+		Serial.print("//semafor:");
+		Serial.print(sem);
+		Serial.println(":S1");
 		stanSemafor[sem] = "S1";
 	}
-	else if (sygnal == "S2")
-	{
+	else if (sygnal == "S2") {
 		semafor(sem, "off");
 		digWrite(sygnalyPiny[sem][Green], HIGH);
-		Serial.println("//semafor:" + String(sem) + ":S2");
+		Serial.print("//semafor:");
+		Serial.print(sem);
+		Serial.println(":S2");
 		stanSemafor[sem] = "S2";
 	}
-	else if (sygnal == "Sz")
-	{
+	else if (sygnal == "Sz") {
 		semafor(sem, "off");
 		digWrite(sygnalyPiny[sem][Red], HIGH);
 		semSz[sem] = 1;
-		Serial.println("//semafor:" + String(sem) + ":Sz");
+		Serial.print("//semafor:");
+		Serial.print(sem);
+		Serial.println(":Sz");
 		stanSemafor[sem] = "Sz";
 	}
-	else if (sygnal == "S4")
-	{
+	else if (sygnal == "S4") {
 		semafor(sem, "off");
 		semS4[sem] = 1;
-		Serial.println("//semafor:" + String(sem) + ":S4");
+		Serial.print("//semafor:");
+		Serial.print(sem);
+		Serial.println(":S4");
 		stanSemafor[sem] = "S4";
 	}
 }
@@ -312,11 +315,15 @@ void przebieg(int semPocz, int semKonc) {
 				Serial.println("Rozjazd " + String(nazwRoz[n]) + " nie pozwala ustawić przebiegu");
 				return;
 			}
+			if (przebiegRozjazdy[semPocz][semKonc][n] == 1) prozjazd = 1;
 		}
 		for (int k = 0; k < 4; k++) {
-			if (przebiegOdcinki[semPocz][semKonc][k] != -1) {
-				Serial.println("//odcinek:" + String(przebiegOdcinki[semPocz][semKonc][k]) + ":1");
-				stanOdcinka[przebiegOdcinki[semPocz][semKonc][k]] = 1;
+			int idOdc = przebiegOdcinki[semPocz][semKonc][k];
+			if (idOdc != -1) {
+				Serial.print("//odcinek:");
+				Serial.print(idOdc);
+				Serial.println(":1");
+				stanOdcinka[idOdc] = 1;
 			}
 			else {
 				break;
@@ -326,7 +333,7 @@ void przebieg(int semPocz, int semKonc) {
 			semafor(semPocz, "S2");
 		}
 		else {
-			semafor(semPocz, "S2");
+			semafor(semPocz, "S4");
 		}
 		Serial.println("Przebieg między semaforem " + String(nazwSem[semPocz]) + " a semaforem " + String(nazwSem[semKonc]) + " został utwiedzony");
 		//if (stanOdcinka[0] == 0 && stanOdcinka[3] == 0) {
@@ -345,6 +352,31 @@ void przebieg(int semPocz, int semKonc) {
 	}
 	else {
 		Serial.println("Nie można utwierdzić przebiegu z powodu braku możliwości przebiegu między tymi semaforami");
+	}
+}
+
+void przebiegC(int semPocz, int semKonc) {
+	if (mozliwyPrzebieg[semPocz][semKonc] == 1) {
+		for (int i = 0; i < 4;i++) {						//sprawdzenie czy można ustalić przebieg
+			if (przebiegOdcinki[semPocz][semKonc][i] == -1) {
+				break;
+			}
+			if (stanOdcinka[przebiegOdcinki[semPocz][semKonc][i]] != 1) {
+				Serial.println("Nie można anulować przebiegu z powodu zajęcia odcinka " + String(nazwOdc[przebiegOdcinki[semPocz][semKonc][i]]));
+				return;
+			}
+		}
+		for (int k = 0; k < 4; k++) {
+			if (przebiegOdcinki[semPocz][semKonc][k] != -1) {
+				Serial.println("//odcinek:" + String(przebiegOdcinki[semPocz][semKonc][k]) + ":0");
+				stanOdcinka[przebiegOdcinki[semPocz][semKonc][k]] = 0;
+			}
+			else {
+				break;
+			}
+		}
+		semafor(semPocz, "S1");
+		Serial.println("Pomyślnie anulowano przebieg");
 	}
 }
 
@@ -380,6 +412,11 @@ void checkdataReceived() {
 					wyslijStan();
 				}
 			}
+			else if (komenda1 == "przebiegC") {
+				int semaforPocz = komenda2.toInt();
+				int semaforKonc = komenda3.toInt();
+				przebiegC(semaforPocz, semaforKonc);
+			}
 		}
 	}
 }
@@ -404,7 +441,7 @@ void digWrite(uint8_t pin, uint8_t value) {
 void checkSensor() {
 	for (int i = 0; i < LiczbaCzujnikow; i++) {
 		aktualnyprzycisk[i] = digitalRead(czujnikiPiny[i]);
-		if (aktualnyprzycisk[i] != ostatniprzycisk[i] && millis() - ostatniczasprzycisk[i] > 300) {
+		if (aktualnyprzycisk[i] != ostatniprzycisk[i] && millis() - ostatniczasprzycisk[i] > 2000) {
 			ostatniczasprzycisk[i] = millis();
 			if (ostatniprzycisk[i] == HIGH) {       //moment aktywacji czujnika
 				Serial.println("?Czujnik " + String(i) + " aktywowany");
@@ -472,6 +509,9 @@ void Sensor(int i, bool akt) {
 	}
 	else if (LewyOdc != -1 && PrawyOdc != -1) {
 		if (akt) {
+			if (!sprawdzZgodnoscRozjazdu(i)) {
+				Serial.println("ALARM: Niezgodne położenie rozjazdu na czujniku " + String(i) + "!");
+			}
 			if (stanOdcinka[LewyOdc] == 2 && stanOdcinka[PrawyOdc] != 2) {
 				czujnikStronaPoc[i] = Prawo;
 				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
@@ -497,6 +537,14 @@ void Sensor(int i, bool akt) {
 			czujnikStronaPoc[i] = -1;
 		}
 	}
+}
+
+bool sprawdzZgodnoscRozjazdu(int i) {
+	if (i == Cz2) return (stanRozjazdu[Zw1] == 0); // Zw1 <-> Tor 1 (prosto)
+	if (i == Cz3) return (stanRozjazdu[Zw1] == 1); // Zw1 <-> Tor 2 (bok)
+	if (i == Cz4) return (stanRozjazdu[Zw2] == 1); // Zw2 <-> Tor 1 (bok)
+	if (i == Cz5) return (stanRozjazdu[Zw2] == 0); // Zw2 <-> Tor 2 (prosto)
+	return true; // pozostałe czujniki (Cz1, Cz6) nie leżą na odgałęzieniu rozjazdu
 }
 
 void odc(int i, int str, int zaj) {  //funkcja zmiany zajęcia odcinka w zależności od strony po której tor przylega do danego czujnika i o stanie zajęcia tego odcinka
