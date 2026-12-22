@@ -8,7 +8,7 @@ namespace SRK___Pulpit
         private readonly SerialPort serialPort = new SerialPort();
 
         int[] rozjazdnabok = new int[2]; // Tablica przechowująca pozycje rozjazdów (0 - zasadnicza, 1 - boczna)
-        int[] odcinekrozjazd = new int[4] {1,0,0,1};
+        int[] odcinekrozjazd = new int[4] { 1, 0, 0, 1 };
         int[] odcinek = new int[4]; // Tablica przechowująca stany odcinków (0 - wolny, 1 - przebieg, 2 - zajęty)
         private Panel[] semRed = Array.Empty<Panel>();
         private Panel[] semGreen = Array.Empty<Panel>();
@@ -66,20 +66,20 @@ namespace SRK___Pulpit
         {
             textBoxLog.Clear();
             textBox1.Clear();
-            panel1.BackColor = SystemColors.GrayText;
-            panel2.BackColor = SystemColors.GrayText;
-            panel3.BackColor = SystemColors.GrayText;
-            panel10.BackColor = SystemColors.GrayText;
-            panel5.BackColor = SystemColors.GrayText;
-            panel6.BackColor = SystemColors.GrayText;
-            panel7.BackColor = SystemColors.GrayText;
-            panel4.BackColor = SystemColors.GrayText;
-            panel8.BackColor = SystemColors.GrayText; 
-            panel9.BackColor = SystemColors.GrayText;
-            panel11.BackColor = SystemColors.GrayText;
-            panel12.BackColor = SystemColors.GrayText;
-            panel13.BackColor = SystemColors.GrayText;
-            panel14.BackColor = SystemColors.GrayText;
+            panel1.BackColor = SystemColors.ControlLight;
+            panel2.BackColor = SystemColors.ControlLight;
+            panel3.BackColor = SystemColors.ControlLight;
+            panel10.BackColor = SystemColors.ControlLight;
+            panel5.BackColor = SystemColors.ControlLight;
+            panel6.BackColor = SystemColors.ControlLight;
+            panel7.BackColor = SystemColors.ControlLight;
+            panel4.BackColor = SystemColors.ControlLight;
+            panel8.BackColor = SystemColors.ControlLight;
+            panel9.BackColor = SystemColors.ControlLight;
+            panel11.BackColor = SystemColors.ControlLight;
+            panel12.BackColor = SystemColors.ControlLight;
+            panel13.BackColor = SystemColors.ControlLight;
+            panel14.BackColor = SystemColors.ControlLight;
             semBRed.BackColor = Color.DarkRed;
             semBGreen.BackColor = Color.DarkGreen;
             semCRed.BackColor = Color.DarkRed;
@@ -231,15 +231,16 @@ namespace SRK___Pulpit
                                     panel9.BackColor = kolor;
                                 }
                             }
-                         });
+                        });
                     }
                 }
                 if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
                     return;
-                if (tekst.StartsWith("//") || tekst.StartsWith("<< "))
-                    Invoke(() => textBoxLog.AppendText(tekst + Environment.NewLine));
+                string czas = DateTime.Now.ToString("HH:mm:ss.fff");
+                if (tekst.StartsWith("//") || tekst.StartsWith("<< ") || tekst.StartsWith("?"))
+                    Invoke(() => textBoxLog.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
                 else
-                    Invoke(() => textBox1.AppendText(tekst + Environment.NewLine));
+                    Invoke(() => textBox1.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
             }
             catch
             {
@@ -415,6 +416,75 @@ namespace SRK___Pulpit
         private void openFileDialog1_FileOk(object sender, System.ComponentModel.CancelEventArgs e)
         {
 
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+                return;
+            serialPort.WriteLine("data:0:0");
+        }
+
+        private void comboBox3_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            comboBox4.Items.Clear();
+            if (comboBox3.SelectedItem == null)
+                return;
+            string wybor = comboBox3.SelectedItem.ToString()!;
+
+            if (wybor == "SemA")
+            {
+                comboBox4.Items.AddRange(new object[] { "SemD", "SemE" });
+            }
+            else if (wybor == "SemB")
+            {
+                comboBox4.Items.AddRange(new object[] { "SemA" });
+            }
+            else if (wybor == "SemC")
+            {
+                comboBox4.Items.AddRange(new object[] { "SemA" });
+            }
+            else if (wybor == "SemD")
+            {
+                comboBox4.Items.AddRange(new object[] { "SemF" });
+            }
+            else if (wybor == "SemE")
+            {
+                comboBox4.Items.AddRange(new object[] { "SemF" });
+            }
+            else if (wybor == "SemF")
+            {
+                comboBox4.Items.AddRange(new object[] { "SemB", "SemC" });
+            }
+
+            if (comboBox4.Items.Count > 0)
+                comboBox4.SelectedIndex = 0;
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            int SemaforNaId(string nazwa) => nazwa switch
+            {
+                "SemA" => 0,
+                "SemB" => 1,
+                "SemC" => 2,
+                "SemD" => 3,
+                "SemE" => 4,
+                "SemF" => 5,
+                _ => -1 // gdy nie znajdzie takiej nazwy
+            };
+            if (!serialPort.IsOpen)
+                return;
+            if (comboBox3.SelectedItem == null)
+                return;
+            if (comboBox4.SelectedItem == null)
+                return;
+            int id1 = SemaforNaId(comboBox3.Text);
+            int id2 = SemaforNaId(comboBox4.Text);
+            if (id1 != -1 && id2 != -1)
+            {
+                serialPort.WriteLine($"przebieg:{id1}:{id2}");
+            }
         }
     }
 }

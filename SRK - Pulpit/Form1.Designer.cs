@@ -87,6 +87,10 @@
             label4 = new Label();
             label5 = new Label();
             label6 = new Label();
+            button7 = new Button();
+            comboBox3 = new ComboBox();
+            comboBox4 = new ComboBox();
+            button12 = new Button();
             SuspendLayout();
             // 
             // button1
@@ -122,7 +126,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = SystemColors.GrayText;
+            panel1.BackColor = SystemColors.ControlLight;
             panel1.Location = new Point(276, 174);
             panel1.Name = "panel1";
             panel1.Size = new Size(150, 10);
@@ -140,6 +144,7 @@
             // 
             // textBoxLog
             // 
+            textBoxLog.Font = new Font("Segoe UI", 8.25F);
             textBoxLog.Location = new Point(12, 274);
             textBoxLog.Multiline = true;
             textBoxLog.Name = "textBoxLog";
@@ -250,6 +255,7 @@
             // 
             // textBox1
             // 
+            textBox1.Font = new Font("Segoe UI", 8.25F);
             textBox1.Location = new Point(213, 274);
             textBox1.Multiline = true;
             textBox1.Name = "textBox1";
@@ -260,7 +266,7 @@
             // 
             // panel2
             // 
-            panel2.BackColor = SystemColors.GrayText;
+            panel2.BackColor = SystemColors.ControlLight;
             panel2.Location = new Point(258, 174);
             panel2.Name = "panel2";
             panel2.Size = new Size(15, 10);
@@ -268,7 +274,7 @@
             // 
             // panel3
             // 
-            panel3.BackColor = SystemColors.GrayText;
+            panel3.BackColor = SystemColors.ControlLight;
             panel3.Location = new Point(233, 198);
             panel3.Name = "panel3";
             panel3.Size = new Size(10, 22);
@@ -277,7 +283,7 @@
             // 
             // panel10
             // 
-            panel10.BackColor = SystemColors.GrayText;
+            panel10.BackColor = SystemColors.ControlLight;
             panel10.Location = new Point(459, 174);
             panel10.Name = "panel10";
             panel10.Size = new Size(10, 22);
@@ -285,7 +291,7 @@
             // 
             // panel5
             // 
-            panel5.BackColor = SystemColors.GrayText;
+            panel5.BackColor = SystemColors.ControlLight;
             panel5.Location = new Point(233, 210);
             panel5.Name = "panel5";
             panel5.Size = new Size(40, 10);
@@ -294,7 +300,7 @@
             // 
             // panel6
             // 
-            panel6.BackColor = SystemColors.GrayText;
+            panel6.BackColor = SystemColors.ControlLight;
             panel6.Location = new Point(276, 210);
             panel6.Name = "panel6";
             panel6.Size = new Size(150, 10);
@@ -303,7 +309,7 @@
             // 
             // panel7
             // 
-            panel7.BackColor = SystemColors.GrayText;
+            panel7.BackColor = SystemColors.ControlLight;
             panel7.Location = new Point(144, 174);
             panel7.Name = "panel7";
             panel7.Size = new Size(99, 10);
@@ -311,7 +317,7 @@
             // 
             // panel4
             // 
-            panel4.BackColor = SystemColors.GrayText;
+            panel4.BackColor = SystemColors.ControlLight;
             panel4.Location = new Point(243, 174);
             panel4.Name = "panel4";
             panel4.Size = new Size(13, 10);
@@ -319,7 +325,7 @@
             // 
             // panel8
             // 
-            panel8.BackColor = SystemColors.GrayText;
+            panel8.BackColor = SystemColors.ControlLight;
             panel8.Location = new Point(233, 184);
             panel8.Name = "panel8";
             panel8.Size = new Size(10, 13);
@@ -328,7 +334,7 @@
             // 
             // panel9
             // 
-            panel9.BackColor = SystemColors.GrayText;
+            panel9.BackColor = SystemColors.ControlLight;
             panel9.Location = new Point(429, 174);
             panel9.Name = "panel9";
             panel9.Size = new Size(40, 10);
@@ -336,7 +342,7 @@
             // 
             // panel11
             // 
-            panel11.BackColor = SystemColors.GrayText;
+            panel11.BackColor = SystemColors.ControlLight;
             panel11.Location = new Point(459, 198);
             panel11.Name = "panel11";
             panel11.Size = new Size(10, 13);
@@ -344,7 +350,7 @@
             // 
             // panel12
             // 
-            panel12.BackColor = SystemColors.GrayText;
+            panel12.BackColor = SystemColors.ControlLight;
             panel12.Location = new Point(429, 210);
             panel12.Name = "panel12";
             panel12.Size = new Size(15, 10);
@@ -352,7 +358,7 @@
             // 
             // panel13
             // 
-            panel13.BackColor = SystemColors.GrayText;
+            panel13.BackColor = SystemColors.ControlLight;
             panel13.Location = new Point(446, 210);
             panel13.Name = "panel13";
             panel13.Size = new Size(13, 10);
@@ -360,7 +366,7 @@
             // 
             // panel14
             // 
-            panel14.BackColor = SystemColors.GrayText;
+            panel14.BackColor = SystemColors.ControlLight;
             panel14.Location = new Point(459, 210);
             panel14.Name = "panel14";
             panel14.Size = new Size(99, 10);
@@ -609,11 +615,56 @@
             label6.TabIndex = 33;
             label6.Text = "SemF";
             // 
+            // button7
+            // 
+            button7.Location = new Point(319, 12);
+            button7.Name = "button7";
+            button7.Size = new Size(100, 23);
+            button7.TabIndex = 34;
+            button7.Text = "Pobierz dane";
+            button7.UseVisualStyleBackColor = true;
+            button7.Click += button7_Click;
+            // 
+            // comboBox3
+            // 
+            comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox3.FormattingEnabled = true;
+            comboBox3.Items.AddRange(new object[] { "SemA", "SemB", "SemC", "SemD", "SemE", "SemF" });
+            comboBox3.Location = new Point(779, 273);
+            comboBox3.Name = "comboBox3";
+            comboBox3.Size = new Size(103, 23);
+            comboBox3.TabIndex = 35;
+            comboBox3.SelectedIndexChanged += comboBox3_SelectedIndexChanged;
+            // 
+            // comboBox4
+            // 
+            comboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBox4.FormattingEnabled = true;
+            comboBox4.Items.AddRange(new object[] { "S1", "S2" });
+            comboBox4.Location = new Point(887, 273);
+            comboBox4.Name = "comboBox4";
+            comboBox4.Size = new Size(103, 23);
+            comboBox4.TabIndex = 36;
+            // 
+            // button12
+            // 
+            button12.Location = new Point(779, 302);
+            button12.Name = "button12";
+            button12.Size = new Size(213, 23);
+            button12.TabIndex = 37;
+            button12.Text = "Przebieg";
+            button12.UseVisualStyleBackColor = true;
+            button12.Click += button12_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1002, 607);
+            Controls.Add(button12);
+            Controls.Add(comboBox4);
+            Controls.Add(comboBox3);
+            Controls.Add(button7);
             Controls.Add(label6);
             Controls.Add(label5);
             Controls.Add(label4);
@@ -740,5 +791,9 @@
         private Label label4;
         private Label label5;
         private Label label6;
+        private Button button7;
+        private ComboBox comboBox3;
+        private ComboBox comboBox4;
+        private Button button12;
     }
 }

@@ -1,22 +1,22 @@
 #include <Servo.h>
 
 enum SemaforID {
-    SemA = 0,
-    SemB = 1,
-    SemC = 2,
-    SemD = 3,
-    SemE = 4,
-    SemF = 5,
-    LiczbaSemaforow
+	SemA = 0,
+	SemB = 1,
+	SemC = 2,
+	SemD = 3,
+	SemE = 4,
+	SemF = 5,
+	LiczbaSemaforow
 };
 enum swiatlo {
 	Red = 0,
 	Green = 1
 };
 enum RozjazdID {
-    Zw1 = 0,
-    Zw2 = 1,
-    LiczbaRozjazdow
+	Zw1 = 0,
+	Zw2 = 1,
+	LiczbaRozjazdow
 };
 enum CzujnikID {
 	Cz1 = 0,
@@ -32,13 +32,25 @@ enum odcinekID {
 	Tor1 = 1,
 	Tor2 = 2,
 	Rozjazd2 = 3,
-    LiczbaOdcinkow
+	LiczbaOdcinkow
 };
 const char* nazwOdc[LiczbaOdcinkow] = {
-    "Zw1",
-    "Tor 1",
-    "Tor 2",
-    "Zw2"
+	"Zw1",
+	"Tor 1",
+	"Tor 2",
+	"Zw2"
+};
+const char* nazwSem[LiczbaSemaforow] = {
+	"Semafor A",
+	"Semafor B",
+	"Semafor C",
+	"Semafor D",
+	"Semafor E",
+	"Semafor F"
+};
+const char* nazwRoz[LiczbaRozjazdow] = {
+	"Zw1",
+	"Zw2"
 };
 enum stanOdc {
 	Wolny = 0,
@@ -59,58 +71,69 @@ Servo napedzwrotnicy[LiczbaRozjazdow];
 const int pinySerw[LiczbaRozjazdow] = { A0,A1 }; //piny serw do sterowania rozjazdami
 
 const int katyRozjazdow[LiczbaRozjazdow][2] = {
-    //na wprost, na bok
-       { 90   ,   135 },
-       { 90   ,   135 } };                      //kąty serw do sterowania rozjazdami
+	//na wprost, na bok
+	   { 90   ,   135 },
+	   { 90   ,   135 } };                      //kąty serw do sterowania rozjazdami
 
 const int sygnalyPiny[LiczbaSemaforow][2] = {
 	//pin czerwony, pin zielony
 	   { 101, 102 }, //semafor1
 	   { 104 , 103 }, //semafor2
-       { 106 , 105 }, //semafor3    
+	   { 106 , 105 }, //semafor3    
 	   { 107 , 100 }, //semafor4
-	   { A2, A3 }, //semafor5
-	   { A4, A5 }  //semafor6
+	   { A5, A4 }, //semafor5
+	   { A2, A3 }  //semafor6
 };
 
 //macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
 					   //semafor początkowy, semafor końcowy
 const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
-//SemA, SemB, SemC, SemD, SemE, SemF
-	{ 0 , 1 , 1 , 0 , 0 , 0 }, //SemA
-	{ 0 , 0 , 0 , 0 , 0 , 1 }, //SemB
-	{ 0 , 0 , 0 , 0 , 0 , 1 }, //SemC
-	{ 1 , 0 , 0 , 0 , 0 , 0 }, //SemD
-	{ 1 , 0 , 0 , 0 , 0 , 0 }, //SemE
-	{ 0 , 0 , 0 , 1 , 1 , 0 }  //SemF
-}; 
-
-const int czujnikiOdcinki[LiczbaCzujnikow][2] = {
-    { -1 , Rozjazd1 },
-    { Rozjazd1 , Tor1 },
-    { Rozjazd1 , Tor2 },
-    { Tor1 , Rozjazd2 },
-    { Tor2 , Rozjazd2 },
-    { Rozjazd2 , -1 }
+	//SemA, SemB, SemC, SemD, SemE, SemF
+		{ 0 ,  0 ,  0 ,  1 ,   1 ,   0 }, //SemA
+		{ 1 ,  0 ,  0 ,  0 ,   0 ,   0 }, //SemB
+		{ 1 ,  0 ,  0 ,  0 ,   0 ,   0 }, //SemC
+		{ 0 ,  0 ,  0 ,  0 ,   0 ,   1 }, //SemD
+		{ 0 ,  0 ,  0 ,  0 ,   0 ,   1 }, //SemE
+		{ 0 ,  1 ,  1 ,  0 ,   0 ,   0 }  //SemF
 };
 
-bool czujnikStronaPoc[LiczbaCzujnikow] = { 0 }; //zmienna przechowująca stronę skąd przyjeżdza pociąg na czujnik, 0 = lewa strona, 1 = prawa strona
+// [semPocz (wiersz)][semKonc (kolumna)][odcinek]
+const int8_t przebiegOdcinki[LiczbaSemaforow][LiczbaSemaforow][4] = {
+	//		SemA,		SemB,			SemC,				SemD,				SemE,					SemF
+	{ { -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ Rozjazd1,Tor1,-1,-1 },{ Rozjazd1,Tor2,-1,-1 },{ -1,-1,-1,-1 } },		//SemA
+	{ { Rozjazd1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 } },					//SemB
+	{ { Rozjazd1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 } },					//SemC
+	{ { -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ Rozjazd2,-1,-1,-1 } },					//SemD
+	{ { -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ Rozjazd2,-1,-1,-1 } },					//SemE
+	{ { -1,-1,-1,-1 },{ Rozjazd2,Tor1,-1,-1 },{ Rozjazd2,Tor2,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 } }			//SemF
+};
+
+// [semPocz (wiersz)][semKonc (kolumna)][rozjazd]
+const int8_t przebiegRozjazdy[LiczbaSemaforow][LiczbaSemaforow][LiczbaRozjazdow] = {
+	//	SemA,	SemB,		SemC,		SemD,	SemE,		SemF
+	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ 0,-1 },{ 1,-1 },{ -1,-1 } },		//SemA
+	{ { 0,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 } },		//SemB
+	{ { 1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 } },		//SemC
+	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1, 1 } },		//SemD
+	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1, 0 } },		//SemE
+	{ { -1,-1 },{ -1, 1 },{ -1, 0 },{ -1,-1 },{ -1,-1 },{ -1,-1 } }		//SemF
+};
+
+const int czujnikiOdcinki[LiczbaCzujnikow][2] = {
+	{ -1 , Rozjazd1 },
+	{ Rozjazd1 , Tor1 },
+	{ Rozjazd1 , Tor2 },
+	{ Tor1 , Rozjazd2 },
+	{ Tor2 , Rozjazd2 },
+	{ Rozjazd2 , -1 }
+};
+
+int8_t czujnikStronaPoc[LiczbaCzujnikow] = { 0 }; //zmienna przechowująca stronę skąd przyjeżdza pociąg na czujnik, 0 = lewa strona, 1 = prawa strona
 
 int stanOdcinka[4] = { 0 };                     //zmienna stanu zajętości odcinka, 0 = wolny, 1 = przebieg, 2 = zajęty
-/*
-int Red1 = 11;                //semafor1 czerwona komora
-int Orange1 = 12;             //semafor1 pomaranczowa komora
-int Green1 = 10;              //semafor1 zielona komora
-int White1 = 13;              //semafor1 biała komora
-int rozjazd1 = 3;             //pin serva rozjazdu1
-int rozjazd2 = 2;  
-int utwierdzenieprzebieg1 = 9;  przycisk od ustawiania przebiegu1
-int zmianarozjazd1 = 8;         przycisk od zmiany stanu rozjazdu1
-int czujnik1 = 7;               pin czujnika przy semaforze, wjazd na rozjazd
-int czujnik2 = 6;               pin czujnika przy wyjeździe z strefy rozjazdu
-int zwalnianieprzebiegu = 5     przycisk od zwalniania przebiegu
-int utwardzenieprzebiegSz=4     przycisk od ustawiania przebiegu Sz
-*/
+
+String stanSemafor[LiczbaSemaforow] = { "" };
+
 const int czujnikiPiny[LiczbaCzujnikow] = { 7 ,8 ,9 ,10 ,11 ,12 }; //piny konkretych czujnikow/przyciskow
 bool aktualnyprzycisk[LiczbaCzujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //aktualny stan danego czujnika/przycisku
 bool ostatniprzycisk[LiczbaCzujnikow] = { HIGH,HIGH,HIGH,HIGH,HIGH,HIGH }; //poprzedni stan danego czujnika/przycisku
@@ -124,304 +147,371 @@ bool semS4[LiczbaSemaforow] = { 0 };                //zmienne wyświetlania sygn
 unsigned long semS4Czas[LiczbaSemaforow] = { 0 };   //zmienne wyświetlania sygnału S4, odczytywanie czasu migania
 bool semS4mig[LiczbaSemaforow] = { 0 };             //zmienne wyświetlania migania sygnału S4
 
-bool rozjazdnabok[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
-bool przebiegutwierdzony[1] = { 0 };                //zmienna stanu przebiegu, utwierdzony/brak przebiegu
+bool stanRozjazdu[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
 String komenda = "";
 
 void setup() {
-    Serial.begin(9600);
-    pinMode(dataPin, OUTPUT);
-    pinMode(latchPin, OUTPUT);
-    pinMode(clockPin, OUTPUT);
+	Serial.begin(9600);
+	pinMode(dataPin, OUTPUT);
+	pinMode(latchPin, OUTPUT);
+	pinMode(clockPin, OUTPUT);
 	for (int k = 0; k < LiczbaSemaforow; k++) {
-        if (sygnalyPiny[k][Red] < 100) {
-            pinMode(sygnalyPiny[k][Red], OUTPUT);
-        }
-        if (sygnalyPiny[k][Green] < 100) {
-            pinMode(sygnalyPiny[k][Green], OUTPUT);
-        }
+		if (sygnalyPiny[k][Red] < 100) {
+			pinMode(sygnalyPiny[k][Red], OUTPUT);
+		}
+		if (sygnalyPiny[k][Green] < 100) {
+			pinMode(sygnalyPiny[k][Green], OUTPUT);
+		}
 		semafor(k, "S1");
 	}
 
-    for (int i = 0; i < LiczbaCzujnikow; i++) {
-        pinMode(czujnikiPiny[i], INPUT_PULLUP);
-    }
+	for (int i = 0; i < LiczbaCzujnikow; i++) {
+		pinMode(czujnikiPiny[i], INPUT_PULLUP);
+	}
 
-    for (int n = 0; n < LiczbaRozjazdow; n++) {
+	for (int n = 0; n < LiczbaRozjazdow; n++) {
 		napedzwrotnicy[n].attach(pinySerw[n]);
-        //napedzwrotnicy[n].write(katyRozjazdow[n][0]); //ustawienie rozjazdów w pozycji zasadniczej]
-		rozjazdnabok[n] = 1;
+		//napedzwrotnicy[n].write(katyRozjazdow[n][0]); //ustawienie rozjazdów w pozycji zasadniczej]
+		stanRozjazdu[n] = 1;
 		rozjazd(n, 0); //ustawienie rozjazdów w pozycji zasadniczej)
 
-    }
+	}
 }
 
 void loop() {
-    checkdataReceived();
-    checkSensor();
+	checkdataReceived();
+	checkSensor();
 
-    for (int p = 0; p < LiczbaSemaforow; p++) {
-        if (semSz[p]) {
-            if (millis() - semSzCzas[p] >= 500) {
-                semSzCzas[p] = millis();
-                if (semSzmig[p]) {
-                    digWrite(sygnalyPiny[p][Red], HIGH);
-                    semSzmig[p] = 0;
-                }
-                else {
-                    digWrite(sygnalyPiny[p][Red], LOW);
-                    semSzmig[p] = 1;
-                }
-            }
-        }
-        if (semS4[p]) {
-            if (millis() - semS4Czas[p] >= 500) {
-                semS4Czas[p] = millis();
-                if (semS4mig[p]) {
-                    digWrite(sygnalyPiny[p][Green], HIGH);
-                    semS4mig[p] = 0;
-                }
-                else {
-                    digWrite(sygnalyPiny[p][Green], LOW);
-                    semS4mig[p] = 1;
-                }
-            }
-        }
-    }
+	for (int p = 0; p < LiczbaSemaforow; p++) {
+		if (semSz[p]) {
+			if (millis() - semSzCzas[p] >= 500) {
+				semSzCzas[p] = millis();
+				if (semSzmig[p]) {
+					digWrite(sygnalyPiny[p][Red], HIGH);
+					semSzmig[p] = 0;
+				}
+				else {
+					digWrite(sygnalyPiny[p][Red], LOW);
+					semSzmig[p] = 1;
+				}
+			}
+		}
+		if (semS4[p]) {
+			if (millis() - semS4Czas[p] >= 500) {
+				semS4Czas[p] = millis();
+				if (semS4mig[p]) {
+					digWrite(sygnalyPiny[p][Green], HIGH);
+					semS4mig[p] = 0;
+				}
+				else {
+					digWrite(sygnalyPiny[p][Green], LOW);
+					semS4mig[p] = 1;
+				}
+			}
+		}
+	}
 }
 
 void semafor(int sem, String sygnal) {
-    if (sygnal == "off") {
-        digWrite(sygnalyPiny[sem][Red], LOW);
+	if (sygnal == "off") {
+		digWrite(sygnalyPiny[sem][Red], LOW);
 		digWrite(sygnalyPiny[sem][Green], LOW);
-        semSz[sem] = 0;
-        semS4[sem] = 0;
+		semSz[sem] = 0;
+		semS4[sem] = 0;
 
-    }
-    else if (sygnal == "S1") 
-    { 
-        semafor(sem, "off"); 
-        digWrite(sygnalyPiny[sem][Red], HIGH);
+	}
+	else if (sygnal == "S1")
+	{
+		semafor(sem, "off");
+		digWrite(sygnalyPiny[sem][Red], HIGH);
 		Serial.println("//semafor:" + String(sem) + ":S1");
-    }
-    else if (sygnal == "S2") 
-    { 
-        semafor(sem, "off"); 
-        digWrite(sygnalyPiny[sem][Green], HIGH); 
+		stanSemafor[sem] = "S1";
+	}
+	else if (sygnal == "S2")
+	{
+		semafor(sem, "off");
+		digWrite(sygnalyPiny[sem][Green], HIGH);
 		Serial.println("//semafor:" + String(sem) + ":S2");
-    }
-    else if (sygnal == "Sz") 
-    { 
-        semafor(sem, "off"); 
-        digWrite(sygnalyPiny[sem][Red], HIGH); 
-        semSz[sem] = 1;
+		stanSemafor[sem] = "S2";
+	}
+	else if (sygnal == "Sz")
+	{
+		semafor(sem, "off");
+		digWrite(sygnalyPiny[sem][Red], HIGH);
+		semSz[sem] = 1;
 		Serial.println("//semafor:" + String(sem) + ":Sz");
-    }
-    else if (sygnal == "S4") 
-    { 
-        semafor(sem, "off"); 
-        semS4[sem] = 1; 
+		stanSemafor[sem] = "Sz";
+	}
+	else if (sygnal == "S4")
+	{
+		semafor(sem, "off");
+		semS4[sem] = 1;
 		Serial.println("//semafor:" + String(sem) + ":S4");
-    }
+		stanSemafor[sem] = "S4";
+	}
 }
 
 void rozjazd(int roz, bool pos) {
-    /*
-    if (pos == 0) {
-        napedzwrotnicy.write(90);
-        rozjazdnabok[roz] = 0;
-        Serial.println("Rozjazd 1 w pozycji zasadniczej");
-    }
-    if (pos == 1) {
-        napedzwrotnicy.write(135);
-        rozjazdnabok[roz] = 1;
-        Serial.println("Rozjazd 1 w pozycji bocznej");
-    }
-    */
-    if (roz == 0) {
-        if (stanOdcinka[0] == 0) {
-            if (!rozjazdnabok[roz]) {
-                napedzwrotnicy[roz].write(135);
-                rozjazdnabok[roz] = 1;
-                Serial.println("Rozjazd 1 w pozycji bocznej");
-                Serial.println("//rozjazd:0:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
-            }
-            else {
-                napedzwrotnicy[roz].write(90);
-                rozjazdnabok[roz] = 0;
-                Serial.println("Rozjazd 1 w pozycji zasadniczej");
-                Serial.println("//rozjazd:0:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
-            }
-        }
-        else {
-            Serial.println("Nie można zmienić rozjazdu z powodu przebiegu lub zajęcia odcinka");
-        }
-    }
-    if (roz == 1) {
-        if (stanOdcinka[3] == 0) {
-            if (!rozjazdnabok[roz]) {
-                napedzwrotnicy[roz].write(135);
-                rozjazdnabok[roz] = 1;
-                Serial.println("Rozjazd 2 w pozycji bocznej");
-                Serial.println("//rozjazd:1:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
-            }
-            else {
-                napedzwrotnicy[roz].write(90);
-                rozjazdnabok[roz] = 0;
-                Serial.println("Rozjazd 2 w pozycji zasadniczej");
-                Serial.println("//rozjazd:1:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
-            }
-        }
-        else {
-            Serial.println("Nie można zmienić rozjazdu z powodu przebiegu lub zajęcia odcinka");
-        }
-    }
+	if (roz == 0) {
+		if (stanOdcinka[0] == 0) {
+			if (!stanRozjazdu[roz]) {
+				napedzwrotnicy[roz].write(135);
+				stanRozjazdu[roz] = 1;
+				Serial.println("Rozjazd 1 w pozycji bocznej");
+				Serial.println("//rozjazd:0:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+			}
+			else {
+				napedzwrotnicy[roz].write(90);
+				stanRozjazdu[roz] = 0;
+				Serial.println("Rozjazd 1 w pozycji zasadniczej");
+				Serial.println("//rozjazd:0:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+			}
+		}
+		else {
+			Serial.println("Nie można zmienić rozjazdu z powodu przebiegu lub zajęcia odcinka");
+		}
+	}
+	if (roz == 1) {
+		if (stanOdcinka[3] == 0) {
+			if (!stanRozjazdu[roz]) {
+				napedzwrotnicy[roz].write(135);
+				stanRozjazdu[roz] = 1;
+				Serial.println("Rozjazd 2 w pozycji bocznej");
+				Serial.println("//rozjazd:1:1");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+			}
+			else {
+				napedzwrotnicy[roz].write(90);
+				stanRozjazdu[roz] = 0;
+				Serial.println("Rozjazd 2 w pozycji zasadniczej");
+				Serial.println("//rozjazd:1:0");        //wysyłanie informacji o stanie rozjazdu do PulpituPC
+			}
+		}
+		else {
+			Serial.println("Nie można zmienić rozjazdu z powodu przebiegu lub zajęcia odcinka");
+		}
+	}
 }
 
-void przebieg(int SemaforPocz, String typ) {
-
-    }
-
-void czujnik() {
-
+void przebieg(int semPocz, int semKonc) {
+	bool prozjazd = 0;
+	if (mozliwyPrzebieg[semPocz][semKonc]==1) {
+		for (int i = 0; i < 4;i++) {						//sprawdzenie czy można ustalić przebieg
+			if (przebiegOdcinki[semPocz][semKonc][i] == -1) {
+				break;
+			}
+			if (stanOdcinka[przebiegOdcinki[semPocz][semKonc][i]] != 0) {
+				Serial.println("Nie można utwierdzić przebiegu z powodu zajęcia odcinków");
+				return;
+			}
+		}
+		for (int n = 0; n < 2;n++) {
+			if (przebiegRozjazdy[semPocz][semKonc][n] == -1) {
+				continue;
+			}
+			if (przebiegRozjazdy[semPocz][semKonc][n] != stanRozjazdu[n]) {
+				Serial.println("Rozjazd " + String(nazwRoz[n]) + " nie pozwala ustawić przebiegu");
+				return;
+			}
+		}
+		for (int k = 0; k < 4; k++) {
+			if (przebiegOdcinki[semPocz][semKonc][k] != -1) {
+				Serial.println("//odcinek:" + String(przebiegOdcinki[semPocz][semKonc][k]) + ":1");
+				stanOdcinka[przebiegOdcinki[semPocz][semKonc][k]] = 1;
+			}
+			else {
+				break;
+			}
+		}
+		if (prozjazd == 0) {
+			semafor(semPocz, "S2");
+		}
+		else {
+			semafor(semPocz, "S2");
+		}
+		Serial.println("Przebieg między semaforem " + String(nazwSem[semPocz]) + " a semaforem " + String(nazwSem[semKonc]) + " został utwiedzony");
+		//if (stanOdcinka[0] == 0 && stanOdcinka[3] == 0) {
+		//	if (stanRozjazdu[0] == 0 && stanRozjazdu[1] == 0) {
+		//		semafor(semPocz, "S4");
+		//		semafor(semKonc, "S4");
+		//		Serial.println("Przebieg między semaforem " + String(nazwSem[semPocz]) + " a semaforem " + String(nazwSem[semKonc]) + " został utwiedzony");
+		//	}
+		//	else {
+		//		Serial.println("Nie można utwierdzić przebiegu z powodu ustawienia rozjazdów");
+		//	}
+		//}
+		//else {
+		//	Serial.println("Nie można utwierdzić przebiegu z powodu zajęcia odcinków");
+		//}
+	}
+	else {
+		Serial.println("Nie można utwierdzić przebiegu z powodu braku możliwości przebiegu między tymi semaforami");
+	}
 }
 
 void checkdataReceived() {
-    if (Serial.available() > 0) {
-        String komenda = Serial.readStringUntil('\n');
-        komenda.trim();
-        Serial.println("<< " + komenda + " + PC");
-        int dwukropekIndex = komenda.indexOf(':');
-        int dwukropekIndex2 = komenda.indexOf(':', dwukropekIndex + 1);
-        if (dwukropekIndex != -1 && dwukropekIndex2 != -1) {
-            String komenda1 = komenda.substring(0, dwukropekIndex);
-            String komenda2 = komenda.substring(dwukropekIndex + 1, dwukropekIndex2);
-            String komenda3 = komenda.substring(dwukropekIndex2 + 1);
-            if (komenda1 == "semafor") {
-                int sem = komenda2.toInt();
-                String sygnal = komenda3;
-                semafor(sem, sygnal);
-            }
-            else if (komenda1 == "rozjazd") {
-                int rozjazdID = komenda2.toInt();
-                bool pos = komenda3.toInt();
-                rozjazd(rozjazdID, pos);
-            }
-            else if (komenda1 == "przebieg") {
-                int przebiegID = komenda2.toInt();
-                String typ = komenda3;
-                przebieg(przebiegID, typ);
-            }
-        }
-    }
+	if (Serial.available() > 0) {
+		String komenda = Serial.readStringUntil('\n');
+		komenda.trim();
+		Serial.println("<< " + komenda + " + PC");
+		int dwukropekIndex = komenda.indexOf(':');
+		int dwukropekIndex2 = komenda.indexOf(':', dwukropekIndex + 1);
+		if (dwukropekIndex != -1 && dwukropekIndex2 != -1) {
+			String komenda1 = komenda.substring(0, dwukropekIndex);
+			String komenda2 = komenda.substring(dwukropekIndex + 1, dwukropekIndex2);
+			String komenda3 = komenda.substring(dwukropekIndex2 + 1);
+			if (komenda1 == "semafor") {
+				int sem = komenda2.toInt();
+				String sygnal = komenda3;
+				semafor(sem, sygnal);
+			}
+			else if (komenda1 == "rozjazd") {
+				int rozjazdID = komenda2.toInt();
+				bool pos = komenda3.toInt();
+				rozjazd(rozjazdID, pos);
+			}
+			else if (komenda1 == "przebieg") {
+				int semaforPocz = komenda2.toInt();
+				int semaforKonc = komenda3.toInt();
+				przebieg(semaforPocz, semaforKonc);
+			}
+			else if (komenda1 == "data") {
+				int dane = komenda2.toInt();
+				if (dane == 0) {
+					wyslijStan();
+				}
+			}
+		}
+	}
 }
 
 void digWrite(uint8_t pin, uint8_t value) {
 
-    if (pin < 100) 
-    {
-        digitalWrite(pin, value);
-    }
+	if (pin < 100)
+	{
+		digitalWrite(pin, value);
+	}
 	else if (pin >= 100 && pin < 108)
 	{
-        int bit = pin - 100;
-        bitWrite(stanRejestru, bit, value);
+		int bit = pin - 100;
+		bitWrite(stanRejestru, bit, value);
 
-        digitalWrite(latchPin, LOW);
-        shiftOut(dataPin, clockPin, MSBFIRST, stanRejestru);
-        digitalWrite(latchPin, HIGH);
+		digitalWrite(latchPin, LOW);
+		shiftOut(dataPin, clockPin, MSBFIRST, stanRejestru);
+		digitalWrite(latchPin, HIGH);
 	}
 }
+
 void checkSensor() {
-    for (int i = 0; i < LiczbaCzujnikow; i++) {
-        aktualnyprzycisk[i] = digitalRead(czujnikiPiny[i]);
-        if (aktualnyprzycisk[i] != ostatniprzycisk[i] && millis() - ostatniczasprzycisk[i] > 300) {
-            ostatniczasprzycisk[i] = millis();
-            if (ostatniprzycisk[i] == HIGH) {       //moment aktywacji czujnika
-				Serial.println("Czujnik " + String(i) + " aktywowany");
-                Sensor(i, true);
-            }
-            else {                                   //moment dezaktywacji czujnika
-                Serial.println("Czujnik " + String(i) + " dezaktywowany");
-                Sensor(i, false);
-            }
-            ostatniprzycisk[i] = aktualnyprzycisk[i];
-        }
-    }
-}
-void Sensor(int i, bool akt) {
-    int LewyOdc = czujnikiOdcinki[i][Lewo];
-	int PrawyOdc = czujnikiOdcinki[i][Prawo];
-    if (LewyOdc == -1) {
-        if (akt) {
-            if (stanOdcinka[PrawyOdc] == 0 || stanOdcinka[PrawyOdc] == 1) {
-                czujnikStronaPoc[i] = Prawo;
-                Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
-                odc(i, Prawo, 2);
-            }
-            else {
-                czujnikStronaPoc[i] = Lewo;
-                Serial.println("Pociąg wyjeżdza na szlak");
-            }
+	for (int i = 0; i < LiczbaCzujnikow; i++) {
+		aktualnyprzycisk[i] = digitalRead(czujnikiPiny[i]);
+		if (aktualnyprzycisk[i] != ostatniprzycisk[i] && millis() - ostatniczasprzycisk[i] > 300) {
+			ostatniczasprzycisk[i] = millis();
+			if (ostatniprzycisk[i] == HIGH) {       //moment aktywacji czujnika
+				Serial.println("?Czujnik " + String(i) + " aktywowany");
+				Sensor(i, true);
+			}
+			else {                                   //moment dezaktywacji czujnika
+				Serial.println("?Czujnik " + String(i) + " dezaktywowany");
+				Sensor(i, false);
+			}
+			ostatniprzycisk[i] = aktualnyprzycisk[i];
 		}
-        else if (!akt) {
-            if (czujnikStronaPoc[i] == Prawo) {
-                Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[PrawyOdc]));
-            }
-            else if (czujnikStronaPoc[i] == Lewo) {
-                Serial.println("Pociąg wyjechał na szlak");
-                odc(i, Prawo, 0);
-            }
-        }
-    }
-    else if (PrawyOdc == -1) {
-        if (akt) {
-            if (stanOdcinka[LewyOdc] == 0 || stanOdcinka[LewyOdc] == 1) {
-                czujnikStronaPoc[i] = Lewo;
-                Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[LewyOdc]));
-                odc(i, Lewo, 2);
-            }
-            else {
-                czujnikStronaPoc[i] = Prawo;
-                Serial.println("Pociąg wyjeżdza na szlak");
-            }
-        }
-        else if (!akt) {
-            if (czujnikStronaPoc[i] == Lewo) {
-                Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[LewyOdc]));
-            }
-            else if (czujnikStronaPoc[i] == Prawo) {
-                Serial.println("Pociąg wyjechał na szlak");
-                odc(i, Lewo, 0);
-            }
-        }
-    }
-    else if (LewyOdc != -1 && PrawyOdc != -1) {
-        if (akt) {
-            if (stanOdcinka[LewyOdc] == 2 && stanOdcinka[PrawyOdc] != 2) {
-                czujnikStronaPoc[i] = Prawo;
-                Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
-                odc(i, Prawo, 2);
-            }
-            else if (stanOdcinka[LewyOdc] != 2 && stanOdcinka[PrawyOdc] == 2) {
-                czujnikStronaPoc[i] = Lewo;
-                Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[LewyOdc]));
-                odc(i, Lewo, 2);
-            }
-        }
-        else if (!akt) {
-            if (czujnikStronaPoc[i] == Prawo) {
-                Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[PrawyOdc]));
-                odc(i, Lewo, 0);
-            }
-            else if (czujnikStronaPoc[i] == Lewo) {
-                Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[LewyOdc]));
-                odc(i, Prawo, 0);
-            }
-        }
-    }
+	}
 }
-void odc(int i, int str, int zaj){  //funkcja zmiany zajęcia odcinka w zależności od strony po której tor przylega do danego czujnika i o stanie zajęcia tego odcinka
-    Serial.println("//odcinek:" + String(czujnikiOdcinki[i][str]) + ":" + String(zaj));
-    stanOdcinka[czujnikiOdcinki[i][str]] = zaj;
+
+void Sensor(int i, bool akt) {
+	int LewyOdc = czujnikiOdcinki[i][Lewo];
+	int PrawyOdc = czujnikiOdcinki[i][Prawo];
+	if (LewyOdc == -1) {
+		if (akt) {
+			if (stanOdcinka[PrawyOdc] == 0 || stanOdcinka[PrawyOdc] == 1) {
+				czujnikStronaPoc[i] = Prawo;
+				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
+				odc(i, Prawo, 2);
+				semafor(i, "S1");
+			}
+			else {
+				czujnikStronaPoc[i] = Lewo;
+				Serial.println("Pociąg wyjeżdza na szlak");
+			}
+		}
+		else if (!akt) {
+			if (czujnikStronaPoc[i] == Prawo) {
+				Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[PrawyOdc]));
+			}
+			else if (czujnikStronaPoc[i] == Lewo) {
+				Serial.println("Pociąg wyjechał na szlak");
+				odc(i, Prawo, 0);
+			}
+			czujnikStronaPoc[i] = -1;
+		}
+	}
+	else if (PrawyOdc == -1) {
+		if (akt) {
+			if (stanOdcinka[LewyOdc] == 0 || stanOdcinka[LewyOdc] == 1) {
+				czujnikStronaPoc[i] = Lewo;
+				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[LewyOdc]));
+				odc(i, Lewo, 2);
+				semafor(i, "S1");
+			}
+			else {
+				czujnikStronaPoc[i] = Prawo;
+				Serial.println("Pociąg wyjeżdza na szlak");
+			}
+		}
+		else if (!akt) {
+			if (czujnikStronaPoc[i] == Lewo) {
+				Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[LewyOdc]));
+			}
+			else if (czujnikStronaPoc[i] == Prawo) {
+				Serial.println("Pociąg wyjechał na szlak");
+				odc(i, Lewo, 0);
+			}
+			czujnikStronaPoc[i] = -1;
+		}
+	}
+	else if (LewyOdc != -1 && PrawyOdc != -1) {
+		if (akt) {
+			if (stanOdcinka[LewyOdc] == 2 && stanOdcinka[PrawyOdc] != 2) {
+				czujnikStronaPoc[i] = Prawo;
+				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
+				odc(i, Prawo, 2);
+				semafor(i, "S1");
+			}
+			else if (stanOdcinka[LewyOdc] != 2 && stanOdcinka[PrawyOdc] == 2) {
+				czujnikStronaPoc[i] = Lewo;
+				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[LewyOdc]));
+				odc(i, Lewo, 2);
+				semafor(i, "S1");
+			}
+		}
+		else if (!akt) {
+			if (czujnikStronaPoc[i] == Prawo) {
+				Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[PrawyOdc]));
+				odc(i, Lewo, 0);
+			}
+			else if (czujnikStronaPoc[i] == Lewo) {
+				Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[LewyOdc]));
+				odc(i, Prawo, 0);
+			}
+			czujnikStronaPoc[i] = -1;
+		}
+	}
+}
+
+void odc(int i, int str, int zaj) {  //funkcja zmiany zajęcia odcinka w zależności od strony po której tor przylega do danego czujnika i o stanie zajęcia tego odcinka
+	Serial.println("//odcinek:" + String(czujnikiOdcinki[i][str]) + ":" + String(zaj));
+	stanOdcinka[czujnikiOdcinki[i][str]] = zaj;
+}
+
+void wyslijStan() {
+	for (int k = 0; k < LiczbaRozjazdow; k++) {
+		Serial.println("//rozjazd:" + String(k) + ":" + String(stanRozjazdu[k]));
+	}
+	for (int i = 0; i < LiczbaSemaforow; i++) {
+		Serial.println("//semafor:" + String(i) + ":" + String(stanSemafor[i]));
+	}
+	for (int n = 0; n < LiczbaOdcinkow; n++) {
+		Serial.println("//odcinek:" + String(n) + ":" + String(stanOdcinka[n]));
+	}
 }
