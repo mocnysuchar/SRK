@@ -36,14 +36,7 @@
             textBoxLog = new TextBox();
             textBoxCommand = new TextBox();
             buttonSend = new Button();
-            button4 = new Button();
-            button5 = new Button();
-            button6 = new Button();
             rozjazd1 = new Button();
-            button8 = new Button();
-            button9 = new Button();
-            button10 = new Button();
-            button11 = new Button();
             textBox1 = new TextBox();
             panel2 = new Panel();
             panel3 = new Panel();
@@ -138,7 +131,7 @@
             // 
             comboBoxPorts.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxPorts.FormattingEnabled = true;
-            comboBoxPorts.Location = new Point(12, 72);
+            comboBoxPorts.Location = new Point(12, 41);
             comboBoxPorts.Name = "comboBoxPorts";
             comboBoxPorts.Size = new Size(100, 23);
             comboBoxPorts.TabIndex = 4;
@@ -151,22 +144,22 @@
             textBoxLog.Name = "textBoxLog";
             textBoxLog.ReadOnly = true;
             textBoxLog.ScrollBars = ScrollBars.Vertical;
-            textBoxLog.Size = new Size(195, 290);
+            textBoxLog.Size = new Size(195, 218);
             textBoxLog.TabIndex = 5;
             textBoxLog.TextChanged += textBoxLog_TextChanged;
             // 
             // textBoxCommand
             // 
-            textBoxCommand.Location = new Point(12, 570);
+            textBoxCommand.Location = new Point(12, 498);
             textBoxCommand.Name = "textBoxCommand";
-            textBoxCommand.Size = new Size(680, 23);
+            textBoxCommand.Size = new Size(700, 23);
             textBoxCommand.TabIndex = 6;
             textBoxCommand.TextChanged += textBoxCommand_TextChanged;
             textBoxCommand.KeyDown += textBoxCommand_KeyDown;
             // 
             // buttonSend
             // 
-            buttonSend.Location = new Point(698, 570);
+            buttonSend.Location = new Point(716, 498);
             buttonSend.Name = "buttonSend";
             buttonSend.Size = new Size(74, 25);
             buttonSend.TabIndex = 7;
@@ -174,85 +167,15 @@
             buttonSend.UseVisualStyleBackColor = true;
             buttonSend.Click += buttonSend_Click;
             // 
-            // button4
-            // 
-            button4.Location = new Point(906, 12);
-            button4.Name = "button4";
-            button4.Size = new Size(85, 23);
-            button4.TabIndex = 8;
-            button4.Text = "Tor 1 Zajęty";
-            button4.UseVisualStyleBackColor = true;
-            button4.Click += button4_Click;
-            // 
-            // button5
-            // 
-            button5.Location = new Point(906, 41);
-            button5.Name = "button5";
-            button5.Size = new Size(85, 23);
-            button5.TabIndex = 9;
-            button5.Text = "Tor 1 Wolny";
-            button5.UseVisualStyleBackColor = true;
-            button5.Click += button5_Click;
-            // 
-            // button6
-            // 
-            button6.Location = new Point(825, 12);
-            button6.Name = "button6";
-            button6.Size = new Size(75, 23);
-            button6.TabIndex = 10;
-            button6.Text = "Przebieg";
-            button6.UseVisualStyleBackColor = true;
-            button6.Click += button6_Click;
-            // 
             // rozjazd1
             // 
-            rozjazd1.Location = new Point(744, 41);
+            rozjazd1.Location = new Point(592, 12);
             rozjazd1.Name = "rozjazd1";
-            rozjazd1.Size = new Size(75, 23);
+            rozjazd1.Size = new Size(97, 23);
             rozjazd1.TabIndex = 11;
             rozjazd1.Text = "Rozjazd 1";
             rozjazd1.UseVisualStyleBackColor = true;
             rozjazd1.Click += rozjazd1_Click;
-            // 
-            // button8
-            // 
-            button8.Location = new Point(825, 72);
-            button8.Name = "button8";
-            button8.Size = new Size(75, 23);
-            button8.TabIndex = 12;
-            button8.Text = "Czujnik1";
-            button8.UseVisualStyleBackColor = true;
-            button8.Click += button8_Click;
-            // 
-            // button9
-            // 
-            button9.Location = new Point(825, 101);
-            button9.Name = "button9";
-            button9.Size = new Size(75, 23);
-            button9.TabIndex = 13;
-            button9.Text = "Czujnik2";
-            button9.UseVisualStyleBackColor = true;
-            button9.Click += button9_Click;
-            // 
-            // button10
-            // 
-            button10.Location = new Point(825, 130);
-            button10.Name = "button10";
-            button10.Size = new Size(75, 23);
-            button10.TabIndex = 14;
-            button10.Text = "ZwolnijP";
-            button10.UseVisualStyleBackColor = true;
-            button10.Click += button10_Click;
-            // 
-            // button11
-            // 
-            button11.Location = new Point(825, 159);
-            button11.Name = "button11";
-            button11.Size = new Size(75, 23);
-            button11.TabIndex = 15;
-            button11.Text = "Sz";
-            button11.UseVisualStyleBackColor = true;
-            button11.Click += button11_Click;
             // 
             // textBox1
             // 
@@ -262,7 +185,7 @@
             textBox1.Name = "textBox1";
             textBox1.ReadOnly = true;
             textBox1.ScrollBars = ScrollBars.Vertical;
-            textBox1.Size = new Size(559, 290);
+            textBox1.Size = new Size(579, 218);
             textBox1.TabIndex = 16;
             // 
             // panel2
@@ -375,9 +298,9 @@
             // 
             // rozjazd2
             // 
-            rozjazd2.Location = new Point(825, 41);
+            rozjazd2.Location = new Point(695, 12);
             rozjazd2.Name = "rozjazd2";
-            rozjazd2.Size = new Size(75, 23);
+            rozjazd2.Size = new Size(97, 23);
             rozjazd2.TabIndex = 17;
             rozjazd2.Text = "Rozjazd 2";
             rozjazd2.UseVisualStyleBackColor = true;
@@ -536,10 +459,10 @@
             // 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "S1", "S2", "S4" });
-            comboBox1.Location = new Point(888, 187);
+            comboBox1.Items.AddRange(new object[] { "S1", "S2", "S4", "Sz" });
+            comboBox1.Location = new Point(695, 107);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(103, 23);
+            comboBox1.Size = new Size(97, 23);
             comboBox1.TabIndex = 25;
             comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged_1;
             // 
@@ -548,16 +471,16 @@
             comboBox2.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox2.FormattingEnabled = true;
             comboBox2.Items.AddRange(new object[] { "SemA", "SemB", "SemC", "SemD", "SemE", "SemF" });
-            comboBox2.Location = new Point(779, 187);
+            comboBox2.Location = new Point(592, 107);
             comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(103, 23);
+            comboBox2.Size = new Size(97, 23);
             comboBox2.TabIndex = 26;
             // 
             // Sygnal1
             // 
-            Sygnal1.Location = new Point(779, 216);
+            Sygnal1.Location = new Point(592, 136);
             Sygnal1.Name = "Sygnal1";
-            Sygnal1.Size = new Size(213, 23);
+            Sygnal1.Size = new Size(200, 23);
             Sygnal1.TabIndex = 27;
             Sygnal1.Text = "Sygnał";
             Sygnal1.UseVisualStyleBackColor = true;
@@ -632,9 +555,9 @@
             comboBox3.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox3.FormattingEnabled = true;
             comboBox3.Items.AddRange(new object[] { "SemA", "SemB", "SemC", "SemD", "SemE", "SemF" });
-            comboBox3.Location = new Point(779, 273);
+            comboBox3.Location = new Point(592, 177);
             comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(103, 23);
+            comboBox3.Size = new Size(97, 23);
             comboBox3.TabIndex = 35;
             comboBox3.SelectedIndexChanged += comboBox3_SelectedIndexChanged;
             // 
@@ -643,16 +566,16 @@
             comboBox4.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBox4.FormattingEnabled = true;
             comboBox4.Items.AddRange(new object[] { "S1", "S2" });
-            comboBox4.Location = new Point(887, 273);
+            comboBox4.Location = new Point(695, 177);
             comboBox4.Name = "comboBox4";
-            comboBox4.Size = new Size(103, 23);
+            comboBox4.Size = new Size(97, 23);
             comboBox4.TabIndex = 36;
             // 
             // button12
             // 
-            button12.Location = new Point(779, 302);
+            button12.Location = new Point(592, 206);
             button12.Name = "button12";
-            button12.Size = new Size(213, 23);
+            button12.Size = new Size(200, 23);
             button12.TabIndex = 37;
             button12.Text = "Przebieg";
             button12.UseVisualStyleBackColor = true;
@@ -660,9 +583,9 @@
             // 
             // button13
             // 
-            button13.Location = new Point(779, 331);
+            button13.Location = new Point(592, 235);
             button13.Name = "button13";
-            button13.Size = new Size(213, 23);
+            button13.Size = new Size(200, 23);
             button13.TabIndex = 38;
             button13.Text = "Rozwiązywanie przebiegu";
             button13.UseVisualStyleBackColor = true;
@@ -670,9 +593,9 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1002, 607);
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ClientSize = new Size(802, 531);
             Controls.Add(button13);
             Controls.Add(button12);
             Controls.Add(comboBox4);
@@ -721,14 +644,7 @@
             Controls.Add(panel5);
             Controls.Add(panel2);
             Controls.Add(textBox1);
-            Controls.Add(button11);
-            Controls.Add(button10);
-            Controls.Add(button9);
-            Controls.Add(button8);
             Controls.Add(rozjazd1);
-            Controls.Add(button6);
-            Controls.Add(button5);
-            Controls.Add(button4);
             Controls.Add(buttonSend);
             Controls.Add(textBoxCommand);
             Controls.Add(textBoxLog);
@@ -736,6 +652,9 @@
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
+            MaximizeBox = false;
+            MaximumSize = new Size(818, 570);
+            MinimumSize = new Size(818, 570);
             Name = "Form1";
             Text = "SRK Pulpit";
             Load += Form1_Load;
@@ -753,14 +672,7 @@
         private TextBox textBoxLog;
         private TextBox textBoxCommand;
         private Button buttonSend;
-        private Button button4;
-        private Button button5;
-        private Button button6;
         private Button rozjazd1;
-        private Button button8;
-        private Button button9;
-        private Button button10;
-        private Button button11;
         private TextBox textBox1;
         private Panel panel2;
         private Panel panel3;

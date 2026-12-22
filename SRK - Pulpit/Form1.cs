@@ -12,6 +12,7 @@ namespace SRK___Pulpit
         int[] odcinek = new int[4]; // Tablica przechowująca stany odcinków (0 - wolny, 1 - przebieg, 2 - zajęty)
         private readonly StringBuilder serialBuffer = new StringBuilder();
         private readonly bool[] semS4 = new bool[6]; // które semafory mają migać na S4 (zielony)
+        private readonly bool[] semSz = new bool[6]; // które semafory mają migać na Sz (czerwony)
         private bool stanMigania = false;            // wspólny stan mignięcia (on/off)
         private readonly System.Windows.Forms.Timer timerMigania = new System.Windows.Forms.Timer();
         private Panel[] semRed = Array.Empty<Panel>();
@@ -42,6 +43,13 @@ namespace SRK___Pulpit
                 if (semS4[i])
                 {
                     semGreen[i].BackColor = stanMigania ? Color.Lime : Color.DarkGreen;
+                }
+            }
+            for (int i = 0; i < semRed.Length; i++)
+            {
+                if (semSz[i])
+                {
+                    semRed[i].BackColor = stanMigania ? Color.Red : Color.DarkRed;
                 }
             }
         }
@@ -195,12 +203,14 @@ namespace SRK___Pulpit
                                 // Obsługa sygnałów semafora
                                 if (sygnal == "S1")
                                 {
+                                    semSz[semaforId] = false;
                                     semS4[semaforId] = false;
                                     semRed[semaforId].BackColor = Color.Red;
                                     semGreen[semaforId].BackColor = Color.DarkGreen;
                                 }
                                 else if (sygnal == "S2")
                                 {
+                                    semSz[semaforId] = false;
                                     semS4[semaforId] = false;
                                     semRed[semaforId].BackColor = Color.DarkRed;
                                     semGreen[semaforId].BackColor = Color.Lime;
@@ -210,6 +220,12 @@ namespace SRK___Pulpit
                                     semS4[semaforId] = true;
                                     semRed[semaforId].BackColor = Color.DarkRed;
                                     semGreen[semaforId].BackColor = stanMigania ? Color.Lime : Color.DarkGreen;
+                                }
+                                else if (sygnal == "Sz")
+                                {
+                                    semSz[semaforId] = true;
+                                    semGreen[semaforId].BackColor = Color.DarkGreen;
+                                    semRed[semaforId].BackColor = stanMigania ? Color.Red : Color.DarkRed;
                                 }
                             });
                         }
@@ -357,66 +373,6 @@ namespace SRK___Pulpit
 
         }
 
-        private void button4_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-
-            serialPort.WriteLine("t1z");
-        }
-
-        private void button5_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-
-            serialPort.WriteLine("t1w");
-        }
-
-        private void button11_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-
-            serialPort.WriteLine("przebieg_sz");
-        }
-
-        private void button10_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-
-            serialPort.WriteLine("zwolnij_przebieg");
-        }
-
-        private void button6_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-            serialPort.WriteLine("przebieg_train");
-        }
-
-        private void rozjazd1_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-            serialPort.WriteLine("rozjazd:0:0");
-        }
-
-        private void button8_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-            serialPort.WriteLine("czujnik_sem1");
-        }
-
-        private void button9_Click(object sender, EventArgs e)
-        {
-            if (!serialPort.IsOpen)
-                return;
-            serialPort.WriteLine("czujnik_rozjkps");
-        }
-
         private void panel5_Paint(object sender, PaintEventArgs e)
         {
 
@@ -435,11 +391,22 @@ namespace SRK___Pulpit
         {
 
         }
-
+        private void rozjazd1_Click(object sender, EventArgs e)
+        {
+            if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
+                return;
+            }
+            serialPort.WriteLine("rozjazd:0:0");
+        }
         private void rozjazd2_Click(object sender, EventArgs e)
         {
             if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
                 return;
+            }
             serialPort.WriteLine("rozjazd:1:0");
         }
 
@@ -450,7 +417,10 @@ namespace SRK___Pulpit
         private void Sygnal1_Click(object sender, EventArgs e)
         {
             if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
                 return;
+            }
             if (comboBox2.SelectedItem == null)
                 return;
             if (comboBox1.SelectedItem == null)
@@ -469,7 +439,10 @@ namespace SRK___Pulpit
         private void button7_Click(object sender, EventArgs e)
         {
             if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
                 return;
+            }
             serialPort.WriteLine("data:0:0");
         }
 
@@ -522,7 +495,10 @@ namespace SRK___Pulpit
                 _ => -1 // gdy nie znajdzie takiej nazwy
             };
             if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
                 return;
+            }
             if (comboBox3.SelectedItem == null)
                 return;
             if (comboBox4.SelectedItem == null)
@@ -548,7 +524,10 @@ namespace SRK___Pulpit
                 _ => -1 // gdy nie znajdzie takiej nazwy
             };
             if (!serialPort.IsOpen)
+            {
+                MessageBox.Show("Najpierw połącz port szeregowy.");
                 return;
+            }
             if (comboBox3.SelectedItem == null)
                 return;
             if (comboBox4.SelectedItem == null)

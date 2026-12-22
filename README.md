@@ -6,11 +6,11 @@
 - [x] **Czujniki i przyciski:** Działający odczyt w trybie `INPUT_PULLUP` z filtrowaniem drgania styków (`millis()`), wykrywaniem wjazdu (oba odcinki zajęte) i zjazdu (zwolnienie poprzedniego).
 - [x] **Semafory i wyjścia:** Sterowanie diodami bezpośrednio przez Arduino oraz przez rejestr przesuwny 74HC595 (`digWrite`).
 - [x] **Rozjazdy:** Sterowanie napędami (serwomechanizmami) z blokadą zmiany położenia przy utwierdzonym przebiegu lub zajętym odcinku.
-- [ ] **Logika przebiegów:**
-  - [ ] Sprawdzanie wolności drogi przebiegu i ustawienia rozjazdów.
-  - [ ] Utwierdzanie przebiegu, wyświetlanie sygnałów na semaforach (`S1`, `S2`, `S4`, `Sz`).
-  - [ ] Samoczynne wygaszenie semafora po wjeździe pociągu i sekwencyjne zwalnianie odcinków.
-  - [ ] Możliwość ręcznego rozwiązania/zwolnienia przebiegu.
+- [x] **Logika przebiegów:**
+  - [x] Sprawdzanie wolności drogi przebiegu i ustawienia rozjazdów.
+  - [x] Utwierdzanie przebiegu, wyświetlanie sygnałów na semaforach (`S1`, `S2`, `S4`, `Sz`).
+  - [x] Samoczynne wygaszenie semafora po wjeździe pociągu i sekwencyjne zwalnianie odcinków.
+  - [x] Możliwość ręcznego rozwiązania/zwolnienia przebiegu.
 - [x] **Komunikacja z pulpitem C#:** Pełna synchronizacja stanów semaforów, rozjazdów i zajętości torów.
 
 ---
