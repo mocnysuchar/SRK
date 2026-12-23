@@ -62,9 +62,9 @@ enum stronyCzujnika {
 	Prawo = 1
 };
 
-const int dataPin = 4; //pin do expandera pinów
+const int dataPin = 2; //pin do expandera pinów
 const int latchPin = 3; //pin do expandera pinów
-const int clockPin = 2; //pin do expandera pinów
+const int clockPin = 4; //pin do expandera pinów
 byte stanRejestru = 0b00000000; //stan rejestru, 8 bitów, każdy bit odpowiada za jeden pin expandera
 
 Servo napedzwrotnicy[LiczbaRozjazdow];
