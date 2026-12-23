@@ -149,6 +149,7 @@ bool semS4mig[LiczbaSemaforow] = { 0 };             //zmienne wyświetlania miga
 
 bool stanRozjazdu[LiczbaRozjazdow] = { 0,0 };       //zmienna stanu rozjazdu
 String komenda = "";
+int kierunekPociagu[LiczbaOdcinkow] = { 0 };		// 0 = Lewo, 1 = Prawo, -1 = Brak pociągu
 
 void setup() {
 	Serial.begin(115200);
@@ -299,7 +300,7 @@ void przebieg(int semPocz, int semKonc) {
 	bool prozjazd = 0;
 	if (mozliwyPrzebieg[semPocz][semKonc]==1) {
 		for (int i = 0; i < 4;i++) {						//sprawdzenie czy można ustalić przebieg
-			if (przebiegOdcinki[semPocz][semKonc][i] == -1) {
+			if (przebiegOdcinki[semPocz][semKonc][i] == -1) {		
 				break;
 			}
 			if (stanOdcinka[przebiegOdcinki[semPocz][semKonc][i]] != 0) {
@@ -466,6 +467,7 @@ void Sensor(int i, bool akt) {
 				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
 				odc(i, Prawo, 2);
 				semafor(i, "S1");
+				kierunekPociagu[PrawyOdc] = Prawo;
 			}
 			else {
 				czujnikStronaPoc[i] = Lewo;
@@ -479,6 +481,7 @@ void Sensor(int i, bool akt) {
 			else if (czujnikStronaPoc[i] == Lewo) {
 				Serial.println("Pociąg wyjechał na szlak");
 				odc(i, Prawo, 0);
+				kierunekPociagu[PrawyOdc] = -1;
 			}
 			czujnikStronaPoc[i] = -1;
 		}
@@ -490,6 +493,7 @@ void Sensor(int i, bool akt) {
 				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[LewyOdc]));
 				odc(i, Lewo, 2);
 				semafor(i, "S1");
+				kierunekPociagu[Lewo] = Lewo;
 			}
 			else {
 				czujnikStronaPoc[i] = Prawo;
@@ -503,6 +507,7 @@ void Sensor(int i, bool akt) {
 			else if (czujnikStronaPoc[i] == Prawo) {
 				Serial.println("Pociąg wyjechał na szlak");
 				odc(i, Lewo, 0);
+				kierunekPociagu[Lewo] = -1;
 			}
 			czujnikStronaPoc[i] = -1;
 		}
@@ -517,22 +522,28 @@ void Sensor(int i, bool akt) {
 				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[PrawyOdc]));
 				odc(i, Prawo, 2);
 				semafor(i, "S1");
+				kierunekPociagu[PrawyOdc] = Prawo;
+				if (kierunekPociagu[LewyOdc] == Lewo) Serial.println("Pociąg cofnął się na torze!!!");
 			}
 			else if (stanOdcinka[LewyOdc] != 2 && stanOdcinka[PrawyOdc] == 2) {
 				czujnikStronaPoc[i] = Lewo;
 				Serial.println("Pociąg wjeżdza na odcinek " + String(nazwOdc[LewyOdc]));
 				odc(i, Lewo, 2);
 				semafor(i, "S1");
+				kierunekPociagu[LewyOdc] = Lewo;
+				if (kierunekPociagu[PrawyOdc] == Prawo) Serial.println("Pociąg cofnął się na torze!!!");
 			}
 		}
 		else if (!akt) {
 			if (czujnikStronaPoc[i] == Prawo) {
 				Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[PrawyOdc]));
 				odc(i, Lewo, 0);
+				kierunekPociagu[LewyOdc] = -1;
 			}
 			else if (czujnikStronaPoc[i] == Lewo) {
 				Serial.println("Pociąg wjechał na odcinek " + String(nazwOdc[LewyOdc]));
 				odc(i, Prawo, 0);
+				kierunekPociagu[PrawyOdc] = -1;
 			}
 			czujnikStronaPoc[i] = -1;
 		}
