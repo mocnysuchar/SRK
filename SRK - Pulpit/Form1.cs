@@ -301,6 +301,10 @@ namespace SRK___Pulpit
                     string czas = DateTime.Now.ToString("HH:mm:ss.fff");
                     if (tekst.StartsWith("//") || tekst.StartsWith("<< ") || tekst.StartsWith("?"))
                         Invoke(() => textBoxLog.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
+                    else if (tekst.StartsWith("!"))
+                    {
+                        MessageBox.Show(tekst);
+                    }
                     else
                         Invoke(() => textBox1.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
                 }

@@ -418,6 +418,9 @@ void checkdataReceived() {
 				int semaforKonc = komenda3.toInt();
 				przebiegC(semaforPocz, semaforKonc);
 			}
+			else if (komenda1 == "alarm") {
+				Serial.println("!Alarm");
+			}
 		}
 	}
 }
