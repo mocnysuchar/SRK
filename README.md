@@ -52,8 +52,8 @@
 - [ ] **Lutownica kolbowa** (z regulacją temperatury, np. 60 W) + gąbka lub czyścik mosiężny do grotu
 - [ ] **Odsysacz do cyny** lub **plecionka rozlutownicza** (do poprawek)
 - [ ] **Multimetr cyfrowy** (do sprawdzania napięć, ciągłości obwodów i wykrywania zwarć)
-- [ ] **Ściągacz izolacji** (lub precyzyjne szczypce)
-- [ ] **Obcinaczki boczne** (precyzyjne, do przycinania nóżek elementów i przewodów)
+- [x] **Ściągacz izolacji** (lub precyzyjne szczypce)
+- [x] **Obcinaczki boczne** (precyzyjne, do przycinania nóżek elementów i przewodów)
 - [ ] **Pęseta** (do przytrzymywania drobnych elementów przy lutowaniu)
 - [ ] **Uchwyt „trzecia ręka”** (do wygodnego lutowania przewodów i diod do semaforów)
 - [ ] **Zestaw wkrętaków precyzyjnych** (do śrubek przy serwach SG90 i złączkach śrubowych)
@@ -62,7 +62,7 @@
 ### 2. Jednorazowe materiały montażowe i opisowe
 - [ ] **Cyna** (z topnikiem) + **kalafonia / topnik**
 - [ ] **Koszulki termokurczliwe** (zestaw różnych średnic) i **taśma izolacyjna**
-- [ ] **Opaski zaciskowe (trytytki)** (do spięcia wiązek pod makietą)
+- [x] **Opaski zaciskowe (trytytki)** (do spięcia wiązek pod makietą)
 - [ ] **Taśma malarska / etykiety + cienkopis** (do trwałego opisywania kabli i kostek)
 
 ### 3. Baza elektroniki (kupowane raz dla całego projektu)
@@ -72,3 +72,4 @@
 - [ ] **Duża płytka stykowa (breadboard 830 otworów)** – do testowania nowych elementów przed wlutowaniem
 - [ ] **Zestaw przewodów połączeniowych (jumper wires)** (męsko-męskie, męsko-żeńskie, żeńsko-żeńskie) + szpulka cienkiego przewodu do okablowania pod makietą
 - [ ] **Zapas uniwersalnych płytek prototypowych** (do zlutowania głównego modułu sterującego na stałe)
+- [ ] 

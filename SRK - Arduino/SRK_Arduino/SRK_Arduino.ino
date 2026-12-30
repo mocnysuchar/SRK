@@ -1,39 +1,12 @@
 #include <Servo.h>
 
-enum SemaforID {
-	SemA = 0,
-	SemB = 1,
-	SemC = 2,
-	SemD = 3,
-	SemE = 4,
-	SemF = 5,
-	LiczbaSemaforow
-};
-enum swiatlo {
-	Red = 0,
-	Green = 1
-};
-enum RozjazdID {
-	Zw1 = 0,
-	Zw2 = 1,
-	LiczbaRozjazdow
-};
-enum CzujnikID {
-	Cz1 = 0,
-	Cz2 = 1,
-	Cz3 = 2,
-	Cz4 = 3,
-	Cz5 = 4,
-	Cz6 = 5,
-	LiczbaCzujnikow
-};
-enum odcinekID {
-	Rozjazd1 = 0,
-	Tor1 = 1,
-	Tor2 = 2,
-	Rozjazd2 = 3,
-	LiczbaOdcinkow
-};
+enum SemaforID {SemA = 0 ,SemB ,SemC ,SemD ,SemE ,SemF ,LiczbaSemaforow};
+enum swiatlo {Red = 0 ,Green};
+enum RozjazdID {Zw1 = 0 ,Zw2 ,LiczbaRozjazdow};
+enum CzujnikID {Cz1 = 0 ,Cz2 ,Cz3 ,Cz4 ,Cz5 ,Cz6 ,LiczbaCzujnikow};
+enum odcinekID {Rozjazd1 = 0,Tor1 ,Tor2 ,Rozjazd2 ,LiczbaOdcinkow};
+enum stanOdc {Wolny = 0 ,Przebieg ,Zajety};
+enum stronyCzujnika {Lewo = 0 ,Prawo };
 const char* nazwOdc[LiczbaOdcinkow] = {
 	"Zw1",
 	"Tor 1",
@@ -51,20 +24,11 @@ const char* nazwSem[LiczbaSemaforow] = {
 const char* nazwRoz[LiczbaRozjazdow] = {
 	"Zw1",
 	"Zw2"
-};
-enum stanOdc {
-	Wolny = 0,
-	Przebieg = 1,
-	Zajety = 2
-};
-enum stronyCzujnika {
-	Lewo = 0,
-	Prawo = 1
-};
+};	
 
-const int dataPin = 2; //pin do expandera pinów
-const int latchPin = 3; //pin do expandera pinów
-const int clockPin = 4; //pin do expandera pinów
+const int dataPin = 4; //pin do expandera pinów (14)
+const int latchPin = 3; //pin do expandera pinów (12)
+const int clockPin = 2; //pin do expandera pinów (11)
 byte stanRejestru = 0b00000000; //stan rejestru, 8 bitów, każdy bit odpowiada za jeden pin expandera
 
 Servo napedzwrotnicy[LiczbaRozjazdow];

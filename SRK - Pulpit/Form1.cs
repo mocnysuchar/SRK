@@ -293,20 +293,18 @@ namespace SRK___Pulpit
                                         panel9.BackColor = kolor;
                                     }
                                 }
-                            });
-                        }
+                        });
                     }
-                    if (tekst.StartsWith("VMDPE_") && tekst.EndsWith("_VMDPE"))
-                        continue;
-                    string czas = DateTime.Now.ToString("HH:mm:ss.fff");
-                    if (tekst.StartsWith("//") || tekst.StartsWith("<< ") || tekst.StartsWith("?"))
-                        Invoke(() => textBoxLog.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
-                    else if (tekst.StartsWith("!"))
-                    {
-                        MessageBox.Show(tekst);
-                    }
-                    else
-                        Invoke(() => textBox1.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
+                }
+                string czas = DateTime.Now.ToString("HH:mm:ss.fff");
+                if (tekst.StartsWith("//") || tekst.StartsWith("<< ") || tekst.StartsWith("?"))
+                    Invoke(() => textBoxLog.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
+                else if (tekst.StartsWith("!"))
+                {
+                    Invoke(() => MessageBox.Show(this, tekst));
+                }
+                else
+                    Invoke(() => textBox1.AppendText($"[{czas}] {tekst}{Environment.NewLine}"));
                 }
             }
             catch (Exception ex)

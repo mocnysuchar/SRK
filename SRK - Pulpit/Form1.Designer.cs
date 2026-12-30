@@ -70,7 +70,6 @@
             semEbase = new Panel();
             semERed = new Panel();
             semEGreen = new Panel();
-            openFileDialog1 = new OpenFileDialog();
             comboBox1 = new ComboBox();
             comboBox2 = new ComboBox();
             Sygnal1 = new Button();
@@ -450,11 +449,6 @@
             semEGreen.Size = new Size(8, 8);
             semEGreen.TabIndex = 22;
             // 
-            // openFileDialog1
-            // 
-            openFileDialog1.FileName = "openFileDialog1";
-            openFileDialog1.FileOk += openFileDialog1_FileOk;
-            // 
             // comboBox1
             // 
             comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -706,7 +700,6 @@
         private Panel semEbase;
         private Panel semERed;
         private Panel semEGreen;
-        private OpenFileDialog openFileDialog1;
         private ComboBox comboBox1;
         private ComboBox comboBox2;
         private Button Sygnal1;
