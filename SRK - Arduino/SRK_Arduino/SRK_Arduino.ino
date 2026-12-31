@@ -109,42 +109,6 @@ const Przebieg tabelaPrzebiegu[] = {
 
 uint8_t LiczbaPrzebiegow = sizeof(tabelaPrzebiegu) / sizeof(Przebieg);
 
-
-/*
-//macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
-					   //semafor początkowy, semafor końcowy
-const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
-	//SemA, SemB, SemC, SemD, SemE, SemF
-		{ 0 ,  0 ,  0 ,  1 ,   1 ,   0 }, //SemA
-		{ 1 ,  0 ,  0 ,  0 ,   0 ,   0 }, //SemB
-		{ 1 ,  0 ,  0 ,  0 ,   0 ,   0 }, //SemC
-		{ 0 ,  0 ,  0 ,  0 ,   0 ,   1 }, //SemD
-		{ 0 ,  0 ,  0 ,  0 ,   0 ,   1 }, //SemE
-		{ 0 ,  1 ,  1 ,  0 ,   0 ,   0 }  //SemF
-};
-
-// [semPocz (wiersz)][semKonc (kolumna)][odcinek]
-const int8_t przebiegOdcinki[LiczbaSemaforow][LiczbaSemaforow][4] = {
-	//		SemA,		SemB,			SemC,				SemD,				SemE,					SemF
-	{ { -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ Rozjazd1,Tor1,-1,-1 },{ Rozjazd1,Tor2,-1,-1 },{ -1,-1,-1,-1 } },		//SemA
-	{ { Rozjazd1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 } },					//SemB
-	{ { Rozjazd1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 } },					//SemC
-	{ { -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ Rozjazd2,-1,-1,-1 } },					//SemD
-	{ { -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ Rozjazd2,-1,-1,-1 } },					//SemE
-	{ { -1,-1,-1,-1 },{ Rozjazd2,Tor1,-1,-1 },{ Rozjazd2,Tor2,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 },{ -1,-1,-1,-1 } }			//SemF
-};
-
-// [semPocz (wiersz)][semKonc (kolumna)][rozjazd]
-const int8_t przebiegRozjazdy[LiczbaSemaforow][LiczbaSemaforow][LiczbaRozjazdow] = {
-	//	SemA,	SemB,		SemC,		SemD,	SemE,		SemF
-	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ 0,-1 },{ 1,-1 },{ -1,-1 } },		//SemA
-	{ { 0,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 } },		//SemB
-	{ { 1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 } },		//SemC
-	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1, 1 } },		//SemD
-	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1, 0 } },		//SemE
-	{ { -1,-1 },{ -1, 1 },{ -1, 0 },{ -1,-1 },{ -1,-1 },{ -1,-1 } }		//SemF
-};
-*/
 const int8_t czujnikiOdcinki[LiczbaCzujnikow][2] = {
 	{ -1 , Rozjazd1 },
 	{ Rozjazd1 , Tor1 },
