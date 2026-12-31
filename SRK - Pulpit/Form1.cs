@@ -309,7 +309,8 @@ namespace SRK___Pulpit
             }
             catch (Exception ex)
             {
-                BeginInvoke(() => textBoxLog.AppendText($"[BŁĄD] {ex.Message}{Environment.NewLine}"));
+                BeginInvoke(() => textBoxLog.AppendText(
+                    $"[BŁĄD] {ex.Message}{Environment.NewLine}{ex.StackTrace}{Environment.NewLine}"));
             }
         }
 

@@ -5,7 +5,7 @@ enum swiatlo {Red = 0 ,Green};
 enum RozjazdID {Zw1 = 0 ,Zw2 ,LiczbaRozjazdow};
 enum CzujnikID {Cz1 = 0 ,Cz2 ,Cz3 ,Cz4 ,Cz5 ,Cz6 ,LiczbaCzujnikow};
 enum odcinekID {Rozjazd1 = 0,Tor1 ,Tor2 ,Rozjazd2 ,LiczbaOdcinkow};
-enum stanOdc {Wolny = 0 ,Przebieg ,Zajety};
+enum stanOdc {Wolny = 0 , przebiegUtw, Zajety };
 enum stronyCzujnika {Lewo = 0 ,Prawo };
 const char* nazwOdc[LiczbaOdcinkow] = {
 	"Zw1",
@@ -49,6 +49,68 @@ const int sygnalyPiny[LiczbaSemaforow][2] = {
 	   { A2, A3 }  //semafor6
 };
 
+const uint8_t BRAK = 255;
+
+struct WymaganyRozjazd {
+	uint8_t id;       // np. Zw1, Zw2 (albo BRAK, jeśli slot jest wolny)
+	uint8_t pozycja;  // 0 - zasadnicza, 1 - boczna
+};
+
+struct Przebieg {
+	uint8_t od;                     // semafor początkowy
+	uint8_t dokad;                  // semafor końcowy
+	const char* sygnal;             // sygnał (S2, S4...)
+	uint8_t odcinki[5];             // odcinki do sprawdzenia i rezerwacji
+	WymaganyRozjazd rozjazdy[3];    // nawet do 3 rozjazdów w jednym przebiegu
+};
+
+const Przebieg tabelaPrzebiegu[] = {
+	{
+		SemA,SemD,"S2",
+		{ Rozjazd1,Tor1,BRAK,BRAK,BRAK },
+		{ { Zw1,0 },{ BRAK,0 },{ BRAK,0 } }
+	},
+	{
+		SemA,SemE,"S4",
+		{ Rozjazd1,Tor2,BRAK,BRAK,BRAK },
+		{ {Zw1,1},{BRAK,0},{BRAK,0} }
+	},
+	{
+		SemB,SemA,"S2",
+		{ Rozjazd1,BRAK,BRAK,BRAK },
+		{ { Zw1,0 },{ BRAK,0 },{ BRAK,0 } }
+	},
+	{
+		SemC,SemA,"S4",
+		{ Rozjazd1,BRAK,BRAK,BRAK },
+		{ { Zw1,1 },{ BRAK,0 },{ BRAK,0 } }
+	},
+	{
+		SemD,SemF,"S4",
+		{ Rozjazd2,BRAK,BRAK,BRAK },
+		{ { Zw2,1 },{ BRAK,0 },{ BRAK,0 } }
+	},
+	{
+		SemE,SemF,"S2",
+		{ Rozjazd2,BRAK,BRAK,BRAK },
+		{ { Zw2,0 },{ BRAK,0 },{ BRAK,0 } }
+	},
+	{
+		SemF,SemB,"S4",
+		{ Rozjazd2,Tor1,BRAK,BRAK },
+		{ { Zw2,1 },{ BRAK,0 },{ BRAK,0 } }
+	},
+	{
+		SemF,SemC,"S2",
+		{ Rozjazd2,Tor2,BRAK,BRAK },
+		{ { Zw2,0 },{ BRAK,0 },{ BRAK,0 } }
+	},
+};
+
+uint8_t LiczbaPrzebiegow = sizeof(tabelaPrzebiegu) / sizeof(Przebieg);
+
+
+/*
 //macierz możliwych przebiegów między semaforami, 1 = możliwy przebieg, 0 = brak przebiegu
 					   //semafor początkowy, semafor końcowy
 const bool mozliwyPrzebieg[LiczbaSemaforow][LiczbaSemaforow] = {
@@ -82,7 +144,7 @@ const int8_t przebiegRozjazdy[LiczbaSemaforow][LiczbaSemaforow][LiczbaRozjazdow]
 	{ { -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1,-1 },{ -1, 0 } },		//SemE
 	{ { -1,-1 },{ -1, 1 },{ -1, 0 },{ -1,-1 },{ -1,-1 },{ -1,-1 } }		//SemF
 };
-
+*/
 const int8_t czujnikiOdcinki[LiczbaCzujnikow][2] = {
 	{ -1 , Rozjazd1 },
 	{ Rozjazd1 , Tor1 },
@@ -260,99 +322,92 @@ void rozjazd(int roz, bool pos) {
 	}
 }
 
+int8_t mozliwyprzebieg(uint8_t semPocz, uint8_t semKonc) {
+	for (int i = 0; i < LiczbaPrzebiegow; i++) {
+		if (tabelaPrzebiegu[i].od == semPocz && tabelaPrzebiegu[i].dokad == semKonc) {
+			return i;
+		}
+	}
+	return -1;
+}
+
 void przebieg(int semPocz, int semKonc) {
-	bool prozjazd = 0;
-	if (mozliwyPrzebieg[semPocz][semKonc] == 1) {
-		for (int i = 0; i < 4; i++) {						//sprawdzenie czy można ustalić przebieg
-			if (przebiegOdcinki[semPocz][semKonc][i] == -1) {
-				break;
-			}
-			if (stanOdcinka[przebiegOdcinki[semPocz][semKonc][i]] != 0) {
-				Serial.println(F("Nie można utwierdzić przebiegu z powodu zajęcia odcinków"));
-				return;
-			}
+	int8_t przeb = mozliwyprzebieg(semPocz, semKonc);
+	if (przeb == -1) {
+		Serial.println(F("Nie można utwierdzić przebiegu z powodu braku możliwości przebiegu między tymi semaforami"));
+		return;
+	}
+	const Przebieg& p = tabelaPrzebiegu[przeb];					//zamiast używać tabelaPrzebiegu[przeb] to używamy skrótu p
+	for (int i = 0; i < 5; i++) {									//sprawdzenie czy można ustalić przebieg
+		if (p.odcinki[i] == BRAK) {				//zakończ pętle gdy nie będzie już odcinków do sprawdzenia
+			break;
 		}
-		for (int n = 0; n < 2; n++) {
-			if (przebiegRozjazdy[semPocz][semKonc][n] == -1) {
-				continue;
-			}
-			if (przebiegRozjazdy[semPocz][semKonc][n] != stanRozjazdu[n]) {
-				Serial.print(F("Rozjazd "));
-				Serial.print(nazwRoz[n]);
-				Serial.println(F(" nie pozwala ustawić przebiegu"));
-				return;
-			}
-			if (przebiegRozjazdy[semPocz][semKonc][n] == 1) prozjazd = 1;
+		if (stanOdcinka[p.odcinki[i]] != 0) {	//sprawdzenie czy odcinki są wolne
+			Serial.println(F("Nie można utwierdzić przebiegu z powodu zajęcia odcinków"));
+			return;
 		}
-		for (int k = 0; k < 4; k++) {
-			int8_t idOdc = przebiegOdcinki[semPocz][semKonc][k];
-			if (idOdc != -1) {
-				Serial.print(F("//odcinek:"));
-				Serial.print(idOdc);
-				Serial.println(F(":1"));
-				stanOdcinka[idOdc] = 1;
-			}
-			else {
-				break;
-			}
+	}
+	for (int n = 0; n < 3; n++) {
+		if (p.rozjazdy[n].id == BRAK) {
+			break;
 		}
-		if (prozjazd == 0) {
-			semafor(semPocz, "S2");
+		if (p.rozjazdy[n].pozycja != stanRozjazdu[p.rozjazdy[n].id]) {
+			Serial.print(F("Rozjazd "));
+			Serial.print(nazwRoz[p.rozjazdy[n].id]);
+			Serial.println(F(" nie pozwala ustawić przebiegu"));
+			return;
+		}
+	}
+	for (int k = 0; k < 5; k++) {
+		uint8_t idOdc = p.odcinki[k];
+		if (idOdc != BRAK) {
+			Serial.print(F("//odcinek:"));
+			Serial.print(idOdc);
+			Serial.println(F(":1"));
+			stanOdcinka[idOdc] = przebiegUtw;
 		}
 		else {
-			semafor(semPocz, "S4");
+			break;
 		}
-
-		Serial.print(F("Przebieg między "));
-		Serial.print(nazwSem[semPocz]);
-		Serial.print(F(" a semaforem "));
-		Serial.print(nazwSem[semKonc]);
-		Serial.println(F(" został utwiedzony"));
-		//if (stanOdcinka[0] == 0 && stanOdcinka[3] == 0) {
-		//	if (stanRozjazdu[0] == 0 && stanRozjazdu[1] == 0) {
-		//		semafor(semPocz, "S4");
-		//		semafor(semKonc, "S4");
-		//		Serial.println("Przebieg między semaforem " + String(nazwSem[semPocz]) + " a semaforem " + String(nazwSem[semKonc]) + " został utwiedzony");
-		//	}
-		//	else {
-		//		Serial.println("Nie można utwierdzić przebiegu z powodu ustawienia rozjazdów");
-		//	}
-		//}
-		//else {
-		//	Serial.println("Nie można utwierdzić przebiegu z powodu zajęcia odcinków");
-		//}
 	}
-	else {
-		Serial.println(F("Nie można utwierdzić przebiegu z powodu braku możliwości przebiegu między tymi semaforami"));
-	}
+	semafor(semPocz, p.sygnal);
+	Serial.print(F("Przebieg między "));
+	Serial.print(nazwSem[semPocz]);
+	Serial.print(F(" a semaforem "));
+	Serial.print(nazwSem[semKonc]);
+	Serial.println(F(" został utwiedzony"));
 }
 
 void przebiegC(int semPocz, int semKonc) {
-	if (mozliwyPrzebieg[semPocz][semKonc] == 1) {
-		for (int i = 0; i < 4; i++) {						//sprawdzenie czy można ustalić przebieg
-			if (przebiegOdcinki[semPocz][semKonc][i] == -1) {
-				break;
-			}
-			if (stanOdcinka[przebiegOdcinki[semPocz][semKonc][i]] != 1) {
-				Serial.print(F("Nie można anulować przebiegu z powodu zajęcia odcinka "));
-				Serial.println(nazwOdc[przebiegOdcinki[semPocz][semKonc][i]]);
-				return;
-			}
-		}
-		for (int k = 0; k < 4; k++) {
-			if (przebiegOdcinki[semPocz][semKonc][k] != -1) {
-				Serial.print(F("//odcinek:"));
-				Serial.print(przebiegOdcinki[semPocz][semKonc][k]);
-				Serial.println(F(":0"));
-				stanOdcinka[przebiegOdcinki[semPocz][semKonc][k]] = 0;
-			}
-			else {
-				break;
-			}
-		}
-		semafor(semPocz, "S1");
-		Serial.println(F("Pomyślnie anulowano przebieg"));
+	int8_t przeb = mozliwyprzebieg(semPocz, semKonc);
+	if (przeb == -1) {
+		Serial.println(F("Nie można utwierdzić przebiegu z powodu braku możliwości przebiegu między tymi semaforami"));
+		return;
 	}
+	const Przebieg& p = tabelaPrzebiegu[przeb];					//zamiast używać tabelaPrzebiegu[przeb] to używamy skrótu p
+	for (int i = 0; i < 5; i++) {						//sprawdzenie czy można ustalić przebieg
+		if (p.odcinki[i] == BRAK) {				//zakończ pętle gdy nie będzie już odcinków do sprawdzenia
+			break;
+		}
+		if (stanOdcinka[p.odcinki[i]] != 1) {
+			Serial.print(F("Nie można anulować przebiegu z powodu zajęcia odcinka "));
+			Serial.println(nazwOdc[p.odcinki[i]]);
+			return;
+		}
+	}
+	for (int k = 0; k < 5; k++) {
+		if (p.odcinki[k] != BRAK) {
+			Serial.print(F("//odcinek:"));
+			Serial.print(p.odcinki[k]);
+			Serial.println(F(":0"));
+			stanOdcinka[p.odcinki[k]] = 0;
+		}
+		else {
+			break;
+		}
+	}
+	semafor(semPocz, "S1");
+	Serial.println(F("Pomyślnie anulowano przebieg"));
 }
 
 void checkdataReceived() {
